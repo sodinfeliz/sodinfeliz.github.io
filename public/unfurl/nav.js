@@ -10,6 +10,8 @@
   toggle.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("unfurl-theme", root.dataset.theme); } catch (e) {}
+    // A visit that began with a look from the app takes the visitor's own switch from here on.
+    try { if (sessionStorage.getItem("unfurl-theme-app")) sessionStorage.setItem("unfurl-theme-app", root.dataset.theme); } catch (e) {}
     tint();
     document.dispatchEvent(new CustomEvent("unfurl-theme"));
   });

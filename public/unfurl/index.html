@@ -29,9 +29,17 @@
 <script>
   // Before anything is drawn: the visitor's saved choice, or else what their system uses.
   (function () {
+    // The app opens a page with the look the player set there (?theme=dark or light), and it holds for the visit, over the
+    // language button and the other pages, without being saved as the visitor's own choice.
+    var asked = null;
+    try {
+      var q = new URLSearchParams(location.search).get("theme");
+      if (q === "dark" || q === "light") sessionStorage.setItem("unfurl-theme-app", q);
+      asked = sessionStorage.getItem("unfurl-theme-app");
+    } catch (e) {}
     var saved = null;
     try { saved = localStorage.getItem("unfurl-theme"); } catch (e) {}
-    var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    var dark = asked ? asked === "dark" : saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   })();
 </script>
