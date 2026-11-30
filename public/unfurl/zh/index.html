@@ -183,6 +183,10 @@
   .store-badge img { display: block; height: 48px; width: auto; }
   .store-badge:active { transform: scale(0.97); }
   .micro-proof { font-size: 13.5px; color: var(--soft); margin-top: 16px; }
+  .get-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; }
+  .product-hunt-badge { display: block; height: 48px; line-height: 0; }
+  .product-hunt-badge img { height: 48px; width: auto; }
+  @media (max-width: 860px) { .get-row { justify-content: center; } }
 
   /* The phone stands at the right edge of the page's column, under the end of the bar above it. */
   .hero-shot { position: relative; display: flex; justify-content: flex-end; }
@@ -518,7 +522,10 @@
         <span class="tile"><img src="../images/flag-ie.png" alt="" width="240" height="240"></span>
       </div>
       <script src="../hero-flags.js" defer></script>
-      <a class="store-badge" href="https://apps.apple.com/app/id6834737314"><img src="../images/app-store-badge-zh.svg" alt="在 App Store 下載"></a>
+      <div class="get-row">
+        <a class="store-badge" href="https://apps.apple.com/app/id6834737314"><img src="../images/app-store-badge-zh.svg" alt="在 App Store 下載"></a>
+        <a class="product-hunt-badge" href="https://www.producthunt.com/products/unfurl-3?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-unfurl-3" target="_blank" rel="noopener noreferrer"><img class="only-light" alt="Unfurl - Daily Flag Quiz for iPhone | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1324635&amp;theme=neutral&amp;t=1796036302875"><img class="only-dark" alt="Unfurl - Daily Flag Quiz for iPhone | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1324635&amp;theme=dark&amp;t=1796036302875"></a>
+      </div>
       <p class="micro-proof">不用註冊 · 沒有廣告 · 不追蹤</p>
     </div>
     <div class="hero-shot">
