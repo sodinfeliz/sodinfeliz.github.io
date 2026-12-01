@@ -53,28 +53,6 @@ h1 { font-size: clamp(54px, 6.2vw, 80px); line-height: 1.12; font-weight: 700; m
 .phone .screen img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .phone .screen img.fade { opacity: 0; transition: opacity .35s; }
 .phone .screen img.fade.on { opacity: 1; }
-.phone.crop .screen { aspect-ratio: 1206 / 1500; }
-.phone.crop { border-radius: 48px 48px 0 0; padding-bottom: 0; -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%); mask-image: linear-gradient(to bottom, #000 68%, transparent 100%); }
-.phone.crop .screen { border-radius: 39px 39px 0 0; }
-.phone.crop .screen img { height: auto; }
-
-/* the lower strata */
-.band { position: relative; margin-top: -64px; padding: 140px 56px 80px; clip-path: polygon(0 64px, 100% 0, 100% 100%, 0 100%); }
-.band .in { max-width: 1168px; margin: 0 auto; }
-.band .cols { display: grid; grid-template-columns: 1fr 330px; gap: 64px; align-items: end; }
-.band .lbl { font-size: 13px; letter-spacing: .14em; margin-bottom: 14px; opacity: .85; }
-.band h2 { font-size: 44px; line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
-.band p { font-size: 18px; max-width: 28em; }
-.band .cols > div:first-child { align-self: center; }
-.lean { background: var(--yellow); color: #3A2F00; }
-.people { background: var(--orange); color: #2A0F00; }
-.data { background: var(--green); color: #fff; padding-bottom: 64px; }
-.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 26px 0 28px; }
-.nums b { display: block; font-size: 56px; line-height: 1.1; font-weight: 700; }
-.nums span { font-size: 15px; opacity: .92; }
-.data dl { display: grid; grid-template-columns: 7em 1fr; gap: 10px 20px; font-size: 15px; max-width: 52em; }
-.data dt { opacity: .85; }
-.data a { color: #fff; }
 
 /* footer */
 .foot { background: var(--paper); padding: 28px 56px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 13px; color: var(--ink2); }
@@ -110,12 +88,6 @@ h1 { font-size: clamp(54px, 6.2vw, 80px); line-height: 1.12; font-weight: 700; m
   .step .k { left: -54px; width: 38px; height: 38px; }
   .step h3 { font-size: 26px; } .step p { font-size: 15px; }
   .step .shot { display: block; width: 100%; height: auto; margin-top: 20px; max-width: 250px; border-radius: 30px; border: 6px solid var(--ink); }
-  .band { margin-top: -32px; padding: 84px 20px 52px; clip-path: polygon(0 32px, 100% 0, 100% 100%, 0 100%); }
-  .band .cols { grid-template-columns: 1fr; gap: 28px; }
-  .band h2 { font-size: 30px; } .band p { font-size: 16px; }
-  .band .phone { max-width: 270px; }
-  .nums { grid-template-columns: repeat(2, 1fr); } .nums b { font-size: 40px; }
-  .data dl { grid-template-columns: 1fr; gap: 2px; } .data dt { margin-top: 10px; }
   .foot { padding: 22px 20px 36px; }
 }
 @media (min-width: 640px) and (max-width: 1000px) {
