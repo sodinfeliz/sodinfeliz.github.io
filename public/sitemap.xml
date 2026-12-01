@@ -60,4 +60,13 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://elliotsu.com/unfurl/zh/terms/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://elliotsu.com/unfurl/terms/"/>
   </url>
+  <url>
+    <loc>https://elliotsu.com/strata/</loc>
+  </url>
+  <url>
+    <loc>https://elliotsu.com/strata/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://elliotsu.com/strata/terms/</loc>
+  </url>
 </urlset>
