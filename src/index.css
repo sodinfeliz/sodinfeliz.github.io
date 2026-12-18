@@ -483,6 +483,8 @@ small,
 }
 .filters {
   gap: 3px;
+  /* Match the space below the visible letters in “Selected work”. */
+  margin-bottom: clamp(8px, 0.88vw, 15px);
   padding-block: 4px;
   border-block: 1px solid var(--line);
 }
@@ -1418,6 +1420,7 @@ footer .icon {
   }
   .filters {
     width: 100%;
+    margin-bottom: 0;
   }
   .filters button {
     flex: auto;
