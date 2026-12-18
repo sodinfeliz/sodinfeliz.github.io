@@ -2,273 +2,26 @@
 .scene:after,
 .scene canvas,
 .still,
-.sky {
+.sky,
+.scope canvas,
+.instrument {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
 }
-.sky {
-  overflow: visible;
-}
-.satellite,
-.pinlight {
-  filter: drop-shadow(0 0 5px currentColor);
-}
 .scene {
-  position: fixed;
-  height: calc(100svh - var(--bottom));
-  isolation: isolate;
-  z-index: -1;
+  height: min(78vw, 100%);
   overflow: hidden;
-  background: #060d10;
-}
-.still {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.mesh {
-  opacity: 0;
+  isolation: isolate;
+  animation: settle 1.6s var(--ease) backwards;
+  mask-image: linear-gradient(black 78%, transparent);
 }
 .scene:after {
   content: '';
-  background: linear-gradient(180deg, #04090c6b, transparent 18%, transparent 72%, #070e13ee 100%),
-    linear-gradient(90deg, #040b10bf, rgba(4, 10, 15, 0.5) 31%, transparent 56%);
-}
-#root:has(.scene):before,
-#root:has(.scene):after {
-  display: none;
-}
-#root:has(.scene) .topbar {
-  background: linear-gradient(#04090c66, transparent);
-  border: 0;
-}
-#root:has(.scene) .tools,
-#root:has(.scene) .hotkey {
-  color: #f4faf9;
-  text-shadow: 0 1px 5px #01060b;
-}
-#root:has(.scene) .hotkey {
-  border-color: #ffffff40;
-}
-#root:has(.scene) .hotkey kbd {
-  background: #050f10a1;
-  border-color: #ffffff4d;
-}
-#root:has(.scene) .identity span {
-  color: #adc2c4;
-}
-#root:has(.scene) .hero {
-  grid-template-columns: 49% 51%;
-}
-#root:has(.scene) .intro {
-  text-shadow: 0 2px 15px #000a;
-}
-.name {
-  width: 97%;
-  max-width: 690px;
-  margin: clamp(24px, 3.4vh, 44px) 0 20px;
-  filter: drop-shadow(0 1px 20px #44ffb31f);
-}
-#root:has(.scene) .name {
-  filter: drop-shadow(0 0 23px #48ffaf20) drop-shadow(0 2px 7px #040b0b4f);
-}
-.role {
-  font-weight: 500;
-  letter-spacing: -0.07em;
-  font-size: clamp(24px, 2.18vw, 40px);
-}
-.cursor {
-  height: 0.88em;
-  width: 0.43em;
-}
-.summary {
-  font-size: clamp(14px, 1.16vw, 19px);
-  max-width: 43ch;
-  line-height: 1.77;
-  color: #cad4d6;
-}
-.actions a {
-  border-radius: 5px;
-  text-shadow: none;
-  font-weight: 550;
-  min-height: 46px;
-}
-.actions a:not(.primary) {
-  background: #08121596;
-  backdrop-filter: blur(10px);
-  border-color: #c3efe64f;
-}
-.actions a:hover {
-  transform: translateY(-1px);
-}
-.scenes {
-  color: #e1eceb;
-  position: fixed;
-  bottom: calc(var(--bottom) + var(--terminal) + 24px);
-  right: var(--edge);
-  display: flex;
-  gap: 9px;
-  z-index: 2;
-}
-.scenes button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  gap: 9px;
-  padding: 0 13px;
-  height: 36px;
-  line-height: 1;
-  border-radius: 5px;
-  background: #08121799;
-  border: 1px solid #ccfff536;
-  backdrop-filter: blur(14px);
-}
-.scenes button[aria-label] {
-  width: 36px;
-  padding: 0;
-}
-.scenes button:hover {
-  color: var(--green);
-  border-color: var(--green);
-}
-#root:has(.scene) .shell {
-  background: transparent;
-}
-#root:has(.scene) .shell:before {
-  background: linear-gradient(transparent, #060d12c9);
-}
-#root:has(.scene) .command {
-  border-color: #cafbef40;
-}
-#root:has(.scene) .command button,
-#root:has(.scene) input::placeholder {
-  color: #a0b0b5;
-}
-#root:has(.scene) footer {
-  background: #0c1418;
-  border-color: #203135;
-}
-@media (min-width: 851px) {
-  nav a {
-    font-size: 13px;
-  }
-  nav a[aria-current] {
-    color: var(--green);
-    box-shadow: inset 0 2px var(--green);
-    background: linear-gradient(#69f4ac20, #69f4ac09);
-    font-weight: 600;
-  }
-  nav a[aria-current] span {
-    color: var(--green);
-  }
-}
-@media (max-width: 1000px) and (min-width: 761px) {
-  #root:has(.scene) .intro .actions a {
-    padding-inline: 12px;
-    font-size: 13px;
-  }
-  #root:has(.scene) .summary {
-    max-width: 36ch;
-  }
-  #root:has(.scene) .intro {
-    margin-right: 12px;
-  }
-}
-@media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  #root:has(.scene) .topbar {
-    background: linear-gradient(#020708cf, transparent);
-  }
-  #root:has(.scene) .scene {
-    position: absolute;
-    height: clamp(330px, 55svh, 635px);
-  }
-  .scene:after {
-    background: linear-gradient(
-      180deg,
-      #060b102e,
-      transparent 22%,
-      transparent 42%,
-      #090e126b 67%,
-      var(--bg) 99.5%
-    );
-  }
-  #root:has(.scene) .hero {
-    justify-content: end;
-    padding: clamp(210px, 32svh, 475px) 0 20px;
-  }
-  #root:has(.scene) .intro {
-    max-width: 540px;
-  }
-  #root:has(.scene) .intro .prompt {
-    text-shadow:
-      0 1px 7px #000,
-      0 0 22px #000;
-  }
-  .name {
-    margin: 16px 0 13px;
-    width: 96%;
-  }
-  .summary {
-    font-size: clamp(13px, 3.5vw, 16px);
-    margin-top: 11px;
-    line-height: 1.65;
-  }
-  .role {
-    font-size: clamp(21px, 5.8vw, 30px);
-  }
-  .actions {
-    margin-top: 20px;
-  }
-  .actions a {
-    min-height: 43px;
-    font-size: clamp(12px, 3.5vw, 15px);
-  }
-  .scenes {
-    position: absolute;
-    top: calc(var(--header) + 5px);
-    bottom: auto;
-    gap: 6px;
-  }
-  .scenes button {
-    height: 33px;
-    font-size: 11px;
-    padding: 0 10px;
-    gap: 6px;
-  }
-  .scenes button[aria-label] {
-    width: 33px;
-  }
-  #root:has(.scene) .shell,
-  #root:has(.scene) .topbar {
-    background: var(--bg);
-  }
-  #root:has(.scene) .scene {
-    top: var(--header);
-  }
-  #root:has(.scene) .shell:before {
-    background: linear-gradient(transparent, var(--bg) 20px);
-  }
-  #root:has(.scene) .hero {
-    padding-top: clamp(230px, 36svh, 475px);
-  }
-  #root:has(.scene) .intro .prompt {
-    display: none;
-  }
-  #root:has(.scene) .name {
-    margin-top: 0;
-  }
-}
-@media (max-width: 370px) {
-  .actions a {
-    padding-inline: 5px;
-  }
-  .summary {
-    font-size: 13px;
-  }
+  background: linear-gradient(#03080bc2, transparent 19%, transparent 71%, #060f1388),
+    linear-gradient(90deg, #040a0ebb, #05121644 34%, transparent 56%);
 }
 .still svg {
   width: 100%;
@@ -280,53 +33,96 @@
 .still svg + svg {
   transform-origin: 80% 47%;
 }
-.scene {
-  height: min(83vw, calc(100svh - var(--bottom)));
-  mask-image: linear-gradient(black 79%, transparent 100%);
+.mesh {
+  opacity: 0;
 }
-.scene:after {
-  background: linear-gradient(180deg, #04090c85, transparent 17%, transparent 74%, #070e1359 100%),
-    linear-gradient(90deg, #040b10b8, rgba(4, 10, 15, 0.46) 31%, transparent 55%);
+.cosmos {
+  background: radial-gradient(ellipse at 75% 50%, #12352f80, transparent 55%);
+}
+.scope {
+  position: relative;
+  width: min(100%, 67svh);
+  aspect-ratio: 540/486;
+  justify-self: end;
+  isolation: isolate;
+  color: #6fab96;
+  animation: settle 1s var(--ease) backwards;
+}
+.scope canvas {
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  filter: drop-shadow(0 0 38px #58ffc51c);
+}
+.scope canvas:active {
+  cursor: grabbing;
+}
+.sky,
+.instrument {
+  overflow: visible;
+}
+.satellite,
+.pinlight {
+  filter: drop-shadow(0 0 5px currentColor);
+}
+.pulse {
+  transform-origin: 0 0;
+  animation: signal 2.7s ease-out infinite;
+}
+@keyframes signal {
+  from {
+    transform: scale(0.45);
+    opacity: 0.85;
+  }
+  90%,
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+.reset,
+.rotate,
+.fallback {
+  position: absolute;
+  left: 49%;
+  transform: translateX(-50%);
+  top: 101%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--soft);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.reset {
+  color: var(--mint);
+}
+.rotate {
+  pointer-events: none;
+}
+.fallback {
+  top: 49%;
+}
+@media (pointer: coarse) {
+  .scope canvas {
+    touch-action: pan-y;
+  }
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  #root:has(.scene) .scene {
-    height: min(109vw, 55svh);
-    mask-image: linear-gradient(black 64%, transparent 100%);
+  .scene {
+    height: min(116vw, 58svh);
+    mask-image: linear-gradient(black 65%, transparent);
   }
   .scene:after {
-    background: linear-gradient(
-      180deg,
-      #060b1010,
-      transparent 22%,
-      transparent 58%,
-      #090e124f 82%,
-      var(--bg) 100%
-    );
+    background: linear-gradient(#03090cbf, transparent 24%, transparent 62%, #07101569);
   }
-}
-.still svg + svg {
-  position: absolute;
-}
-@media (min-width: 761px) and (min-aspect-ratio: 4/5) {
-  .scene {
-    height: min(70vw, calc(100svh - var(--bottom)));
+  .scope {
+    justify-self: center;
+    width: min(97%, 41svh, 450px);
+    margin-bottom: 24px;
   }
-  #root:has(.scene) .topbar {
-    background: linear-gradient(#02070ba8, transparent);
-  }
-}
-#root:has(.hero) {
-  overflow-x: clip;
-}
-@media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  #root:has(.scene) .scenes {
-    right: auto;
-    left: var(--edge);
-    top: calc(var(--header) + 12px);
-  }
-  #root:has(.scope) .scenes {
-    top: auto;
-    right: var(--edge);
-    bottom: calc(var(--bottom) + var(--terminal) + 16px);
+  .reset,
+  .rotate {
+    font-size: 12px;
   }
 }

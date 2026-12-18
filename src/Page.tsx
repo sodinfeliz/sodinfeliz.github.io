@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import type { WindowId } from './App'
 import { Icon, Brand } from './Icon'
-import { Projects, Tags } from './Projects'
 
+const base = import.meta.env.BASE_URL
 const github = 'https://github.com/sodinfeliz'
 const email = 'elliotsu.dev@gmail.com'
 type Day = { date: string; count: number; level: number }
@@ -51,42 +50,62 @@ function Activity() {
   )
 }
 
-function About() {
+export function Socials() {
   return (
-    <div className="about">
-      <div className="bio">
-        <h2>Hi, I’m Elliot.</h2>
-        <p>
-          I’m an AI engineer based in Taipei. My first computer vision problem was counting oil palms
-          from the air. For my master’s in applied mathematics, I used drone imagery to count trees and
-          look for signs of disease.
-        </p>
-        <p>
-          Since then, I’ve worked with factory inspectors and legal teams. I like building tools that let
-          people check a model’s work, right down to a solder joint or a line on a scanned page.
-        </p>
-        <p>
-          Outside work, I make iPhone apps. Two of them reflect a long-running curiosity about maps, from
-          the flags of the world to the way Taiwan votes.
-        </p>
-        <a className="inline" href="#projects">
-          Explore my projects <Icon name="arrow" />
-        </a>
+    <div className="socials">
+      <a aria-label="GitHub" href={github} target="_blank" rel="noreferrer">
+        <Brand name="GitHub" />
+      </a>
+      <a
+        aria-label="LinkedIn"
+        href="https://www.linkedin.com/in/elliot-su/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <Brand name="LinkedIn" />
+      </a>
+    </div>
+  )
+}
+export function About() {
+  return (
+    <section id="about" className="chapter">
+      <div className="about-banner">
+        <img src={base + 'work/palms.webp'} alt="Aerial survey of an oil palm plantation" />
+        <div className="frame">
+          <p className="eyebrow">About me</p>
+          <h1>
+            My first models
+            <br />
+            counted trees.
+          </h1>
+          <a className="inline" href={base + 'work/#projects/palms'}>
+            Explore the project <Icon name="external" />
+          </a>
+        </div>
+        <span className="legend">
+          <i />
+          Each dot marks one oil palm
+        </span>
       </div>
-      <div className="profile">
-        <dl>
-          <dt>location</dt>
-          <dd>Taipei, Taiwan</dd>
-          <dt>degree</dt>
-          <dd>M.S. Applied Mathematics</dd>
-          <dt>editor</dt>
-          <dd>VS Code + Vim</dd>
-          <dt>shell</dt>
-          <dd>zsh</dd>
-        </dl>
+      <div className="frame about">
+        <div className="bio">
+          <p>
+            I’m Elliot, an AI engineer based in Taipei. For my master’s in applied mathematics, I used
+            drone imagery to count oil palms and look for signs of disease.
+          </p>
+          <p>
+            Since then, I’ve worked with factory inspectors and legal teams. I like building tools that
+            let people check a model’s work, right down to a solder joint or a line on a scanned page.
+          </p>
+          <p>
+            Outside work, I make iPhone apps. Two of them grew out of my fascination with maps, from the
+            flags of the world to the way Taiwan votes.
+          </p>
+        </div>
         <Activity />
       </div>
-    </div>
+    </section>
   )
 }
 
@@ -116,21 +135,67 @@ const skills = [
     id: 'strata',
   },
 ]
-function Skills() {
+const marks = ['vision', 'document', 'data', 'phone'] as const
+// A family of evolving cross sections, echoing the surface of the globe.
+function Field({ index }: { index: number }) {
   return (
-    <div className="skills">
-      {skills.map((s, i) => (
-        <a href={'#projects/' + s.id} key={s.id}>
-          <span>0{i + 1}</span>
-          <div>
-            <h2>{s.name}</h2>
-            <p>{s.text}</p>
-          </div>
-          <Tags items={s.tools} />
-          <Icon name="arrow" />
-        </a>
-      ))}
-    </div>
+    <svg className="field" viewBox="0 0 440 320" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="strand" x1="0" y1=".15" x2=".96" y2=".83">
+          <stop stopColor="#b1ffce" />
+          <stop offset=".48" stopColor="#73e9c1" />
+          <stop offset="1" stopColor="#378897" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#strand)" strokeWidth=".85">
+        {Array.from({ length: 52 }, (_, i) => {
+          const t = i / 51
+          const a = i * 3.5 + index * 33
+          return (
+            <ellipse
+              key={i}
+              cx={123 + 190 * t}
+              cy={161 + 19 * Math.sin(6 * t + index)}
+              rx={96 + 30 * Math.sin(t * Math.PI)}
+              ry={45 + 38 * t}
+              transform={
+                'rotate(' + a + ' ' + (123 + 190 * t) + ' ' + (161 + 19 * Math.sin(6 * t + index)) + ')'
+              }
+            />
+          )
+        })}
+      </g>
+    </svg>
+  )
+}
+export function Skills() {
+  const [index, setIndex] = useState(0)
+  return (
+    <section id="skills" className="chapter frame split">
+      <div>
+        <p className="eyebrow">Expertise</p>
+        <h1>What I do</h1>
+        <Field index={index} />
+      </div>
+      <div className="specialties">
+        {skills.map((s, i) => (
+          <a
+            onPointerEnter={() => setIndex(i)}
+            onFocus={() => setIndex(i)}
+            key={s.id}
+            href={base + 'work/#projects/' + s.id}
+          >
+            <Icon name={marks[i]} />
+            <div>
+              <h2>{s.name}</h2>
+              <p>{s.text}</p>
+              <small>{s.tools.join('  ·  ')}</small>
+            </div>
+            <Icon name="external" />
+          </a>
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -175,40 +240,46 @@ const jobs = [
     ],
   },
 ]
-function Experience() {
+export function Experience() {
   return (
-    <div className="timeline">
-      {jobs.map((job, i) => (
-        <details key={job.company} open={i === 0}>
-          <summary>
-            <span className="dates">
-              {job.dates}
-              <small>{job.location}, Taiwan</small>
-            </span>
-            <span className="job">
-              <strong>{job.company}</strong>
-              <span>{job.role}</span>
-              <span>{job.summary}</span>
-            </span>
-            <Icon name="down" />
-          </summary>
-          <div className="more">
-            <p>{job.detail}</p>
-            <div>
-              {job.links.map(([id, name]) => (
-                <a key={id} href={'#projects/' + id} className="inline">
-                  {name}
-                  <Icon name="arrow" />
-                </a>
-              ))}
+    <section id="experience" className="frame chapter split">
+      <div>
+        <p className="eyebrow">Experience</p>
+        <h1>Where I’ve worked</h1>
+      </div>
+      <div className="positions">
+        {jobs.map((job, i) => (
+          <details key={job.company} open={i === 0}>
+            <summary>
+              <div>
+                <small>{job.dates}</small>
+                <h2>{job.company}</h2>
+                <p>
+                  {job.role} <span>{job.location}, Taiwan</span>
+                </p>
+              </div>
+              <Icon name="plus" />
+            </summary>
+            <div className="more">
+              <p>
+                {job.summary} {job.detail}
+              </p>
+              <div>
+                {job.links.map(([id, name]) => (
+                  <a key={id} href={base + 'work/#projects/' + id} className="inline">
+                    {name}
+                    <Icon name="external" />
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
-        </details>
-      ))}
-    </div>
+          </details>
+        ))}
+      </div>
+    </section>
   )
 }
-function Contact() {
+export function Contact() {
   const [state, set] = useState<'idle' | 'copied' | 'failed'>('idle')
   useEffect(() => {
     if (state === 'idle') return
@@ -224,66 +295,44 @@ function Contact() {
     }
   }
   return (
-    <div className="contact">
-      <p>
-        I’m open to new roles. If you’re working on computer vision, document AI or an iPhone app, I’d
-        love to hear about it.
-      </p>
-      <div className="reach">
-        <a href={'mailto:' + email}>{email}</a>
-        <button onClick={copy} title="Copy email" aria-label="Copy email address">
-          <Icon name={state === 'copied' ? 'check' : 'copy'} />
-        </button>
+    <section id="contact" className="chapter">
+      <div className="horizon" aria-hidden="true" />
+      <div className="frame">
+        <div>
+          <p className="availability">
+            <i />
+            Open to work
+          </p>
+          <h1>Get in touch</h1>
+          <p>
+            Have a role in mind, a question about my work, or an idea for an app? I’d love to hear from
+            you.
+          </p>
+          <div className="reach">
+            <a href={'mailto:' + email}>
+              {email}
+              <Icon name="external" />
+            </a>
+            <button className="circle" onClick={copy} title="Copy email" aria-label="Copy email address">
+              <Icon name={state === 'copied' ? 'check' : 'copy'} />
+            </button>
+          </div>
+          <small role="status">
+            {state === 'copied'
+              ? 'Copied to clipboard.'
+              : state === 'failed'
+                ? 'Select the email address to copy it manually.'
+                : ''}
+          </small>
+        </div>
+        <footer>
+          <span>© {new Date().getFullYear()} Elliot Su</span>
+          <Socials />
+          <a href={base}>
+            Home <Icon name="arrow" />
+          </a>
+        </footer>
       </div>
-      <small role="status">
-        {state === 'copied'
-          ? 'Copied to clipboard.'
-          : state === 'failed'
-            ? 'Select the address above to copy it manually.'
-            : ''}
-      </small>
-      <div className="networks">
-        <a className="inline" href={github} target="_blank" rel="noreferrer">
-          <Brand name="GitHub" />
-          GitHub
-          <Icon name="external" />
-        </a>
-        <a
-          className="inline"
-          href="https://www.linkedin.com/in/elliot-su/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Brand name="LinkedIn" />
-          LinkedIn
-          <Icon name="external" />
-        </a>
-      </div>
-    </div>
-  )
-}
-
-const pages = {
-  about: ['cat about.md', 'About me', About],
-  skills: ['cat skills.yml', 'Skills', Skills],
-  experience: ['git log --oneline', 'Experience', Experience],
-  projects: ['ls ~/projects', 'Projects', Projects],
-  contact: ['cat contact.txt', 'Get in touch', Contact],
-} as const
-export function Page({ active }: { active: WindowId }) {
-  if (active === 'home') return null
-  const [cmd, title, Content] = pages[active]
-  return (
-    <section className={'page ' + active + '-page'}>
-      <div className="prompt">
-        <span>elliot@su</span>
-        <b>:</b>
-        <em>~</em>
-        <i>❯</i>
-        {cmd}
-      </div>
-      <h1>{title}</h1>
-      <Content />
     </section>
   )
 }

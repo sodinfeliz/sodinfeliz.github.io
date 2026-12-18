@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://elliotsu.com/</loc>
+  </url>
+  <url>
+    <loc>https://elliotsu.com/work/</loc>
+  </url>
+  <url>
+    <loc>https://elliotsu.com/about/</loc>
+  </url>
+  <url>
+    <loc>https://elliotsu.com/expertise/</loc>
+  </url>
+  <url>
+    <loc>https://elliotsu.com/experience/</loc>
+  </url>
+  <url>
+    <loc>https://elliotsu.com/contact/</loc>
+  </url>
+  <url>
     <loc>https://elliotsu.com/unfurl/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://elliotsu.com/unfurl/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://elliotsu.com/unfurl/zh/"/>

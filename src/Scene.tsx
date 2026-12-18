@@ -316,13 +316,18 @@ export function Scene({ motion }: { motion: boolean }) {
     }
     const obs = new ResizeObserver(resize)
     obs.observe(layer)
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame)
+      if (entry.isIntersecting && motion) frame = requestAnimationFrame(tick)
+    })
     if (motion) {
       window.addEventListener('pointermove', move)
       document.documentElement.addEventListener('pointerleave', rest)
       window.addEventListener('blur', rest)
-      frame = requestAnimationFrame(tick)
+      visibility.observe(layer)
     }
     return () => {
+      visibility.disconnect()
       closed = true
       cancelAnimationFrame(frame)
       obs.disconnect()

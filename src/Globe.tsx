@@ -78,10 +78,7 @@ function paint(ctx: CanvasRenderingContext2D, view: View, mask: Uint8ClampedArra
   ctx.lineWidth = 0.53
   ctx.strokeStyle = 'rgba(134,229,208,.31)'
   ctx.stroke()
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.font = 'bold 4px monospace'
-  const chars = '·:+=x%#8@'
+
   for (const { x, y, z, light, seed } of screen) {
     const lng = view.lng + Math.atan2(x, z * cos - y * sin) / rad
     const lat = Math.asin(y * cos + z * sin) / rad
@@ -92,7 +89,9 @@ function paint(ctx: CanvasRenderingContext2D, view: View, mask: Uint8ClampedArra
       ctx.fillStyle =
         light > 0.84 ? '#d2fff0' : light > 0.66 ? '#88ffda' : light > 0.36 ? '#51efbb' : '#40cfbd'
       ctx.globalAlpha = (0.65 + light * 0.35) * (0.78 + 0.22 * seed)
-      ctx.fillText(chars[Math.floor(2 + light * 2 + seed * 5)], x * R, -y * R)
+      ctx.beginPath()
+      ctx.arc(x * R, -y * R, 0.76 + 0.44 * light + 0.17 * seed, 0, 2 * PI)
+      ctx.fill()
     } else {
       ctx.globalAlpha = 0.08 + (0.32 * light + 0.15 * (1 - z)) * seed
       ctx.fillStyle = '#54bda3'

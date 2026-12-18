@@ -1,207 +1,165 @@
-import { useState, useEffect } from 'react'
-import { Scene } from './Scene'
+import { useState, useEffect, useRef } from 'react'
 import { Globe } from './Globe'
-import { Brand, Icon } from './Icon'
-import { Wordmark } from './Wordmark'
-import { Shell } from './Shell'
-import { Page } from './Page'
+import { Scene } from './Scene'
+import { Icon } from './Icon'
+import { Monogram, Wordmark } from './Wordmark'
+import { About, Skills, Experience, Contact, Socials } from './Page'
+import { Projects } from './Projects'
 
-export const WINDOWS = ['home', 'about', 'skills', 'experience', 'projects', 'contact'] as const
-export type WindowId = (typeof WINDOWS)[number]
-const icons = ['home', 'about', 'skills', 'experience', 'folder', 'mail'] as const
+import { pages, type PageId } from './routes'
 
-function readHash(): WindowId {
-  return WINDOWS.find((id) => id === location.hash.slice(1).split('/')[0]) || 'home'
+const base = import.meta.env.BASE_URL
+const views = {
+  home: Home,
+  projects: Projects,
+  about: About,
+  skills: Skills,
+  experience: Experience,
+  contact: Contact,
+}
+function Navigation({ active }: { active: PageId }) {
+  const [open, setOpen] = useState(false)
+  const [raised, setRaised] = useState(false)
+  const menu = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    function update() {
+      setRaised(scrollY > 40)
+    }
+    const close = () => setOpen(false)
+    function escape(e: KeyboardEvent) {
+      if (e.key === 'Escape' && open) {
+        close()
+        menu.current?.focus()
+      }
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('pageshow', close)
+    window.addEventListener('keydown', escape)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('pageshow', close)
+      window.removeEventListener('keydown', escape)
+    }
+  }, [open])
+  return (
+    <header
+      className={'mast' + (raised ? ' raised' : '') + (open ? ' expanded' : '')}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
+    >
+      <div className="nav-inner">
+        <a className="signature" href={base} aria-label="Elliot Su home" onClick={() => setOpen(false)}>
+          <Monogram />
+        </a>
+        <button
+          ref={menu}
+          className="menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          aria-controls="links"
+          onClick={() => setOpen(!open)}
+        >
+          <Icon name={open ? 'close' : 'menu'} />
+        </button>
+        <nav id="links" aria-label="Main">
+          {pages
+            .filter((p) => p.id !== 'contact')
+            .map(({ id, label, path }) => (
+              <a
+                key={id}
+                href={base + path}
+                onClick={() => setOpen(false)}
+                aria-current={active === id ? 'page' : undefined}
+              >
+                {label}
+              </a>
+            ))}
+        </nav>
+        <a
+          className="talk"
+          href={base + 'contact/'}
+          aria-current={active === 'contact' ? 'page' : undefined}
+          onClick={() => setOpen(false)}
+        >
+          Get in touch <Icon name="external" />
+        </a>
+      </div>
+    </header>
+  )
 }
 function Clock() {
   const [now, set] = useState(() => new Date())
   useEffect(() => {
-    const t = setInterval(() => set(new Date()), 1000)
-    return () => clearInterval(t)
+    const id = setInterval(() => set(new Date()), 15000)
+    return () => clearInterval(id)
   }, [])
   return (
     <time dateTime={now.toISOString()}>
-      {now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Taipei' })}
+      {now.toLocaleTimeString('en-US', { timeZone: 'Asia/Taipei', hour: 'numeric', minute: '2-digit' })}
     </time>
   )
 }
-function Home({ globe }: { globe: boolean }) {
-  return (
-    <section className="hero" aria-label="Introduction">
-      <div className="intro">
-        <div className="prompt">
-          <span>elliot@su</span>
-          <b>:</b>
-          <em>~</em>
-          <i>❯</i> whoami
-        </div>
-        <Wordmark />
-        <p className="role">
-          Senior AI Engineer
-          <span className="cursor" aria-hidden="true" />
-        </p>
-        <p className="summary">
-          I build AI systems for document review and industrial inspection. After hours, I make apps for
-          iPhone.
-        </p>
-        <div className="actions">
-          <a href="#projects" className="primary">
-            <Icon name="folder" /> View projects
-          </a>
-          <a href="#contact">
-            <Icon name="mail" /> Get in touch
-          </a>
-        </div>
-      </div>
-      {globe && <Globe />}
-    </section>
-  )
-}
-export default function App() {
+function Home() {
   const [globe, toggle] = useState(false)
   const [motion, setMotion] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [active, set] = useState(readHash)
-  function go(next: WindowId) {
-    if (location.hash !== '#' + next) location.hash = next
-    else window.scrollTo(0, 0)
-  }
-  useEffect(() => {
-    const change = () => {
-      set(readHash())
-      window.scrollTo(0, 0)
-    }
-    function keydown(e: KeyboardEvent) {
-      if (
-        e.metaKey ||
-        e.ctrlKey ||
-        e.altKey ||
-        e.shiftKey ||
-        e.defaultPrevented ||
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLSelectElement
-      )
-        return
-      if (/^[0-5]$/.test(e.key)) go(WINDOWS[Number(e.key)])
-    }
-    window.addEventListener('hashchange', change)
-    window.addEventListener('keydown', keydown)
-    return () => {
-      window.removeEventListener('hashchange', change)
-      window.removeEventListener('keydown', keydown)
-    }
-  }, [])
-  useEffect(() => {
-    document.title =
-      'Elliot Su — ' +
-      (active === 'home'
-        ? 'Senior AI Engineer & iOS Developer'
-        : active[0].toUpperCase() + active.slice(1))
-  }, [active])
   return (
-    <>
-      {active === 'home' && !globe && <Scene motion={motion} />}
-      <header className="topbar">
-        <span className="lights" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <a className="identity" href="#home" aria-label="Elliot Su home">
-          <Icon name="terminal" /> <b>elliot@su</b>
-          <span>~/portfolio{active === 'home' ? '' : '/' + active}</span>
-        </a>
-        <div className="tools">
-          <a aria-label="GitHub" href="https://github.com/sodinfeliz" target="_blank" rel="noreferrer">
-            <Brand name="GitHub" />
-            <span>GitHub</span>
+    <section id="home" aria-label="Introduction" className={globe ? 'cosmos' : 'taipei'}>
+      {!globe && <Scene motion={motion} />}
+      <div className="frame hero">
+        <div className="intro">
+          <p className="eyebrow">Senior AI Engineer</p>
+          <Wordmark />
+          <p className="summary">
+            I build AI systems for document review and industrial inspection. After hours, I make iPhone
+            apps.
+          </p>
+          <a className="primary" href={base + 'work/'}>
+            Explore my work <Icon name="arrow" />
           </a>
-          <a
-            aria-label="LinkedIn"
-            href="https://www.linkedin.com/in/elliot-su/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Brand name="LinkedIn" />
-            <span>LinkedIn</span>
-          </a>
-          <button
-            className="hotkey"
-            aria-label="Open terminal"
-            onClick={() => document.querySelector<HTMLInputElement>('#cmd')?.focus()}
-          >
-            <Icon name="search" />
-            <kbd>{/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd>
-          </button>
         </div>
-      </header>
-      <main>
-        <div className="wrap" key={active}>
-          {active === 'home' ? <Home globe={globe} /> : <Page active={active} />}
+        {globe && <Globe />}
+      </div>
+      <div className="below">
+        <div className="social-bar">
+          <Socials />
+          <span className="locale">
+            Taipei, Taiwan <Clock />
+          </span>
         </div>
-      </main>
-      {active === 'home' && (
-        <div className="scenes">
+        <div className="controls">
           {!globe && (
             <button
+              className="circle"
               aria-label={motion ? 'Pause motion' : 'Enable motion'}
               title={motion ? 'Pause motion' : 'Enable motion'}
               onClick={() => setMotion(!motion)}
             >
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d={motion ? 'M4 2h2.6v12H4zM9.5 2H12v12H9.5z' : 'M4 2l10 6-10 6z'} />
-              </svg>
+              <Icon name={motion ? 'pause' : 'play'} />
             </button>
           )}
-          <button onClick={() => toggle(!globe)}>
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              aria-hidden="true"
-            >
-              {globe ? (
-                <path d="M2 18V9h4v9M9 18V4h5v14M11.5 4V1M16 11h2v7M1 18h18" />
-              ) : (
-                <>
-                  <circle cx="10" cy="10" r="8" />
-                  <ellipse cx="10" cy="10" rx="3.5" ry="8" />
-                  <path d="M2 10h16" />
-                </>
-              )}
-            </svg>
+          <button
+            className="switch"
+            aria-label={globe ? 'Show Taipei' : 'Show globe'}
+            onClick={() => toggle(!globe)}
+          >
+            <Icon name={globe ? 'city' : 'globe'} />
             {globe ? 'Taipei' : 'Globe'}
           </button>
         </div>
-      )}
-      <Shell active={active} go={go} />
-      <footer>
-        <nav aria-label="Terminal windows">
-          {WINDOWS.map((id, i) => (
-            <a
-              key={id}
-              href={'#' + id}
-              aria-current={active === id ? 'page' : undefined}
-              aria-keyshortcuts={String(i)}
-            >
-              <Icon name={icons[i]} />
-              <span>{i}</span>
-              {id}
-            </a>
-          ))}
-        </nav>
-        <div className="status">
-          <span className="available">
-            <i />
-            Open to work
-          </span>
-          <span className="clock">
-            TPE <Clock />
-          </span>
-        </div>
-      </footer>
+      </div>
+    </section>
+  )
+}
+export default function App({ active }: { active: PageId }) {
+  const View = views[active]
+  return (
+    <>
+      <Navigation active={active} />
+      <main>
+        <View />
+      </main>
     </>
   )
 }
