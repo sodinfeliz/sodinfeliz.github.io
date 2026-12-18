@@ -24,6 +24,8 @@
   --soft: #b1bfbe;
   --sub: #93a6a5;
   --line: #d2f9ed24;
+  --accent-line: linear-gradient(90deg, #90f6c51f, var(--mint) 90%);
+  --divider: linear-gradient(90deg, #d2f9ed08, var(--line) 36% 64%, #d2f9ed08);
   --side: clamp(26px, 7.25vw, 152px);
   --outer: clamp(24px, 4.6vw, 100px);
   --mast: 90px;
@@ -148,7 +150,7 @@ footer a,
   height: 70px;
   background: #080e11df;
   backdrop-filter: blur(22px);
-  border-color: var(--line);
+  border-image: var(--divider) 1;
 }
 .nav-inner,
 .below {
@@ -185,22 +187,22 @@ nav a {
   text-shadow: 0 1px 8px #050f0f90;
 }
 nav a[aria-current] {
-  color: white;
+  color: #eafffa;
 }
-nav a:after {
+nav a[aria-current] span {
+  display: block;
+  position: relative;
+}
+nav a[aria-current] span:before {
   content: '';
-  background: var(--mint);
-  height: 2px;
-  border-radius: 3px;
-  width: 17px;
   position: absolute;
-  bottom: 3px;
-  left: 50%;
-  transform: translateX(-50%) scaleX(0);
-  transition: transform 0.32s var(--ease);
-}
-nav a[aria-current]:after {
-  transform: translateX(-50%) scaleX(1);
+  pointer-events: none;
+  inset: -4px max(-11px, -0.9vw);
+  background:
+    linear-gradient(135deg, transparent 5px, var(--mint) 5.25px 6.75px, transparent 7px) left top,
+    linear-gradient(-45deg, transparent 5px, var(--mint) 5.25px 6.75px, transparent 7px) right bottom;
+  background-repeat: no-repeat;
+  background-size: 11px 11px;
 }
 .talk,
 .circle,
@@ -255,10 +257,7 @@ nav a[aria-current]:after {
   content: '';
   height: 1px;
   width: 37px;
-  background: currentColor;
-}
-.intro .eyebrow:before {
-  background: linear-gradient(90deg, #90f6c51f, currentColor 90%);
+  background: var(--accent-line);
 }
 .intro h1 {
   width: 98%;
@@ -349,6 +348,7 @@ nav a[aria-current]:after {
 .locale {
   color: #d8e3e1;
   border-left: 1px solid #effefa47;
+  border-image: linear-gradient(#effefa0d, #effefa66, #effefa0d) 1;
   padding-left: 24px;
   font-size: 13px;
   line-height: 18px;
@@ -500,7 +500,7 @@ small,
 .filters button[aria-pressed='true'],
 .filters button:hover {
   color: var(--mint);
-  border-color: currentColor;
+  border-image: var(--accent-line) 1;
 }
 .gallery {
   display: grid;
@@ -770,6 +770,7 @@ article small {
 }
 .case-links {
   border-top: 1px solid var(--line);
+  border-image: var(--divider) 1;
   padding-top: 16px;
   gap: 10px;
 }
@@ -804,6 +805,7 @@ article small {
 }
 .activity {
   border-top: 1px solid var(--line);
+  border-image: var(--divider) 1;
   padding-top: 20px;
   margin-top: 30px;
 }
@@ -861,6 +863,7 @@ summary {
 .specialties a + a,
 details + details {
   border-top: 1px solid var(--line);
+  border-image: var(--divider) 1;
 }
 .specialties a:first-child,
 details:first-child summary {
@@ -981,6 +984,7 @@ footer {
   padding: 32px 0;
   margin-top: clamp(40px, 6vh, 100px);
   border-top: 1px solid var(--line);
+  border-image: var(--divider) 1;
   justify-content: space-between;
   color: var(--soft);
   font-size: 14px;
@@ -1101,6 +1105,7 @@ footer .icon {
     background: #081012fa;
     gap: 0;
     border-bottom: 1px solid var(--line);
+    border-image: var(--divider) 1;
     animation: enter 0.32s var(--ease);
   }
   nav a {
@@ -1108,16 +1113,12 @@ footer .icon {
     align-items: center;
     justify-content: space-between;
     border-top: 1px solid var(--line);
+    border-image: var(--divider) 1;
     font-size: 21px;
     letter-spacing: -0.035em;
   }
-  nav a:after {
-    position: static;
-    transform: none;
-    opacity: 0;
-  }
-  nav a[aria-current]:after {
-    opacity: 1;
+  nav a[aria-current] span:before {
+    inset-inline: -11px;
   }
   #home {
     align-items: end;
@@ -1125,16 +1126,12 @@ footer .icon {
   .hero {
     grid-template-columns: 1fr;
     justify-items: center;
-    gap: 30px;
-    padding: clamp(240px, min(83vw, 41svh), 530px) 0 113px;
+    grid-template-rows: minmax(clamp(240px, min(83vw, 41svh), 530px), 1fr) auto;
+    min-height: 100svh;
+    padding: 0 0 113px;
   }
   .intro {
     width: min(100%, 550px);
-  }
-  .cosmos .hero {
-    padding-top: calc(var(--mast) + 16px);
-  }
-  .cosmos .intro {
     grid-row: 2;
   }
   .intro h1 {
@@ -1474,7 +1471,7 @@ main:has(.chapter) {
   position: absolute;
   left: -29px;
   width: 1px;
-  background: var(--line);
+  background: linear-gradient(var(--line), #90f6c552 40%, var(--line));
   inset-block: 0 -1px;
 }
 .positions details:first-child:before {

@@ -73,7 +73,7 @@ function Navigation({ active }: { active: PageId }) {
                 onClick={() => setOpen(false)}
                 aria-current={active === id ? 'page' : undefined}
               >
-                {label}
+                <span>{label}</span>
               </a>
             ))}
         </nav>
