@@ -257,6 +257,9 @@ nav a[aria-current]:after {
   width: 37px;
   background: currentColor;
 }
+.intro .eyebrow:before {
+  background: linear-gradient(90deg, #90f6c51f, currentColor 90%);
+}
 .intro h1 {
   width: 98%;
   margin: clamp(24px, 3.2vh, 42px) 0 clamp(21px, 3vh, 38px);
@@ -276,27 +279,52 @@ nav a[aria-current]:after {
   text-shadow: 0 2px 12px #08151a;
 }
 .primary {
+  position: relative;
+  isolation: isolate;
   justify-content: center;
-  gap: 26px;
+  gap: 25px;
   margin-top: clamp(28px, 4.8vh, 56px);
   width: fit-content;
-  border-radius: 100px;
-  padding: 0 25px;
-  min-height: 55px;
-  background: var(--mint);
-  color: #0a2019;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  font-size: 15px;
+  padding: 0 23px 0 25px;
+  min-height: 52px;
+  color: var(--ink);
+  font:
+    560 16px/1.25 'Space Grotesk',
+    sans-serif;
+  letter-spacing: -0.026em;
+}
+.primary:before,
+.primary:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 11px) 100%, 0 100%, 0 14px);
+}
+.primary:before {
+  background: linear-gradient(125deg, #abffd1, #77b79e88 38%, #92e3cb56 68%, #93f5c6);
+}
+.primary:after {
+  inset: 1px;
+  background: linear-gradient(105deg, #18342e, #0c1b1c);
+  transition: opacity 0.35s;
 }
 .primary svg {
-  width: 21px;
-  height: 21px;
+  width: 22px;
+  height: 22px;
+  color: var(--mint);
+  scale: 1.24;
+  stroke-width: 1.5;
+  transition: transform 0.4s var(--ease);
 }
 .primary:hover {
-  color: #091f19;
-  background: #bdffdc;
-  transform: translateY(-2px);
+  color: var(--ink);
+}
+.primary:is(:hover, :focus-visible):after {
+  opacity: 0.68;
+}
+.primary:is(:hover, :focus-visible) svg {
+  transform: translateX(3px);
 }
 .below {
   position: absolute;
@@ -1008,12 +1036,6 @@ footer .icon {
     font-size: 16px;
     max-width: 31ch;
   }
-  .primary {
-    min-height: 50px;
-    font-size: 14px;
-    padding: 0 22px;
-    gap: 20px;
-  }
   .case {
     grid-template-columns: 41% 59%;
   }
@@ -1135,6 +1157,9 @@ footer .icon {
   .primary {
     margin-top: 22px;
     min-height: 48px;
+    padding-inline: 20px;
+    gap: 19px;
+    font-size: 15px;
   }
   .below {
     bottom: max(23px, env(safe-area-inset-bottom));

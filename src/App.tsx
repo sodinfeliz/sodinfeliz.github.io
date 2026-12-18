@@ -112,8 +112,8 @@ function Home() {
           <p className="eyebrow">Senior AI Engineer</p>
           <Wordmark />
           <p className="summary">
-            I build AI systems for document review and industrial inspection. After hours, I make iPhone
-            apps.
+            I build AI that helps people see what they might miss. I also create iPhone apps inspired by
+            my curiosity about the world.
           </p>
           <a className="primary" href={base + 'work/'}>
             Explore my work <Icon name="arrow" />
