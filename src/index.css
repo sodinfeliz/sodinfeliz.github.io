@@ -188,20 +188,49 @@ nav a {
 nav a[aria-current] {
   color: #eafffa;
 }
-nav a[aria-current] span {
+nav a span {
+  --corner-offset: max(-11px, -0.9vw);
   display: block;
   position: relative;
 }
-nav a[aria-current] span:before {
+nav a span::before,
+nav a span::after {
   content: '';
   position: absolute;
   pointer-events: none;
-  inset: -4px max(-11px, -0.9vw);
-  background:
-    linear-gradient(135deg, transparent 5px, var(--mint) 5.25px 6.75px, transparent 7px) left top,
-    linear-gradient(-45deg, transparent 5px, var(--mint) 5.25px 6.75px, transparent 7px) right bottom;
-  background-repeat: no-repeat;
-  background-size: 11px 11px;
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(135deg, transparent 5px, var(--mint) 5.25px 6.75px, transparent 7px);
+  opacity: 0;
+  transform: translate(-55%, 55%) scale(0.93);
+  clip-path: polygon(0 100%, 0 96%, 4% 100%);
+  transition:
+    opacity 125ms var(--ease),
+    transform 150ms var(--ease),
+    clip-path 150ms var(--ease);
+}
+nav a span::before {
+  top: -4px;
+  left: var(--corner-offset);
+}
+nav a span::after {
+  bottom: -4px;
+  right: var(--corner-offset);
+  rotate: 180deg;
+}
+nav a[aria-current] span::before,
+nav a[aria-current] span::after {
+  opacity: 1;
+  transform: none;
+  clip-path: polygon(0 100%, 0 -100%, 200% 100%);
+  transition-duration: 100ms, 250ms, 250ms;
+}
+nav a[aria-current] span::after {
+  transition-delay: 35ms;
+}
+body:has(:focus-visible) nav a span::before,
+body:has(:focus-visible) nav a span::after {
+  transition: none;
 }
 .talk,
 .circle,
@@ -1350,8 +1379,8 @@ footer .icon {
     font-size: 21px;
     letter-spacing: -0.035em;
   }
-  nav a[aria-current] span:before {
-    inset-inline: -11px;
+  nav a span {
+    --corner-offset: -11px;
   }
   #home {
     align-items: end;
