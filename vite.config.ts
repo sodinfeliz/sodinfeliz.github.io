@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { pages } from './src/routes'
+import { pages, pageTitle } from './src/routes'
 
 export default defineConfig({
   plugins: [
@@ -16,7 +16,7 @@ export default defineConfig({
           this.error('Missing homepage template')
         for (const page of pages) {
           if (page.id === 'home') continue
-          const title = page.label + ' — Elliot Su'
+          const title = pageTitle(page)
           const source = home.source
             .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
             .replace(/(property="og:title" content=")[^"]+/, '$1' + title)

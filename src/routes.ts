@@ -1,6 +1,13 @@
 // These paths are shared by the navigation and the static GitHub Pages build.
 export const pages = [
-  { id: 'home', label: 'Home', path: '' },
+  {
+    id: 'home',
+    label: 'Home',
+    path: '',
+    ogDescription: 'Computer vision, document AI and independent iPhone apps. Based in Taipei, Taiwan.',
+    description:
+      'Elliot Su is a senior AI engineer in Taipei working on computer vision and document AI. Explore his projects and independent iPhone apps.',
+  },
   {
     id: 'projects',
     label: 'Work',
@@ -35,4 +42,11 @@ export const pages = [
     description: 'Contact Elliot Su about AI engineering, computer vision and independent iPhone apps.',
   },
 ] as const
-export type PageId = (typeof pages)[number]['id']
+export type Page = (typeof pages)[number]
+export type PageId = Page['id']
+
+export function pageTitle(page: Page) {
+  return page.id === 'home'
+    ? 'Elliot Su — Senior AI Engineer & iOS Developer'
+    : page.label + ' — Elliot Su'
+}

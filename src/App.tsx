@@ -159,7 +159,7 @@ export default function App({ active }: { active: PageId }) {
   return (
     <>
       <Navigation active={active} />
-      <main>
+      <main tabIndex={-1}>
         <View />
       </main>
     </>

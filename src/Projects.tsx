@@ -278,6 +278,10 @@ export function Projects() {
   }, [])
   const featured = items === all ? all[0] : undefined
   const upcoming = items[active ? (items.indexOf(active) + 1) % items.length : 0]
+  function selectCategory(category: string) {
+    history.replaceState({ ...history.state, category }, '')
+    choose(category)
+  }
   function next() {
     history.replaceState(history.state, '', '#projects/' + upcoming.id)
     set(upcoming)
@@ -298,7 +302,7 @@ export function Projects() {
         </div>
         <div className="filters" role="group" aria-label="Filter projects">
           {categories.map((c) => (
-            <button key={c} aria-pressed={c === filter} onClick={() => choose(c)}>
+            <button key={c} aria-pressed={c === filter} onClick={() => selectCategory(c)}>
               {c}
             </button>
           ))}
