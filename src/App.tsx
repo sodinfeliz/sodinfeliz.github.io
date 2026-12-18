@@ -1,67 +1,166 @@
-import { useCallback, useEffect, useState } from 'react'
-import TitleBar from './components/TitleBar'
-import TmuxBar from './components/TmuxBar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Skills from './components/Skills'
-import Experience from './components/Experience'
-import Projects from './components/Projects'
-import Contact from './components/Contact'
+import { useState, useEffect } from 'react'
+import { Globe } from './Globe'
+import { Brand, Icon } from './Icon'
+import { Wordmark } from './Wordmark'
+import { Shell } from './Shell'
+import { Page } from './Page'
 
 export const WINDOWS = ['home', 'about', 'skills', 'experience', 'projects', 'contact'] as const
 export type WindowId = (typeof WINDOWS)[number]
+const icons = ['home', 'about', 'skills', 'experience', 'folder', 'mail'] as const
 
 function readHash(): WindowId {
-  const hash = window.location.hash.replace('#', '')
-  return (WINDOWS as readonly string[]).includes(hash) ? (hash as WindowId) : 'home'
+  return WINDOWS.find((id) => id === location.hash.slice(1).split('/')[0]) || 'home'
 }
-
-function App() {
-  const [active, setActive] = useState<WindowId>(() => readHash())
-
-  const switchTo = useCallback((id: WindowId) => {
-    setActive(id)
-    history.replaceState(null, '', id === 'home' ? window.location.pathname : `#${id}`)
-    window.scrollTo(0, 0)
-  }, [])
-
+function Clock() {
+  const [now, set] = useState(() => new Date())
   useEffect(() => {
-    const onHash = () => setActive(readHash())
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
+    const t = setInterval(() => set(new Date()), 1000)
+    return () => clearInterval(t)
   }, [])
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return
-      const target = e.target as HTMLElement
-      if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return
-      const idx = Number(e.key)
-      if (!Number.isNaN(idx) && idx >= 0 && idx < WINDOWS.length) {
-        switchTo(WINDOWS[idx])
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [switchTo])
-
   return (
-    <div className="scanlines">
-      <div className="bg-glow" />
-      <TitleBar />
-      <main style={{ position: 'relative', zIndex: 1, paddingTop: '44px', paddingBottom: '50px' }}>
-        <div key={active} className="window-enter">
-          {active === 'home' && <Hero onNavigate={switchTo} />}
-          {active === 'about' && <About />}
-          {active === 'skills' && <Skills />}
-          {active === 'experience' && <Experience />}
-          {active === 'projects' && <Projects />}
-          {active === 'contact' && <Contact />}
-        </div>
-      </main>
-      <TmuxBar active={active} onSelect={switchTo} />
-    </div>
+    <time dateTime={now.toISOString()}>
+      {now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Taipei' })}
+    </time>
   )
 }
-
-export default App
+function Home() {
+  return (
+    <section className="hero" aria-label="Introduction">
+      <div className="intro">
+        <div className="prompt">
+          <span>elliot@su</span>
+          <b>:</b>
+          <em>~</em>
+          <i>❯</i> whoami
+        </div>
+        <Wordmark />
+        <p className="role">
+          Senior AI Engineer
+          <span className="cursor" aria-hidden="true" />
+        </p>
+        <p className="summary">
+          I build AI systems for document review and industrial inspection. After hours, I make apps for
+          iPhone.
+        </p>
+        <div className="actions">
+          <a href="#projects" className="primary">
+            <Icon name="folder" /> View projects
+          </a>
+          <a href="#contact">
+            <Icon name="mail" /> Get in touch
+          </a>
+        </div>
+      </div>
+      <Globe />
+    </section>
+  )
+}
+export default function App() {
+  const [active, set] = useState(readHash)
+  function go(next: WindowId) {
+    if (location.hash !== '#' + next) location.hash = next
+    else window.scrollTo(0, 0)
+  }
+  useEffect(() => {
+    const change = () => {
+      set(readHash())
+      window.scrollTo(0, 0)
+    }
+    function keydown(e: KeyboardEvent) {
+      if (
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.shiftKey ||
+        e.defaultPrevented ||
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLSelectElement
+      )
+        return
+      if (/^[0-5]$/.test(e.key)) go(WINDOWS[Number(e.key)])
+    }
+    window.addEventListener('hashchange', change)
+    window.addEventListener('keydown', keydown)
+    return () => {
+      window.removeEventListener('hashchange', change)
+      window.removeEventListener('keydown', keydown)
+    }
+  }, [])
+  useEffect(() => {
+    document.title =
+      'Elliot Su — ' +
+      (active === 'home'
+        ? 'Senior AI Engineer & iOS Developer'
+        : active[0].toUpperCase() + active.slice(1))
+  }, [active])
+  return (
+    <>
+      <header className="topbar">
+        <span className="lights" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <a className="identity" href="#home" aria-label="Elliot Su home">
+          <Icon name="terminal" /> <b>elliot@su</b>
+          <span>~/portfolio{active === 'home' ? '' : '/' + active}</span>
+        </a>
+        <div className="tools">
+          <a aria-label="GitHub" href="https://github.com/sodinfeliz" target="_blank" rel="noreferrer">
+            <Brand name="GitHub" />
+            <span>GitHub</span>
+          </a>
+          <a
+            aria-label="LinkedIn"
+            href="https://www.linkedin.com/in/elliot-su/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Brand name="LinkedIn" />
+            <span>LinkedIn</span>
+          </a>
+          <button
+            className="hotkey"
+            aria-label="Open terminal"
+            onClick={() => document.querySelector<HTMLInputElement>('#cmd')?.focus()}
+          >
+            <Icon name="search" />
+            <kbd>{/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd>
+          </button>
+        </div>
+      </header>
+      <main>
+        <div className="wrap" key={active}>
+          {active === 'home' ? <Home /> : <Page active={active} />}
+        </div>
+      </main>
+      <Shell active={active} go={go} />
+      <footer>
+        <nav aria-label="Terminal windows">
+          {WINDOWS.map((id, i) => (
+            <a
+              key={id}
+              href={'#' + id}
+              aria-current={active === id ? 'page' : undefined}
+              aria-keyshortcuts={String(i)}
+            >
+              <Icon name={icons[i]} />
+              <span>{i}</span>
+              {id}
+            </a>
+          ))}
+        </nav>
+        <div className="status">
+          <span className="available">
+            <i />
+            Open to work
+          </span>
+          <span className="clock">
+            TPE <Clock />
+          </span>
+        </div>
+      </footer>
+    </>
+  )
+}
