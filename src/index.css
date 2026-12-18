@@ -607,52 +607,193 @@ small,
   transform: rotate(90deg);
 }
 .strata {
-  --accent: #ef4427;
-  background: #ede7d9;
+  --paper: url('/strata/images/paper.svg');
+  --vermilion: #f13417;
+  color: #181714;
+  background:
+    var(--paper) 0 0 / 256px 256px,
+    linear-gradient(115deg, #fbf7ee, #f4f0e7);
 }
-.case .flips {
+.strata-poster {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+}
+.strata-poster svg {
+  position: relative;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #241f19;
+}
+.strata-poster:after {
+  content: '';
+  position: absolute;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: 23%;
+  right: -5%;
+  background:
+    var(--paper) 0 0 / 256px 256px,
+    var(--vermilion);
+  z-index: -1;
+}
+.strata-title {
+  position: absolute;
+  left: 5.5%;
+  top: 28%;
+  width: 43%;
+  text-align: center;
+  font:
+    500 4.5cqw/1 Baskerville,
+    'Times New Roman',
+    serif;
+  letter-spacing: 0.08em;
+}
+.strata-title img {
+  width: 100%;
+  margin-bottom: 3cqw;
+}
+.strata-phone {
+  position: absolute;
+  width: 41%;
+  left: 55%;
+  top: 11%;
+  padding: 1.7%;
+  background: #171717;
+  border-radius: 17% / 8%;
+  box-shadow:
+    0 0 0 0.32cqw #8a8680,
+    0 0 0 0.55cqw #24211f,
+    1cqw 3cqw 6cqw #42231040;
+}
+.strata-phone img {
+  width: 100%;
+  height: auto;
+  border-radius: 14.925% / 6.865%;
+}
+.strata-phone:after {
+  content: '';
+  position: absolute;
+  width: 27%;
+  height: 3.6%;
+  left: 36.5%;
+  top: 3.25%;
+  background: #050505;
+  border-radius: 99px;
+}
+.case .strata-stories {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 5%;
-  color: #23201d;
+  gap: 6%;
   container-type: inline-size;
-  background: #f3efe7;
-  padding-inline: 5%;
+  touch-action: pan-y pinch-zoom;
+  padding: 0 5%;
 }
-/* The app screenshot is 402 points wide. Frame its 360-point comparison map. */
-.flip-map {
-  width: 55%;
-  aspect-ratio: 360/482;
-  overflow: hidden;
+/* These crops use the 402-point source screens, including the wider village sheet. */
+.story-art {
+  width: 53%;
+  display: grid;
+  gap: 3cqw;
+}
+.story-art > div {
+  aspect-ratio: 360 / var(--h);
   position: relative;
-  border-radius: 6% / 4.5%;
+  overflow: hidden;
+  border-radius: 3cqw;
+  box-shadow:
+    1px 2px 4px #321b0b0f,
+    5px 12px 24px -8px #301b102e;
 }
-.flip-map img {
+.story-art img {
   position: absolute;
   width: 111.667%;
   left: -5.833%;
-  top: -41.5%;
+  top: calc(-100% * var(--y, 125) / var(--h));
 }
-.flips figcaption {
-  width: 40%;
-  font-size: clamp(13px, 4cqw, 19px);
+.story-art.flips > div {
+  --y: 199;
+  --h: 477;
+}
+.story-art.village > div:first-child {
+  --h: 364;
+}
+.story-art.village > div:last-child {
+  --y: 493;
+  --h: 299;
+  aspect-ratio: 382 / var(--h);
+}
+.story-art.village > div:last-child img {
+  left: -2.618%;
+  width: 105.236%;
+}
+.story-art.city > div:first-child {
+  --h: 348;
+}
+.story-art.city > div:last-child {
+  --y: 489;
+  --h: 210;
+}
+.story-note {
+  width: 41%;
+  font-size: clamp(14px, 4cqw, 19px);
   line-height: 1.38;
-  letter-spacing: -0.012em;
   text-wrap: pretty;
 }
-.flips figcaption span {
-  font-size: 0.85em;
-  font-weight: 650;
-  color: #7b3423;
+.story-note > div:first-child {
+  min-height: 9.8em;
 }
-.flips figcaption strong {
+.story-note span {
+  font-size: 0.82em;
+  font-weight: 650;
+  color: #46423c;
+}
+.story-note strong {
   display: block;
   font:
-    600 8.1cqw/1 'Space Grotesk',
-    sans-serif;
-  letter-spacing: -0.05em;
-  margin: 1.9cqw 0;
+    600 9.5cqw/1 Baskerville,
+    'Times New Roman',
+    serif;
+  color: var(--vermilion);
+  letter-spacing: -0.04em;
+  margin: 2cqw 0;
+}
+.story-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 6cqw - 14px, 16px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.story-controls span {
+  flex: 0 0 2.25em;
+  text-align: center;
+}
+.story-controls button {
+  color: #181714;
+  width: 44px;
+  flex-shrink: 0;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #241f1977;
+  border-radius: 50%;
+}
+.story-controls button:first-child svg {
+  transform: rotate(180deg);
+}
+.story-controls button:focus-visible {
+  outline-color: #922d1b;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .story-controls button:hover {
+    color: #fffdf8;
+    background: #181714;
+  }
 }
 .unfurl {
   --accent: #619c9b;
@@ -1325,20 +1466,32 @@ footer .icon {
   .case-links button {
     font-size: 14px;
   }
-  .case .flips {
+  .case .strata-stories {
     padding: 0;
     container-type: size;
     gap: 4%;
   }
-  .flip-map {
-    width: min(47cqw, 63cqh);
+  .story-art {
+    width: min(46cqw, 48cqh);
+    gap: 2cqw;
   }
-  .flips figcaption {
-    width: min(39cqw, 56cqh);
-    font-size: clamp(12px, 4cqw, 16px);
+  .story-note {
+    width: min(44cqw, 75cqh);
+    font-size: clamp(12px, 3.7cqw, 15px);
   }
-  .flips figcaption strong {
-    font-size: min(7.5cqw, 10cqh);
+  .story-note > div:first-child {
+    min-height: 9.3em;
+  }
+  .story-note strong {
+    margin-block: 1.2cqw;
+    font-size: min(8.4cqw, 12cqh);
+  }
+  .story-note > div:first-child span {
+    display: block;
+    max-width: calc(47cqw - 53px);
+  }
+  .story-controls {
+    gap: 4px;
   }
   .dismiss {
     position: sticky;
@@ -1459,6 +1612,10 @@ footer .icon {
   }
   .cover {
     aspect-ratio: 1.35;
+  }
+  .strata-phone {
+    top: 9%;
+    width: 39.5%;
   }
 
   .heatmap {

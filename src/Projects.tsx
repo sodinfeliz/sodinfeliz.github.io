@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import { Icon } from './Icon'
+import { StrataPoster, StrataStories } from './StrataVisual'
 import { ProjectDemo, type DemoId } from './ProjectDemo'
 
 const base = import.meta.env.BASE_URL
@@ -12,6 +13,7 @@ type Project = {
   story: string
   tools: string[]
   screens?: { first: string; second: string; width: number; height: number }
+  icon?: string
   alt?: string
   demo?: DemoId
 }
@@ -28,20 +30,14 @@ const all: Project[] = [
   },
   {
     id: 'strata',
-    title: '選舉板塊',
+    title: 'Strata | 選舉板塊',
     lang: 'zh-Hant',
     client: 'Independent · iOS',
-    headline: 'Three decades of elections on one map.',
+    headline: 'Taiwan’s elections, village by village.',
     story:
-      'How has your neighborhood voted since 1992? I built an offline map of Taiwan’s elections through 2026. Pick a county, zoom in to a village and compare results across years.',
+      'I built Strata to explore how Taiwan votes. Its offline map brings together election results from 1992 to 2026, so you can compare regions or see how voting patterns have changed in your own neighborhood.',
     tools: ['SwiftUI', 'SQLite', 'Python'],
-    screens: {
-      first: 'strata/images/nation.webp',
-      second: 'strata/images/compare2.webp',
-      width: 840,
-      height: 1827,
-    },
-    alt: 'Taiwan election results by county',
+    icon: 'strata/images/app-icon.png?v=382032c3',
   },
   {
     id: 'palms',
@@ -55,6 +51,7 @@ const all: Project[] = [
   },
   {
     id: 'unfurl',
+    icon: 'unfurl/images/app-icon.png',
     title: 'Unfurl',
     client: 'Independent · iOS',
     headline: 'Five flags a day, one globe to fill.',
@@ -100,6 +97,7 @@ const all: Project[] = [
   },
   {
     id: 'ember',
+    icon: 'ember/images/app-icon.png',
     title: 'Ember',
     client: 'Independent · iOS',
     headline: 'When does that free trial end?',
@@ -125,27 +123,13 @@ const all: Project[] = [
     demo: 'tao',
   },
 ]
-const apps = all.filter((p) => p.screens)
-const work = all.filter((p) => !p.screens)
+const apps = all.filter((p) => p.icon)
+const work = all.filter((p) => !p.icon)
 const categories = ['All', 'iPhone apps', 'AI engineering'] as const
 const readProject = () => all.find((p) => location.hash === '#projects/' + p.id)
 function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.demo) return <ProjectDemo id={p.demo} full={full} />
-  if (full && p.id === 'strata')
-    return (
-      <figure className="cover strata flips">
-        <div className="flip-map">
-          <img
-            src={base + 'strata/images/compare2.webp'}
-            alt="Map of Taiwan showing changes in local election winners by county and city"
-          />
-        </div>
-        <figcaption>
-          <span>2022 → 2026</span>
-          <strong>10 of 22</strong> counties and cities changed parties.
-        </figcaption>
-      </figure>
-    )
+  if (p.id === 'strata') return full ? <StrataStories /> : <StrataPoster />
   if (p.screens)
     return (
       <div className={'cover devices ' + p.id}>
@@ -159,7 +143,7 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
           alt=""
         />
         <img
-          loading={full || p.id === 'strata' ? 'eager' : 'lazy'}
+          loading={full ? 'eager' : 'lazy'}
           className="first"
           src={base + p.screens.first}
           width={p.screens.width}
@@ -237,9 +221,7 @@ function CaseStudy({
         <Visual key={p.id} p={p} full />
         <article>
           <div className="client">
-            {p.screens && (
-              <img width="38" height="38" src={base + p.id + '/images/app-icon.png'} alt="" />
-            )}
+            {p.icon && <img width="38" height="38" src={base + p.icon} alt="" />}
             <div>
               {p.client}
               <h2 id="case-title" aria-live="polite" lang={p.lang}>
@@ -251,7 +233,7 @@ function CaseStudy({
           <p>{p.story}</p>
           <small>{p.tools.join('  ·  ')}</small>
           <div className="case-links">
-            {p.screens && (
+            {p.icon && (
               <a
                 className="inline"
                 href={'https://elliotsu.com/' + p.id + '/'}
