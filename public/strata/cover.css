@@ -7,6 +7,10 @@
   color:var(--ink); background:var(--paper);
   font:16px/1.65 "PingFang TC","Noto Sans TC",sans-serif;
   scroll-behavior:smooth;
+  --story-height:max(720px,100svh,min(60vw,940px));
+  --trim:clamp(36px,6svh,64px);
+  /* The trimmed space comes entirely from above the story. */
+  --story-offset:calc(var(--trim) + (max(100dvh,540px) - var(--story-height)) / 2);
 }
 * { box-sizing:border-box }
 body,h1,h2,p,ol { margin:0 }
@@ -48,11 +52,11 @@ nav,footer { justify-content:space-between; padding:0 4.5vw; height:clamp(80px,1
 .screen,.frame { position:absolute }
 .screen { top:2.5%; left:5.333%; width:89.334%; height:95%; border-radius:14.925% / 6.865% }
 .frame { width:100%; height:100% }
-.next { position:absolute; left:4.5vw; bottom:4.5%; gap:13px; color:var(--sub); font-size:14px; letter-spacing:.14em }
+.next { position:absolute; left:4.5vw; bottom:max(4.5%,var(--story-offset) + 8px); gap:13px; color:var(--sub); font-size:14px; letter-spacing:.14em }
 .next svg { width:15px }
 #stories {
-  --trim:clamp(36px,6svh,64px);
-  min-height:calc(max(720px,100svh,min(60vw,940px)) - var(--trim));
+  min-height:calc(var(--story-height) - var(--trim));
+  scroll-margin-block-start:var(--story-offset);
   display:grid; align-items:center; padding-block:calc(65px - var(--trim)) 65px;
 }
 /* Keep the ink aligned with the cards as the space above them shrinks. */
@@ -149,7 +153,7 @@ footer { border-top:1px solid var(--hair) }
   .phone { top:calc(var(--poster) * .455); width:min(71vw,367px); left:49%; transform:translateX(-50%) }
   .sun { width:min(91vw,475px); left:88%; top:calc(var(--poster) * .61) }
   .next { display:none }
-  #stories { --trim:18px; padding:calc(48px - var(--trim)) 0 32px }
+  #stories { --trim:18px; scroll-margin-block-start:0; padding:calc(48px - var(--trim)) 0 32px }
   .story-layout,.atlas { display:flex; flex-direction:column; width:min(86vw,485px); gap:36px }
   .story-layout { flex-direction:column-reverse }
   .story-text { width:100% }
