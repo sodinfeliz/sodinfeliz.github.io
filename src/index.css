@@ -498,17 +498,11 @@ small,
   scale: 1.05;
 }
 .cover > img,
-.cover video,
-.graphic {
+.cover video {
   position: absolute;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.inspection img {
-  object-fit: contain;
-  width: 84%;
-  height: 84%;
 }
 .caption,
 .case-links {
@@ -529,11 +523,55 @@ small,
   transition: transform 0.32s;
 }
 .gallery a:hover .icon {
-  transform: translate(3px, -3px);
+  transform: rotate(90deg);
 }
 .strata {
   --accent: #ef4427;
   background: #ede7d9;
+}
+.case .flips {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5%;
+  color: #23201d;
+  container-type: inline-size;
+  background: #f3efe7;
+  padding-inline: 5%;
+}
+/* The app screenshot is 402 points wide. Frame its 360-point comparison map. */
+.flip-map {
+  width: 55%;
+  aspect-ratio: 360/482;
+  overflow: hidden;
+  position: relative;
+  border-radius: 6% / 4.5%;
+}
+.flip-map img {
+  position: absolute;
+  width: 111.667%;
+  left: -5.833%;
+  top: -41.5%;
+}
+.flips figcaption {
+  width: 40%;
+  font-size: clamp(13px, 4cqw, 19px);
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.flips figcaption span {
+  font-size: 0.85em;
+  font-weight: 650;
+  color: #7b3423;
+}
+.flips figcaption strong {
+  display: block;
+  font:
+    600 8.1cqw/1 'Space Grotesk',
+    sans-serif;
+  letter-spacing: -0.05em;
+  margin: 1.9cqw 0;
 }
 .unfurl {
   --accent: #619c9b;
@@ -590,17 +628,34 @@ small,
   box-shadow: none;
   filter: drop-shadow(0 9px 16px #0004);
 }
-.evidence {
-  color: #a9ebd2;
-  background: radial-gradient(at 27% 74%, #244849, #102227);
+.inspection {
+  background: #0b1920;
 }
-.tao {
-  color: #c5c5ff;
-  background: radial-gradient(at 67% 94%, #44405d, #171a27);
+.targets {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
 }
-.drafting {
-  color: #baddff;
-  background: radial-gradient(at 10% 40%, #2b4760, #121f32);
+.targets span {
+  align-self: center;
+  justify-self: center;
+  width: 86%;
+  height: 72%;
+  outline: 1px solid #8ce9cf77;
+  color: var(--mint);
+  font-size: 12px;
+  padding: 3px 7px;
+  text-shadow: 0 1px 2px black;
+}
+.case .inspection img,
+.case .targets {
+  aspect-ratio: 392/256;
+  width: 100%;
+  height: auto;
+  inset: auto;
+  object-fit: contain;
 }
 dialog {
   padding: 0;
@@ -658,6 +713,7 @@ article {
 }
 .client {
   gap: 14px;
+  margin-right: 24px;
 }
 .client img {
   border-radius: 22%;
@@ -684,27 +740,25 @@ article small {
   display: block;
   margin: 20px 0 28px;
 }
-article ol {
-  display: flex;
-  gap: 6px 12px;
-  flex-wrap: wrap;
-  list-style: none;
-  padding: 0;
-  color: var(--mint);
-  font-size: 14px;
-}
-article li + li:before {
-  content: '→';
-  margin-right: 12px;
-}
 .case-links {
   border-top: 1px solid var(--line);
-  padding-top: 18px;
+  padding-top: 16px;
   gap: 10px;
 }
 .case-links button {
   margin-left: auto;
+  text-align: right;
   color: var(--ink);
+}
+.case-links a {
+  flex-shrink: 0;
+}
+.next-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--sub);
+  margin-bottom: 1px;
 }
 .case-links button:hover {
   color: var(--mint);
@@ -824,8 +878,9 @@ summary span:before {
 summary h2 {
   margin-top: 8px;
 }
-summary small {
-  color: var(--mint);
+summary strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 summary:hover,
 details[open] summary svg {
@@ -1131,7 +1186,7 @@ footer .icon {
     display: block;
   }
   .case .cover {
-    height: min(35svh, 70vw);
+    height: min(29svh, 60vw);
     min-height: 205px;
   }
   .case .devices img {
@@ -1143,17 +1198,61 @@ footer .icon {
     top: 15%;
   }
   article {
-    padding: 25px 6% 20px;
+    padding: 20px 6% 0;
+  }
+  article small {
+    margin: 14px 0 20px;
+  }
+  .case-links {
+    position: sticky;
+    bottom: 0;
+    background: #10191c;
+    padding: 10px 0 max(14px, env(safe-area-inset-bottom));
+    box-shadow: 0 -12px 12px -6px #10191c;
+  }
+  .case-links button {
+    line-height: 1.3;
+  }
+  .case-links a {
+    gap: 4px;
+  }
+  .case .targets,
+  .case .inspection img {
+    width: min(100%, 44svh);
+    height: auto;
+  }
+  .chapter article p:not(.eyebrow, .availability) {
+    font-size: 15px;
+    line-height: 1.6;
   }
   article h3 {
-    margin: 22px 0 14px;
+    font-size: 24px;
+    margin: 16px 0 12px;
   }
   .case-links a,
   .case-links button {
     font-size: 14px;
   }
+  .case .flips {
+    padding: 0;
+    container-type: size;
+    gap: 4%;
+  }
+  .flip-map {
+    width: min(47cqw, 63cqh);
+  }
+  .flips figcaption {
+    width: min(39cqw, 56cqh);
+    font-size: clamp(12px, 4cqw, 16px);
+  }
+  .flips figcaption strong {
+    font-size: min(7.5cqw, 10cqh);
+  }
   .dismiss {
-    right: 12px;
+    position: sticky;
+    width: 40px;
+    height: 40px;
+    margin: 0 12px -40px auto;
     top: 12px;
   }
   .more > div {
@@ -1197,6 +1296,12 @@ footer .icon {
   }
   footer a {
     gap: 5px;
+  }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .case-links {
+    position: static;
+    box-shadow: none;
   }
 }
 @media (max-width: 600px) {
@@ -1323,14 +1428,17 @@ main:has(.chapter) {
   margin-top: 23px;
 }
 .field {
+  background: radial-gradient(ellipse closest-side, #1c756824, transparent);
   width: 100%;
   margin: clamp(30px, 6vh, 72px) 0 0;
   overflow: visible;
 }
-.field ellipse {
-  transition:
-    transform 0.75s var(--ease),
-    cy 0.8s var(--ease);
+.drawing {
+  animation: enter 0.45s var(--ease) backwards;
+}
+
+.specialties a:is(:hover, :focus-visible) > svg:last-child {
+  transform: translateX(4px);
 }
 .positions details {
   position: relative;

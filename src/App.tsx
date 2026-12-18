@@ -83,7 +83,7 @@ function Navigation({ active }: { active: PageId }) {
           aria-current={active === 'contact' ? 'page' : undefined}
           onClick={() => setOpen(false)}
         >
-          Get in touch <Icon name="external" />
+          Get in touch <Icon name="arrow" />
         </a>
       </div>
     </header>

@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import { Icon } from './Icon'
+import { ProjectDemo, type DemoId } from './ProjectDemo'
 
 const base = import.meta.env.BASE_URL
 type Project = {
@@ -12,9 +13,19 @@ type Project = {
   tools: string[]
   screen?: string
   alt?: string
-  steps?: string[]
+  demo?: DemoId
 }
-const apps: Project[] = [
+const all: Project[] = [
+  {
+    id: 'evidence',
+    title: 'Document verification',
+    client: 'Pacston',
+    headline: 'A click takes reviewers back to the evidence.',
+    story:
+      'I led the backend work to link form fields to specific regions in a PDF. Reviewers can click a value to see its source and check discrepancies flagged across forms and supporting records.',
+    tools: ['OCR', 'Document AI', 'Python'],
+    demo: 'evidence',
+  },
   {
     id: 'strata',
     title: '選舉板塊',
@@ -28,6 +39,16 @@ const apps: Project[] = [
     alt: 'Taiwan election results by county',
   },
   {
+    id: 'palms',
+    title: 'Oil palm detection',
+    client: 'GEOSAT',
+    headline: 'Mapping oil palms in about 95% less labeling time.',
+    story:
+      'I worked on a pipeline that splits aerial imagery into tiles, merges overlapping predictions and converts each palm crown to a point on a map. Reviewers could correct the predictions instead of marking every tree by hand.',
+    tools: ['DeepLabv3+', 'Segmentation', 'GIS'],
+    alt: 'Aerial view of individually marked oil palm crowns',
+  },
+  {
     id: 'unfurl',
     title: 'Unfurl',
     client: 'Independent · iOS',
@@ -39,29 +60,6 @@ const apps: Project[] = [
     alt: 'Daily flag game in Unfurl',
   },
   {
-    id: 'ember',
-    title: 'Ember',
-    client: 'Independent · iOS',
-    headline: 'When does that free trial end?',
-    story:
-      'I designed Ember to put subscriptions, renewals and free trials on one timeline. You can see what’s due next and how much you’re spending across services.',
-    tools: ['iOS', 'Subscriptions', 'Reminders'],
-    screen: 'mockup-dashboard.png',
-    alt: 'Ember subscription dashboard',
-  },
-]
-const work: Project[] = [
-  {
-    id: 'evidence',
-    title: 'Document verification',
-    client: 'Pacston',
-    headline: 'A click takes reviewers back to the evidence.',
-    story:
-      'I led the backend work to link form fields to specific regions in a PDF. Reviewers can click a value to see its source and check discrepancies flagged across forms and supporting records.',
-    tools: ['OCR', 'Document AI', 'Python'],
-    steps: ['Scan PDF', 'Locate text', 'Link field'],
-  },
-  {
     id: 'drafting',
     title: 'Reply drafting',
     client: 'Pacston',
@@ -69,7 +67,16 @@ const work: Project[] = [
     story:
       'I built a service that separates questions, retrieves approved guidance and case details, then drafts a reply for staff to review. I evaluated each topic separately to see which questions the model missed.',
     tools: ['LLMs', 'Retrieval', 'F1 evaluation'],
-    steps: ['Questions', 'Retrieve', 'Human review'],
+    demo: 'drafting',
+  },
+  {
+    id: 'tracking',
+    title: 'Vehicle tracking',
+    client: 'GEOSAT',
+    headline: 'Following vehicles across video frames.',
+    story:
+      'I built a pipeline that detects vehicles in aerial footage and links them into tracks with SORT. Each track doubles as a set of candidate annotations that reviewers can correct and export for training.',
+    tools: ['RetinaNet', 'EfficientDet', 'SORT', 'Pascal VOC'],
   },
   {
     id: 'inspection',
@@ -82,6 +89,17 @@ const work: Project[] = [
     alt: 'Circuit board components under inspection',
   },
   {
+    id: 'ember',
+    title: 'Ember',
+    client: 'Independent · iOS',
+    headline: 'When does that free trial end?',
+    story:
+      'I designed Ember to put subscriptions, renewals and free trials on one timeline. You can see what’s due next and how much you’re spending across services.',
+    tools: ['iOS', 'Subscriptions', 'Reminders'],
+    screen: 'mockup-dashboard.png',
+    alt: 'Ember subscription dashboard',
+  },
+  {
     id: 'tao',
     title: 'TaoAnalyzer',
     client: 'Innodisk',
@@ -89,29 +107,11 @@ const work: Project[] = [
     story:
       'Comparing training runs meant digging through long log files. I wrote a Python package that extracts metrics from NVIDIA TAO logs, plots them and produces a PDF for model reviews.',
     tools: ['Python', 'NVIDIA TAO', 'PDF'],
-    steps: ['Read logs', 'Plot data', 'Export PDF'],
-  },
-  {
-    id: 'tracking',
-    title: 'Vehicle tracking',
-    client: 'GEOSAT',
-    headline: 'Following vehicles across video frames.',
-    story:
-      'I built a pipeline that detects vehicles in aerial footage and links them into tracks with SORT. Each track doubles as a set of candidate annotations that reviewers can correct and export for training.',
-    tools: ['RetinaNet', 'EfficientDet', 'SORT', 'Pascal VOC'],
-  },
-  {
-    id: 'palms',
-    title: 'Oil palm detection',
-    client: 'GEOSAT',
-    headline: 'Mapping oil palms in about 95% less labeling time.',
-    story:
-      'I worked on a pipeline that splits aerial imagery into tiles, merges overlapping predictions and converts each palm crown to a point on a map. Reviewers could correct the predictions instead of marking every tree by hand.',
-    tools: ['DeepLabv3+', 'Segmentation', 'GIS'],
-    alt: 'Aerial view of individually marked oil palm crowns',
+    demo: 'tao',
   },
 ]
-const all = [...apps, ...work]
+const apps = all.filter((p) => p.screen)
+const work = all.filter((p) => !p.screen)
 const categories = ['All', 'iPhone apps', 'AI engineering'] as const
 const otherScreen: Record<string, string> = {
   strata: 'compare2.webp',
@@ -119,73 +119,23 @@ const otherScreen: Record<string, string> = {
   ember: 'mockup-insights.png',
 }
 const readProject = () => all.find((p) => location.hash === '#projects/' + p.id)
-function Graphic({ id }: { id: string }) {
-  // Abstract illustrations stand in for private documents and training reports.
-  return (
-    <svg className="graphic" viewBox="0 0 360 270" fill="none" stroke="currentColor" aria-hidden="true">
-      {id === 'tao' ? (
-        <>
-          <path d="M50 55V217H318M50 177H318M50 137H318M50 97H318M50 57H318" opacity=".27" />
-          {Array.from({ length: 17 }, (_, i) => (
-            <path
-              key={i}
-              d={
-                'M50 ' +
-                (187 + i) +
-                ' C108 ' +
-                (185 + i) +
-                ' 90 ' +
-                (72 + i * 8) +
-                ' 145 ' +
-                (115 + i * 3) +
-                ' S218 ' +
-                (194 - i * 5) +
-                ' 260 ' +
-                (90 + i * 4) +
-                ' T318 ' +
-                (65 + i * 5)
-              }
-              opacity={1 - i * 0.045}
-              strokeWidth="1.6"
-            />
-          ))}
-          <circle cx="318" cy="65" r="4" fill="currentColor" />
-        </>
-      ) : id === 'drafting' ? (
-        <>
-          {[0, 1, 2].map((i) => (
-            <g key={i} transform={'translate(' + (58 + (i % 2) * 96) + ' ' + (41 + i * 66) + ')'}>
-              <path
-                d="M14 0h118q14 0 14 14v28q0 14-14 14H14L0 65V14Q0 0 14 0Z"
-                fill="currentColor"
-                fillOpacity={i === 1 ? 0.25 : 0.07}
-              />
-              <path d="M18 19h110M18 29h90M18 39h60" strokeWidth="2" opacity=".6" />
-            </g>
-          ))}
-        </>
-      ) : (
-        <>
-          <g transform="rotate(-12 140 140)">
-            <rect x="80" y="43" width="135" height="182" rx="5" fill="#112f31" strokeOpacity=".6" />
-            <path
-              d="M99 70h65M99 89h98M99 100h90M99 111h98M99 152h98M99 163h88M99 174h98M99 201h32"
-              strokeWidth="3"
-              opacity=".45"
-            />
-            <rect x="94" y="120" width="106" height="22" fill="currentColor" fillOpacity=".14" />
-            <path d="M100 131h73" strokeWidth="3" />
-          </g>
-          <path d="M204 119L244 89H298" strokeDasharray="3 3" />
-          <circle cx="244" cy="89" r="3" fill="currentColor" />
-          <rect x="229" y="104" width="89" height="37" rx="6" fill="#194541" />
-          <path d="M241 123h42m8-2 5 5 10-10" strokeWidth="2" />
-        </>
-      )}
-    </svg>
-  )
-}
 function Visual({ p, full = false }: { p: Project; full?: boolean }) {
+  if (p.demo) return <ProjectDemo id={p.demo} full={full} />
+  if (full && p.id === 'strata')
+    return (
+      <figure className="cover strata flips">
+        <div className="flip-map">
+          <img
+            src={base + 'strata/images/compare2.webp'}
+            alt="Map of Taiwan showing changes in local election winners by county and city"
+          />
+        </div>
+        <figcaption>
+          <span>2022 → 2026</span>
+          <strong>10 of 22</strong> counties and cities changed parties.
+        </figcaption>
+      </figure>
+    )
   if (p.screen)
     return (
       <div className={'cover devices ' + p.id}>
@@ -221,15 +171,28 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
     )
   return (
     <div className={'cover ' + p.id}>
-      {p.steps ? (
-        <Graphic id={p.id} />
-      ) : (
-        <img loading={full ? 'eager' : 'lazy'} src={base + 'work/' + p.id + '.webp'} alt={p.alt} />
+      <img loading={full ? 'eager' : 'lazy'} src={base + 'work/' + p.id + '.webp'} alt={p.alt} />
+      {p.id === 'inspection' && (
+        <div className="targets" aria-hidden="true">
+          {[1, 2, 3, 4].map((i) => (
+            <span key={i}>0{i}</span>
+          ))}
+        </div>
       )}
     </div>
   )
 }
-function CaseStudy({ p, close, next }: { p: Project; close: () => void; next: () => void }) {
+function CaseStudy({
+  p,
+  close,
+  next,
+  upcoming,
+}: {
+  p: Project
+  close: () => void
+  next: () => void
+  upcoming: Project
+}) {
   const dialog = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -239,6 +202,7 @@ function CaseStudy({ p, close, next }: { p: Project; close: () => void; next: ()
   }, [])
   useEffect(() => {
     dialog.current?.scrollTo(0, 0)
+    dialog.current?.querySelector<HTMLButtonElement>('.dismiss')?.focus({ preventScroll: true })
   }, [p])
   return (
     <dialog
@@ -264,20 +228,13 @@ function CaseStudy({ p, close, next }: { p: Project; close: () => void; next: ()
             )}
             <div>
               {p.client}
-              <h2 id="case-title" lang={p.lang}>
+              <h2 id="case-title" aria-live="polite" lang={p.lang}>
                 {p.title}
               </h2>
             </div>
           </div>
           <h3>{p.headline}</h3>
           <p>{p.story}</p>
-          {p.steps && (
-            <ol>
-              {p.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-          )}
           <small>{p.tools.join('  ·  ')}</small>
           <div className="case-links">
             {p.screen && (
@@ -291,7 +248,11 @@ function CaseStudy({ p, close, next }: { p: Project; close: () => void; next: ()
               </a>
             )}
             <button className="inline" onClick={next}>
-              Next project <Icon name="arrow" />
+              <span>
+                <span className="next-label">Next project</span>
+                <span lang={upcoming.lang}>{upcoming.title}</span>
+              </span>
+              <Icon name="arrow" />
             </button>
           </div>
         </article>
@@ -301,20 +262,20 @@ function CaseStudy({ p, close, next }: { p: Project; close: () => void; next: ()
 }
 export function Projects() {
   const [active, set] = useState(readProject)
-  const [filter, choose] = useState<string>('All')
+  const [filter, choose] = useState<string>(() => history.state?.category ?? 'All')
   const items = filter === categories[1] ? apps : filter === categories[2] ? work : all
   useEffect(() => {
     function change() {
+      if (history.state?.category) choose(history.state.category)
       set(readProject())
     }
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
+  const upcoming = items[active ? (items.indexOf(active) + 1) % items.length : 0]
   function next() {
-    if (!active) return
-    const project = all[(all.indexOf(active) + 1) % all.length]
-    history.replaceState(history.state, '', '#projects/' + project.id)
-    set(project)
+    history.replaceState(history.state, '', '#projects/' + upcoming.id)
+    set(upcoming)
   }
   function close() {
     if (history.state?.portfolioCase) history.back()
@@ -343,10 +304,11 @@ export function Projects() {
           <a
             key={p.id}
             href={'#projects/' + p.id}
+            aria-haspopup="dialog"
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
               e.preventDefault()
-              history.pushState({ portfolioCase: true }, '', e.currentTarget.hash)
+              history.pushState({ portfolioCase: true, category: filter }, '', e.currentTarget.hash)
               set(p)
             }}
           >
@@ -356,12 +318,12 @@ export function Projects() {
                 <h2 lang={p.lang}>{p.title}</h2>
                 <span>{p.client}</span>
               </div>
-              <Icon name="external" />
+              <Icon name="plus" />
             </div>
           </a>
         ))}
       </div>
-      {active && <CaseStudy p={active} close={close} next={next} />}
+      {active && <CaseStudy upcoming={upcoming} p={active} close={close} next={next} />}
     </section>
   )
 }

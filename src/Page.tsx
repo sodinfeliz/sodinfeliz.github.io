@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Icon, Brand } from './Icon'
+import { SkillDiagram } from './SkillDiagram'
 
 const base = import.meta.env.BASE_URL
 const github = 'https://github.com/sodinfeliz'
@@ -80,7 +81,7 @@ export function About() {
             counted trees.
           </h1>
           <a className="inline" href={base + 'work/#projects/palms'}>
-            Explore the project <Icon name="external" />
+            Explore the project <Icon name="arrow" />
           </a>
         </div>
         <span className="legend">
@@ -136,38 +137,6 @@ const skills = [
   },
 ]
 const marks = ['vision', 'document', 'data', 'phone'] as const
-// A family of evolving cross sections, echoing the surface of the globe.
-function Field({ index }: { index: number }) {
-  return (
-    <svg className="field" viewBox="0 0 440 320" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="strand" x1="0" y1=".15" x2=".96" y2=".83">
-          <stop stopColor="#b1ffce" />
-          <stop offset=".48" stopColor="#73e9c1" />
-          <stop offset="1" stopColor="#378897" />
-        </linearGradient>
-      </defs>
-      <g stroke="url(#strand)" strokeWidth=".85">
-        {Array.from({ length: 52 }, (_, i) => {
-          const t = i / 51
-          const a = i * 3.5 + index * 33
-          return (
-            <ellipse
-              key={i}
-              cx={123 + 190 * t}
-              cy={161 + 19 * Math.sin(6 * t + index)}
-              rx={96 + 30 * Math.sin(t * Math.PI)}
-              ry={45 + 38 * t}
-              transform={
-                'rotate(' + a + ' ' + (123 + 190 * t) + ' ' + (161 + 19 * Math.sin(6 * t + index)) + ')'
-              }
-            />
-          )
-        })}
-      </g>
-    </svg>
-  )
-}
 export function Skills() {
   const [index, setIndex] = useState(0)
   return (
@@ -175,7 +144,7 @@ export function Skills() {
       <div>
         <p className="eyebrow">Expertise</p>
         <h1>What I do</h1>
-        <Field index={index} />
+        <SkillDiagram kind={marks[index]} />
       </div>
       <div className="specialties">
         {skills.map((s, i) => (
@@ -191,7 +160,7 @@ export function Skills() {
               <p>{s.text}</p>
               <small>{s.tools.join('  ·  ')}</small>
             </div>
-            <Icon name="external" />
+            <Icon name="arrow" />
           </a>
         ))}
       </div>
@@ -255,7 +224,7 @@ export function Experience() {
                 <small>{job.dates}</small>
                 <h2>{job.company}</h2>
                 <p>
-                  {job.role} <span>{job.location}, Taiwan</span>
+                  <strong>{job.role}</strong> <span>{job.location}, Taiwan</span>
                 </p>
               </div>
               <Icon name="plus" />
@@ -268,7 +237,7 @@ export function Experience() {
                 {job.links.map(([id, name]) => (
                   <a key={id} href={base + 'work/#projects/' + id} className="inline">
                     {name}
-                    <Icon name="external" />
+                    <Icon name="arrow" />
                   </a>
                 ))}
               </div>
@@ -311,7 +280,7 @@ export function Contact() {
           <div className="reach">
             <a href={'mailto:' + email}>
               {email}
-              <Icon name="external" />
+              <Icon name="mail" />
             </a>
             <button className="circle" onClick={copy} title="Copy email" aria-label="Copy email address">
               <Icon name={state === 'copied' ? 'check' : 'copy'} />

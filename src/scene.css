@@ -31,7 +31,7 @@
   will-change: transform;
 }
 .still svg + svg {
-  transform-origin: 80% 47%;
+  transform-origin: 78.2% 100%;
 }
 .mesh {
   opacity: 0;

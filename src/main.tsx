@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import { pages } from './routes'
 import './index.css'
+import './demo.css'
 import './scene.css'
 
 const base = import.meta.env.BASE_URL

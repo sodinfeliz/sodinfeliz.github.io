@@ -78,6 +78,7 @@ const vertex = `
   uniform vec2 gaze;
   uniform vec2 origin;
   uniform float shift;
+  uniform float framing;
   uniform float scale;
   varying vec2 uv;
   void main(){
@@ -89,6 +90,7 @@ const vertex = `
     vec2 world=(position.xy-center)*distance/1120.;
     vec2 eye=gaze*vec2(97.,54.);
     vec2 pixel=(world-eye)*1120./distance+center+eye*.924;
+    if(z > 0.0) pixel = mix(vec2(1420.,866.),pixel,framing);
     vec2 screen=(pixel*scale+origin+vec2(z > 0.0 ? shift : 0.0,0.))/size;
     gl_Position=vec4(screen.x*2.-1.,1.-screen.y*2.,0.,1.);
   }`
@@ -145,6 +147,7 @@ function createRenderer(canvas: HTMLCanvasElement, images: HTMLImageElement[]) {
   })
   const uniform = (name: string) => gl.getUniformLocation(program, name)
   const shift = uniform('shift'),
+    framing = uniform('framing'),
     size = uniform('size'),
     origin = uniform('origin'),
     scale = uniform('scale'),
@@ -153,8 +156,9 @@ function createRenderer(canvas: HTMLCanvasElement, images: HTMLImageElement[]) {
   return {
     resize(w: number, h: number) {
       gl.viewport(0, 0, canvas.width, canvas.height)
-      const { s, left, offset } = cameraFit(w, h)
+      const { s, left, offset, framing: factor } = cameraFit(w, h)
       gl.uniform1f(shift, offset)
+      gl.uniform1f(framing, factor)
       gl.uniform2f(size, w, h)
       gl.uniform2f(origin, left, -14 * s)
       gl.uniform1f(scale, s)
@@ -189,8 +193,8 @@ function cameraFit(w: number, h: number) {
   const mobile = matchMedia('(max-width:760px),(max-aspect-ratio:4/5)').matches
   const s = Math.max(w / 1710, h / 803)
   const left = Math.max(w - 1756 * s, Math.min(-10 * s, w * (mobile ? 0.19 : 0.535) - 993 * s))
-  const offset = Math.min(0, w * (mobile ? 0.7 : 0.804) - (left + 1420 * s))
-  return { s, left, offset }
+  const offset = Math.min(0, w * (mobile ? 0.755 : 0.829) - (left + 1420 * s))
+  return { s, left, offset, framing: mobile ? 0.9 : 0.93 }
 }
 
 export function Scene({ motion }: { motion: boolean }) {
@@ -242,9 +246,10 @@ export function Scene({ motion }: { motion: boolean }) {
     function resize() {
       w = layer.clientWidth
       h = layer.clientHeight
-      const { s, left, offset } = cameraFit(w, h)
+      const { s, left, offset, framing: factor } = cameraFit(w, h)
       scale = s
       person.style.left = offset + 'px'
+      person.style.scale = String(factor)
       Object.assign(fallback.style, {
         width: 1816 * s + 'px',
         height: 866 * s + 'px',
