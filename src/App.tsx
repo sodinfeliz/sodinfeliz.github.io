@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Scene } from './Scene'
 import { Globe } from './Globe'
 import { Brand, Icon } from './Icon'
 import { Wordmark } from './Wordmark'
@@ -24,7 +25,7 @@ function Clock() {
     </time>
   )
 }
-function Home() {
+function Home({ globe }: { globe: boolean }) {
   return (
     <section className="hero" aria-label="Introduction">
       <div className="intro">
@@ -52,11 +53,13 @@ function Home() {
           </a>
         </div>
       </div>
-      <Globe />
+      {globe && <Globe />}
     </section>
   )
 }
 export default function App() {
+  const [globe, toggle] = useState(false)
+  const [motion, setMotion] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [active, set] = useState(readHash)
   function go(next: WindowId) {
     if (location.hash !== '#' + next) location.hash = next
@@ -96,6 +99,7 @@ export default function App() {
   }, [active])
   return (
     <>
+      {active === 'home' && !globe && <Scene motion={motion} />}
       <header className="topbar">
         <span className="lights" aria-hidden="true">
           <i />
@@ -132,9 +136,46 @@ export default function App() {
       </header>
       <main>
         <div className="wrap" key={active}>
-          {active === 'home' ? <Home /> : <Page active={active} />}
+          {active === 'home' ? <Home globe={globe} /> : <Page active={active} />}
         </div>
       </main>
+      {active === 'home' && (
+        <div className="scenes">
+          {!globe && (
+            <button
+              aria-label={motion ? 'Pause motion' : 'Enable motion'}
+              title={motion ? 'Pause motion' : 'Enable motion'}
+              onClick={() => setMotion(!motion)}
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d={motion ? 'M4 2h2.6v12H4zM9.5 2H12v12H9.5z' : 'M4 2l10 6-10 6z'} />
+              </svg>
+            </button>
+          )}
+          <button onClick={() => toggle(!globe)}>
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              aria-hidden="true"
+            >
+              {globe ? (
+                <path d="M2 18V9h4v9M9 18V4h5v14M11.5 4V1M16 11h2v7M1 18h18" />
+              ) : (
+                <>
+                  <circle cx="10" cy="10" r="8" />
+                  <ellipse cx="10" cy="10" rx="3.5" ry="8" />
+                  <path d="M2 10h16" />
+                </>
+              )}
+            </svg>
+            {globe ? 'Taipei' : 'Globe'}
+          </button>
+        </div>
+      )}
       <Shell active={active} go={go} />
       <footer>
         <nav aria-label="Terminal windows">

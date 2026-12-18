@@ -1,30 +1,30 @@
-// Hand-set on a nine-unit grid, like the title screen of a text-mode program.
-const shapes = [
-  'M0 0h7v2H2v1.5h4v2H2V7h5v2H0z',
-  'M8 0h3v7h1v2H9V2H8z',
-  'M13 0h3v7h1v2h-3V2h-1z',
-  'M19 0h2v2h-2zM18 3h3v4h1v2h-4V7h1V5h-1z',
-  'M24 3h5v1h1v4h-1v1h-5V8h-1V4h1zM25 5v2h3V5z',
-  'M32 1h2v2h2v2h-2v2h2v2h-3V8h-1V5h-1V3h1z',
-  'M41 0h6v1h1v1h-6v1.5h5v1h1V8h-1v1h-6V8h-1V7h6V5.5h-5v-1h-1V1h1z',
-  'M49 3h2v4h3V3h2v6h-6V8h-1z',
+// Sixteen rows, with separate shapes for the ascenders and the dot on the i.
+const letters = [
+  'M0 0H12V3H3V6.5H10.5V9.5H3V13H12V16H0Z',
+  'M14 0H19V12H20V13H22V16H18V15H17V14H16V3H14Z',
+  'M23 0H28V12H29V13H31V16H27V15H26V14H25V3H23Z',
+  'M35 0H38V3H35ZM33 5H38V13H41V16H32V13H35V8H33Z',
+  'M45 5H53V6H54V7H55V14H54V15H53V16H45V15H44V14H43V7H44V6H45ZM47 8V9H46V12H47V13H51V12H52V9H51V8Z',
+  'M59 1H62V5H67V8H62V12H63V13H67V16H61V15H60V14H59V8H57V5H59Z',
+  'M77 0H87V1H88V3H79V4H78V6H79V6.5H86V7.5H87V8.5H88V14H87V15H86V16H76V15H75V13H84V12H85V10.5H84V9.5H77V8.5H76V7.5H75V2H76V1H77Z',
+  'M90 5H93V12H94V13H98V12H99V5H102V16H99V15H98V16H92V15H91V14H90Z',
 ].join(' ')
 export function Wordmark() {
   return (
     <h1 className="name">
-      <svg viewBox="0 0 565 98" aria-label="Elliot Su" role="img">
+      <svg viewBox="0 0 102 16.7" aria-label="Elliot Su" role="img">
         <defs>
-          <linearGradient id="phosphor" x2="0" y2="1">
-            <stop stopColor="#b2ffd2" />
-            <stop offset=".52" stopColor="#69f7aa" />
-            <stop offset="1" stopColor="#42e99b" />
+          <linearGradient id="phosphor" x2=".1" y2="1">
+            <stop stopColor="#e3fff4" />
+            <stop offset=".57" stopColor="#83ffc2" />
+            <stop offset="1" stopColor="#57efa5" />
           </linearGradient>
-          <pattern id="scan" width=".36" height=".36" patternUnits="userSpaceOnUse">
-            <rect width=".36" height=".09" fill="#071911" opacity=".13" />
+          <pattern id="scan" width=".5" height=".5" patternUnits="userSpaceOnUse">
+            <path d="M0 0H.5M0 0V.5" stroke="#062122" strokeWidth=".105" opacity=".38" />
           </pattern>
-          <path id="glyphs" transform="scale(10)" fillRule="evenodd" d={shapes} />
+          <path id="glyphs" fillRule="evenodd" d={letters} />
         </defs>
-        <use href="#glyphs" x="4" y="6" fill="#14654d" />
+        <use href="#glyphs" y=".48" fill="#257761" />
         <use href="#glyphs" fill="url(#phosphor)" />
         <use href="#glyphs" fill="url(#scan)" />
       </svg>
