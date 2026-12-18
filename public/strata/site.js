@@ -8,28 +8,31 @@ function svgPath(container) {
   return path
 }
 
-// Eleven strokes, interpolated between the two outer curves as in the posters.
+// A wider fan at the light edge, with closer spacing where the ink grows heavy.
 function drawRibbon(svg, from, to) {
   svg.replaceChildren()
   for (let i=0; i<=10; i++) {
+    const t = i/10
+    const spread = t + .22*t*(1-t)
     const path = svgPath(svg)
-    const [x, y, ...points] = from.map((v,j)=> v + (to[j]-v)*i/10)
-    path.setAttribute('d', 'M'+x+' '+y+' C'+points.join(' '))
-    path.setAttribute('stroke-width', .85 + .16*i)
+    const [x,y,...points] = from.map((v,j)=>v + (to[j]-v)*spread)
+    path.setAttribute('d','M'+x+' '+y+' C'+points.join(' '))
+    path.setAttribute('stroke-width',.78 + 1.62*t*t)
+    path.setAttribute('stroke-opacity',.78 + .22*t)
   }
 }
 function layout() {
   const cover = $('.cover .ribbon')
   const story = $('#stories .ribbon')
   if (portrait.matches) {
-    drawRibbon(cover, [-10,464,410,360,790,346,1110,408,1260,437,1410,454,1510,440],
-      [-10,373,440,384,730,425,1120,411,1270,412,1360,389,1510,371])
-    drawRibbon(story, [-10,570,660,499,865,771,1510,588],[-10,639,720,540,988,712,1510,603])
+    drawRibbon(cover, [-30,462,365,378,663,346,1000,385,1190,407,1300,444,1480,451],
+      [-30,374,380,380,680,427,1010,427,1210,427,1390,383,1480,353])
+    drawRibbon(story, [-30,552,510,465,965,794,1480,581],[-30,642,635,490,1044,697,1480,631])
   } else {
-    drawRibbon(cover, [-10,605,401,605,473,816,822,816,1170,816,1166,372,1460,336],
-      [-10,777,277,627,584,713,787,713,1100,713,1190,375,1460,560])
-    drawRibbon(story, [-10,610,215,680,276,304,437,304,575,304,487,1030,1460,807],
-      [-10,525,232,668,281,442,456,442,605,442,425,929,1460,762])
+    drawRibbon(cover, [-30,592,310,588,512,837,803,837,1094,837,1196,423,1470,336],
+      [-30,789,268,571,533,735,803,735,1073,735,1225,406,1470,537])
+    drawRibbon(story, [-30,597,198,726,245,321,414,321,583,321,507,1038,1470,779],
+      [-30,493,175,730,299,454,453,454,607,454,443,927,1470,865])
   }
 }
 layout()
