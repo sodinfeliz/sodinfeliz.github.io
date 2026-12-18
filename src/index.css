@@ -575,6 +575,13 @@ small,
   grid-area: 1/1;
   transition: scale 0.65s var(--ease);
 }
+.gallery .cover {
+  filter: grayscale(0.65) brightness(0.82);
+  transition: filter 0.35s var(--ease);
+}
+.gallery a:is(:hover, :focus-visible, :active) .cover {
+  filter: none;
+}
 .gallery a:is(:hover, :focus-visible) .cover > * {
   scale: 1.05;
 }
