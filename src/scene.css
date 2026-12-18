@@ -13,13 +13,14 @@
   height: min(78vw, 100%);
   overflow: hidden;
   isolation: isolate;
+  filter: hue-rotate(13deg) saturate(0.87);
   animation: settle 1.6s var(--ease) backwards;
   mask-image: linear-gradient(black 78%, transparent);
 }
 .scene:after {
   content: '';
-  background: linear-gradient(#03080bc2, transparent 19%, transparent 71%, #060f1388),
-    linear-gradient(90deg, #040a0ebb, #05121644 34%, transparent 56%);
+  background: linear-gradient(#03080bd4, transparent 20%, transparent 66%, #060f1399),
+    linear-gradient(90deg, #040a0ed4, #0512167a 34%, transparent 55%);
 }
 .still svg {
   width: 100%;
@@ -203,11 +204,11 @@
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .scene {
-    height: min(116vw, 58svh);
-    mask-image: linear-gradient(black 65%, transparent);
+    height: min(119vw, 59svh);
+    mask-image: linear-gradient(black 60%, transparent 99%);
   }
   .scene:after {
-    background: linear-gradient(#03090cbf, transparent 24%, transparent 62%, #07101569);
+    background: linear-gradient(#03090cde, transparent 23%, transparent 56%, #07101580);
   }
   .globe-stage {
     grid-area: 1 / 1 / 2 / 2;
@@ -261,5 +262,13 @@
   .reset,
   .rotate {
     font-size: 12px;
+  }
+}
+@media (max-width: 760px) and (max-height: 640px) {
+  .scene {
+    mask-image: linear-gradient(black 53%, transparent 93%);
+  }
+  .cosmos {
+    background: linear-gradient(#101e27, #060d11 30%);
   }
 }

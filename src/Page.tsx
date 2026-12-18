@@ -149,6 +149,7 @@ export function Skills() {
       <div className="specialties">
         {skills.map((s, i) => (
           <a
+            className={i === index ? 'active' : undefined}
             onPointerEnter={() => setIndex(i)}
             onFocus={() => setIndex(i)}
             key={s.id}

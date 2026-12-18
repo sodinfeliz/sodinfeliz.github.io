@@ -75,7 +75,7 @@ function geometry() {
 const vertex = `
   attribute vec3 position;
   uniform vec2 size;
-  uniform vec2 gaze;
+  uniform mediump vec2 gaze;
   uniform vec2 origin;
   uniform float shift;
   uniform float framing;

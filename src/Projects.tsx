@@ -272,6 +272,7 @@ export function Projects() {
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
+  const featured = items === all ? all[0] : undefined
   const upcoming = items[active ? (items.indexOf(active) + 1) % items.length : 0]
   function next() {
     history.replaceState(history.state, '', '#projects/' + upcoming.id)
@@ -299,10 +300,11 @@ export function Projects() {
           ))}
         </div>
       </div>
-      <div className="gallery" key={filter}>
+      <div className={featured ? 'gallery overview' : 'gallery'} key={filter}>
         {items.map((p) => (
           <a
             key={p.id}
+            className={p === featured ? 'featured' : undefined}
             href={'#projects/' + p.id}
             aria-haspopup="dialog"
             onClick={(e) => {
@@ -313,13 +315,24 @@ export function Projects() {
             }}
           >
             <Visual p={p} />
-            <div className="caption">
-              <div>
-                <h2 lang={p.lang}>{p.title}</h2>
-                <span>{p.client}</span>
+            {p === featured ? (
+              <div className="feature-copy">
+                <small>{p.client}</small>
+                <h2>{p.title}</h2>
+                <p>{p.headline}</p>
+                <div className="inline">
+                  View project <Icon name="arrow" />
+                </div>
               </div>
-              <Icon name="plus" />
-            </div>
+            ) : (
+              <div className="caption">
+                <div>
+                  <h2 lang={p.lang}>{p.title}</h2>
+                  <span>{p.client}</span>
+                </div>
+                <Icon name="plus" />
+              </div>
+            )}
           </a>
         ))}
       </div>
