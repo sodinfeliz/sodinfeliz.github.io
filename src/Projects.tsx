@@ -11,7 +11,7 @@ type Project = {
   headline: string
   story: string
   tools: string[]
-  screen?: string
+  screens?: { first: string; second: string; width: number; height: number }
   alt?: string
   demo?: DemoId
 }
@@ -35,7 +35,12 @@ const all: Project[] = [
     story:
       'How has your neighborhood voted since 1992? I built an offline map of Taiwan’s elections through 2026. Pick a county, zoom in to a village and compare results across years.',
     tools: ['SwiftUI', 'SQLite', 'Python'],
-    screen: 'nation.webp',
+    screens: {
+      first: 'strata/images/nation.webp',
+      second: 'strata/images/compare2.webp',
+      width: 840,
+      height: 1827,
+    },
     alt: 'Taiwan election results by county',
   },
   {
@@ -56,7 +61,12 @@ const all: Project[] = [
     story:
       'Everyone gets the same five flags each day. Each flag you recognize unlocks a place on your globe. I built Unfurl to connect the colors on a flag with the shape and location of its country.',
     tools: ['iOS', 'Geography', '3D globe'],
-    screen: 'en-hero.jpg',
+    screens: {
+      first: 'unfurl/images/en-hero.jpg',
+      second: 'work/unfurl-quiz.webp',
+      width: 644,
+      height: 1400,
+    },
     alt: 'Daily flag game in Unfurl',
   },
   {
@@ -96,7 +106,12 @@ const all: Project[] = [
     story:
       'I designed Ember to put subscriptions, renewals and free trials on one timeline. You can see what’s due next and how much you’re spending across services.',
     tools: ['iOS', 'Subscriptions', 'Reminders'],
-    screen: 'mockup-dashboard.png',
+    screens: {
+      first: 'work/ember-dashboard.webp',
+      second: 'work/ember-insights.webp',
+      width: 900,
+      height: 1773,
+    },
     alt: 'Ember subscription dashboard',
   },
   {
@@ -110,14 +125,9 @@ const all: Project[] = [
     demo: 'tao',
   },
 ]
-const apps = all.filter((p) => p.screen)
-const work = all.filter((p) => !p.screen)
+const apps = all.filter((p) => p.screens)
+const work = all.filter((p) => !p.screens)
 const categories = ['All', 'iPhone apps', 'AI engineering'] as const
-const otherScreen: Record<string, string> = {
-  strata: 'compare2.webp',
-  unfurl: 'en-quiz.png',
-  ember: 'mockup-insights.png',
-}
 const readProject = () => all.find((p) => location.hash === '#projects/' + p.id)
 function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.demo) return <ProjectDemo id={p.demo} full={full} />
@@ -136,20 +146,24 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
         </figcaption>
       </figure>
     )
-  if (p.screen)
+  if (p.screens)
     return (
       <div className={'cover devices ' + p.id}>
         <div className="orbits" />
         <img
           loading="lazy"
           className="second"
-          src={base + p.id + '/images/' + otherScreen[p.id]}
+          src={base + p.screens.second}
+          width={p.screens.width}
+          height={p.screens.height}
           alt=""
         />
         <img
-          loading={full ? 'eager' : 'lazy'}
+          loading={full || p.id === 'strata' ? 'eager' : 'lazy'}
           className="first"
-          src={base + p.id + '/images/' + p.screen}
+          src={base + p.screens.first}
+          width={p.screens.width}
+          height={p.screens.height}
           alt={p.alt}
         />
       </div>
@@ -158,7 +172,7 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
     return (
       <div className="cover tracking">
         <video
-          src={base + 'work/tracking.mp4#t=0.1'}
+          src={base + (full ? 'work/tracking.mp4' : 'work/tracking-preview.mp4') + '#t=0.1'}
           preload="metadata"
           muted
           loop
@@ -223,7 +237,7 @@ function CaseStudy({
         <Visual key={p.id} p={p} full />
         <article>
           <div className="client">
-            {p.screen && (
+            {p.screens && (
               <img width="38" height="38" src={base + p.id + '/images/app-icon.png'} alt="" />
             )}
             <div>
@@ -237,7 +251,7 @@ function CaseStudy({
           <p>{p.story}</p>
           <small>{p.tools.join('  ·  ')}</small>
           <div className="case-links">
-            {p.screen && (
+            {p.screens && (
               <a
                 className="inline"
                 href={'https://elliotsu.com/' + p.id + '/'}

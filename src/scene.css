@@ -22,6 +22,10 @@
   background: linear-gradient(#03080bd4, transparent 20%, transparent 66%, #060f1399),
     linear-gradient(90deg, #040a0ed4, #0512167a 34%, transparent 55%);
 }
+/* The fallback enters the scene once the camera has positioned it. */
+.still {
+  visibility: hidden;
+}
 .still svg {
   width: 100%;
   height: 100%;

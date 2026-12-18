@@ -1,29 +1,43 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from './Icon'
+import { project, type View } from './globeProjection'
 
 const rad = Math.PI / 180
 const start = { lng: 143, lat: -9 }
-type View = typeof start
+const atlasUrl = import.meta.env.BASE_URL + 'work/earth.webp'
 
-// The night map combines the Unfurl coastline with illustrated terrain and city lights.
-function renderer(canvas: HTMLCanvasElement, marker: HTMLDivElement, atlas: HTMLImageElement) {
+// The atlas is only requested when someone approaches the globe control.
+export function preloadGlobe() {
+  const image = new Image()
+  image.src = atlasUrl
+}
+
+function readAtlas(image: HTMLImageElement) {
   const sheet = document.createElement('canvas')
-  const w = atlas.naturalWidth
-  sheet.width = w
-  const h = atlas.naturalHeight
-  sheet.height = h
+  sheet.width = image.naturalWidth
+  sheet.height = image.naturalHeight
   const ctx = sheet.getContext('2d')!
-  ctx.drawImage(atlas, 0, 0)
-  const map = ctx.getImageData(0, 0, w, h).data
+  ctx.drawImage(image, 0, 0)
+  const atlas = ctx.getImageData(0, 0, sheet.width, sheet.height)
   sheet.width = 0
+  return atlas
+}
+
+function renderer(
+  canvas: HTMLCanvasElement,
+  marker: HTMLDivElement,
+  atlas: ImageData,
+  worker?: Worker,
+) {
   const target = canvas.getContext('2d')!
-  return (view: View, moving = false) => {
-    const n = moving
-      ? 512
-      : Math.min(1600, Math.ceil(canvas.offsetWidth * Math.min(2, devicePixelRatio)))
-    if (canvas.width !== n) canvas.width = canvas.height = n
-    const frame = target.createImageData(n, n)
-    const pixels = frame.data
+  let frame: ImageData
+  let busy = false
+  let latest: { view: View; size: number } | undefined
+
+  function display(view: View, result: ImageData) {
+    frame = result
+    if (canvas.width !== frame.width) canvas.width = canvas.height = frame.width
+    target.putImageData(frame, 0, 0)
     const sin = Math.sin(view.lat * rad),
       cos = Math.cos(view.lat * rad)
     const a = (121.565 - view.lng) * rad,
@@ -34,34 +48,38 @@ function renderer(canvas: HTMLCanvasElement, marker: HTMLDivElement, atlas: HTML
     marker.style.left = 50 + 50 * east + '%'
     marker.style.top = 50 - 50 * (north * cos - front * sin) + '%'
     marker.hidden = north * sin + front * cos < 0.01
-    // Inverse orthographic projection. The light stays fixed in camera space.
-    for (let j = 0; j < n; j++) {
-      const y = 1 - (2 * j + 1) / n
-      const limit = Math.sqrt(1 - y * y)
-      const end = Math.ceil(((1 + limit) * n) / 2)
-      for (let i = Math.floor(((1 - limit) * n) / 2); i < end; i++) {
-        const x = (2 * i + 1) / n - 1
-        const z = Math.sqrt(Math.max(0, 1 - x * x - y * y))
-        const lon = Math.atan2(x, z * cos - y * sin)
-        const lat = Math.asin(Math.min(1, Math.max(-1, y * cos + z * sin)))
-        const u = Math.floor((w * (1.5 + view.lng / 360 + lon / (2 * Math.PI))) % w)
-        const v = Math.min(h - 1, Math.floor(h * (0.5 - lat / Math.PI)))
-        const src = 4 * (v * w + u),
-          dst = 4 * (j * n + i)
-        // Daylight skims the upper left limb and fades into the night side.
-        const facing = Math.max(0, 0.8 * y - 0.6 * x)
-        const daylight = Math.max(0, facing - 1.05 * z)
-        const brightness = 0.78 + 0.24 * facing + daylight * 0.7
-        const rim = 1 - z
-        const haze = facing * (0.34 * rim * rim + 0.77 * rim ** 8)
-        const light = daylight * daylight * daylight
-        pixels[dst] = map[src] * brightness + haze * 82 + light * 66
-        pixels[dst + 1] = map[src + 1] * brightness + haze * 142 + light * 73
-        pixels[dst + 2] = map[src + 2] * brightness + haze * 147 + light * 69
-        pixels[dst + 3] = 255
-      }
+  }
+
+  // Keep only the newest camera position while the worker owns the pixel buffer.
+  function draw() {
+    if (busy || !latest) return
+    const { view, size } = latest
+    latest = undefined
+    if (frame?.width !== size) frame = target.createImageData(size, size)
+    if (worker) {
+      busy = true
+      worker.postMessage({ view, frame }, [frame.data.buffer])
+    } else {
+      project(atlas, frame, view)
+      display(view, frame)
     }
-    target.putImageData(frame, 0, 0)
+  }
+
+  if (worker) {
+    worker.onmessage = ({ data }: MessageEvent<{ view: View; frame: ImageData }>) => {
+      busy = false
+      display(data.view, data.frame)
+      draw()
+    }
+    worker.postMessage(atlas, [atlas.data.buffer])
+  }
+
+  return (view: View, moving = false) => {
+    const size = moving
+      ? 512
+      : Math.min(1600, Math.ceil(canvas.offsetWidth * Math.min(2, devicePixelRatio)))
+    latest = { view, size }
+    draw()
   }
 }
 
@@ -76,7 +94,8 @@ export function Globe() {
   function rotate(lng: number, lat: number) {
     camera.current = { lng: lng % 360, lat: Math.max(-75, Math.min(75, lat)) }
     setReset(
-      Math.abs(camera.current.lng - start.lng) > 0.1 || Math.abs(camera.current.lat - start.lat) > 0.1,
+      Math.abs(camera.current.lng - start.lng) > 0.1 ||
+        Math.abs(camera.current.lat - start.lat) > 0.1,
     )
     redraw.current()
   }
@@ -84,35 +103,52 @@ export function Globe() {
     const node = canvas.current!,
       pin = marker.current!
     const image = new Image()
+    let worker: Worker | undefined
+    let paint: ReturnType<typeof renderer> | undefined
     let frame = 0
     let timer = 0
-    const fail = () => setFailed(true)
-    image.onerror = fail
-    image.onload = () => {
-      try {
-        const paint = renderer(node, pin, image)
-        const full = () => paint(camera.current)
-        redraw.current = () => {
-          if (!frame)
-            frame = requestAnimationFrame(() => {
-              frame = 0
-              paint(camera.current, true)
-              window.clearTimeout(timer)
-              timer = window.setTimeout(full, 110)
-            })
-        }
-        full()
-        window.addEventListener('resize', redraw.current)
-      } catch {
-        fail()
-      }
+    let closed = false
+
+    const full = () => paint?.(camera.current)
+    redraw.current = () => {
+      if (!paint || frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        paint?.(camera.current, true)
+        window.clearTimeout(timer)
+        timer = window.setTimeout(full, 110)
+      })
     }
-    image.src = import.meta.env.BASE_URL + 'work/earth.webp'
+    function startRendering() {
+      if (closed) return
+      paint = renderer(node, pin, readAtlas(image), worker)
+      full()
+    }
+    // Load the worker alongside the map. Rebuild locally if workers are blocked.
+    image.src = atlasUrl
+    try {
+      worker = new Worker(new URL('./globe.worker.ts', import.meta.url), { type: 'module' })
+      worker.onerror = () => {
+        worker?.terminate()
+        worker = undefined
+        if (paint) startRendering()
+      }
+    } catch {
+      worker = undefined
+    }
+    image
+      .decode()
+      .then(startRendering)
+      .catch(() => {
+        if (!closed) setFailed(true)
+      })
+    window.addEventListener('resize', redraw.current)
     return () => {
+      closed = true
       window.removeEventListener('resize', redraw.current)
-      image.onload = image.onerror = null
       window.clearTimeout(timer)
       cancelAnimationFrame(frame)
+      worker?.terminate()
     }
   }, [])
   return (

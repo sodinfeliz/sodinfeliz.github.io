@@ -255,6 +255,7 @@ export function Scene({ motion }: { motion: boolean }) {
         height: 866 * s + 'px',
         left: left + 'px',
         top: -14 * s + 'px',
+        visibility: view ? 'hidden' : 'visible',
       })
       const ratio = Math.min(devicePixelRatio, 1.75)
       layer.width = w * ratio
@@ -274,10 +275,7 @@ export function Scene({ motion }: { motion: boolean }) {
         if (closed) return
         view = createRenderer(layer, images)
         resize()
-        if (view) {
-          layer.style.opacity = '1'
-          fallback.style.visibility = 'hidden'
-        }
+        if (view) layer.style.opacity = '1'
       })
       .catch(() => {})
     function tick(time: number) {
@@ -341,7 +339,7 @@ export function Scene({ motion }: { motion: boolean }) {
       document.documentElement.removeEventListener('pointerleave', rest)
       view?.dispose()
       layer.style.opacity = '0'
-      fallback.style.visibility = 'visible'
+      fallback.style.visibility = ''
       ctx.clearRect(0, 0, w, h)
     }
   }, [motion])

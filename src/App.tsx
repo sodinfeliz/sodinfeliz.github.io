@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Globe } from './Globe'
+import { Globe, preloadGlobe } from './Globe'
 import { Scene } from './Scene'
 import { Icon } from './Icon'
 import { Monogram, Wordmark } from './Wordmark'
@@ -142,6 +142,8 @@ function Home() {
           <button
             className="switch"
             aria-label={globe ? 'Show Taipei' : 'Show globe'}
+            onPointerEnter={globe ? undefined : preloadGlobe}
+            onFocus={globe ? undefined : preloadGlobe}
             onClick={() => toggle(!globe)}
           >
             <Icon name={globe ? 'city' : 'globe'} />
