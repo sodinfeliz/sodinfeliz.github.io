@@ -127,6 +127,14 @@ const apps = all.filter((p) => p.icon)
 const work = all.filter((p) => !p.icon)
 const categories = ['All', 'iPhone apps', 'AI engineering'] as const
 const readProject = () => all.find((p) => location.hash === '#projects/' + p.id)
+
+function prepareScreens({ currentTarget }: React.SyntheticEvent<HTMLAnchorElement>) {
+  // The dialog reuses both screenshots at a larger size. Never block a click on decoding.
+  for (const image of currentTarget.querySelectorAll<HTMLImageElement>('.devices img')) {
+    image.decode().catch(() => {})
+  }
+}
+
 function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.demo) return <ProjectDemo id={p.demo} full={full} />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataPoster />
@@ -303,6 +311,8 @@ export function Projects() {
             className={p === featured ? 'featured' : undefined}
             href={'#projects/' + p.id}
             aria-haspopup="dialog"
+            onPointerEnter={prepareScreens}
+            onFocus={prepareScreens}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
               e.preventDefault()

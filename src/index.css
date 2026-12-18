@@ -889,12 +889,28 @@ dialog {
   background: #10191c;
   color: var(--ink);
 }
-dialog[open] {
-  animation: enter 0.35s var(--ease);
-}
 dialog::backdrop {
   background: #020809cc;
-  backdrop-filter: blur(16px);
+}
+/* Give the click visible feedback on the first frame. */
+@keyframes open-project {
+  from {
+    opacity: 0.28;
+    transform: translateY(6px);
+  }
+}
+@keyframes dim {
+  from {
+    opacity: 0.28;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: open-project 0.2s var(--ease);
+  }
+  dialog::backdrop {
+    animation: dim 0.2s var(--ease);
+  }
 }
 html:has(dialog[open]) {
   overflow: hidden;
@@ -931,7 +947,6 @@ html:has(dialog[open]) {
 article {
   padding: 58px 8% 34px;
   align-self: center;
-  animation: enter 0.35s var(--ease);
 }
 .client {
   gap: 14px;
