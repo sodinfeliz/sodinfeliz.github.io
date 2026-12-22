@@ -13,6 +13,7 @@ This repository hosts Elliot’s portfolio and the public sites for his apps. Us
 
 - Keep the cinematic dark palette, restrained mint accents and gradient rules. Reuse the tokens and local fonts in `src/index.css`, and the logo and lettering in `src/Wordmark.tsx`. The Noto Sans TC subset covers 選舉板塊. Verify glyph coverage when adding Chinese copy.
 - The active navigation label has two static diagonal mint marks at opposite corners (E6). Keep scrollbars hidden while preserving scrolling, keyboard access and visible focus.
+- Work leads with one project, then rows of two, three and three. Strata and Oil palm detection are the large pair and show their headlines. Covers keep their full color, dimmed slightly until hover on desktop only.
 - Home opens on rainy Taipei. The alternate view is a close crop of Earth at night with a subtle mint rim and a warm Taipei marker. Keep the intro and work link stationary when switching scenes. Preserve reduced motion, touch and keyboard controls for the globe.
 
 ## App sites

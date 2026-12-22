@@ -549,8 +549,17 @@ small,
   gap: clamp(34px, 3vw, 52px) clamp(18px, 2vw, 34px);
   animation: enter 0.45s var(--ease);
 }
-.overview {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+/* Below the lead project, the rows hold two, three and three. */
+@media (min-width: 1121px) {
+  .overview {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .overview > a:not(.featured) {
+    grid-column: span 2;
+  }
+  .overview > a.large {
+    grid-column: span 3;
+  }
 }
 .featured {
   grid-column: 1 / -1;
@@ -606,12 +615,15 @@ small,
   grid-area: 1/1;
   transition: scale 0.65s var(--ease);
 }
-.gallery .cover {
-  filter: grayscale(0.65) brightness(0.82);
-  transition: filter 0.35s var(--ease);
-}
-.gallery a:is(:hover, :focus-visible, :active) .cover {
-  filter: none;
+/* Touch screens have no hover, so their covers stay at full brightness. */
+@media (hover: hover) {
+  .gallery a:not(.featured) .cover {
+    filter: brightness(0.92);
+    transition: filter 0.35s var(--ease);
+  }
+  .gallery a:not(.featured):is(:hover, :focus-visible) .cover {
+    filter: none;
+  }
 }
 .gallery a:is(:hover, :focus-visible) .cover > * {
   scale: 1.05;
@@ -643,6 +655,16 @@ small,
 }
 .gallery a:is(:hover, :focus-visible) .caption .icon {
   transform: rotate(90deg);
+}
+.large .cover {
+  aspect-ratio: 1.6;
+}
+.large .caption {
+  --project-size: clamp(22px, 2vw, 34px);
+  align-items: start;
+}
+.large .caption p {
+  margin-bottom: 6px;
 }
 .strata {
   --paper: url('/strata/images/paper.svg');
@@ -706,6 +728,15 @@ small,
     0 0 0 0.32cqw #8a8680,
     0 0 0 0.55cqw #24211f,
     1cqw 3cqw 6cqw #42231040;
+}
+/* The wider cover keeps more of the phone in view. */
+.large .strata-phone {
+  width: 34%;
+  left: 59%;
+}
+.large .strata-poster:after {
+  width: 48%;
+  top: 14%;
 }
 .strata-phone img {
   width: 100%;
