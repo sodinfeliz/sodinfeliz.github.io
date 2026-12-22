@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import { Icon } from './Icon'
-import { ClassificationStories } from './ClassificationVisual'
+import { ClassificationCover, ClassificationStories } from './ClassificationVisual'
 import { EvidenceCover, EvidenceStories } from './EvidenceVisual'
 import { StrataPoster, StrataStories } from './StrataVisual'
 import { ProjectDemo, type DemoId } from './ProjectDemo'
@@ -98,7 +98,6 @@ const all: Project[] = [
       ['Role', 'Main developer'],
       ['Period', 'Jul 2025 – Oct 2026'],
     ],
-    demo: 'classification',
   },
   {
     id: 'tracking',
@@ -189,9 +188,9 @@ function prepareScreens({ currentTarget }: React.SyntheticEvent<HTMLAnchorElemen
 }
 
 function Visual({ p, full = false }: { p: Project; full?: boolean }) {
-  if (p.id === 'classification' && full) return <ClassificationStories />
   if (p.demo) return <ProjectDemo id={p.demo} full={full} />
   if (p.id === 'evidence') return full ? <EvidenceStories /> : <EvidenceCover />
+  if (p.id === 'classification') return full ? <ClassificationStories /> : <ClassificationCover />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataPoster />
   if (p.screens)
     return (

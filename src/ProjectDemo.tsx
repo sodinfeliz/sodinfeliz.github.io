@@ -45,44 +45,6 @@ function Draft({ index }: { index: number }) {
   )
 }
 
-const steps = ['Rules', 'Text match', 'LLM']
-const exhibits = ['Identity', 'Degrees', 'Articles', 'Funding']
-const files = [
-  { type: 'Passport', name: 'passport_scan.pdf', step: 0, why: 'Named as a passport', exhibit: 0 },
-  { type: 'Article', name: 'final_v3.pdf', step: 1, why: 'Title and author match', exhibit: 2 },
-  { type: 'Letter', name: 'scan_0032.pdf', step: 2, why: 'Reads as a funding letter', exhibit: 3 },
-]
-function Classify({ index }: { index: number }) {
-  const file = files[index]
-  return (
-    <div className="sort-scene">
-      <div className="reference">
-        <Icon name="document" />
-        <div>
-          <b>{file.name}</b>
-          <br />
-          {file.why}
-        </div>
-      </div>
-      <div className="sort-steps">
-        {steps.map((step, i) => (
-          <span key={step} data-hit={i === file.step} data-passed={i < file.step}>
-            {step}
-          </span>
-        ))}
-      </div>
-      <div className="sort-exhibits">
-        {exhibits.map((exhibit, i) => (
-          <div key={exhibit} data-hit={i === file.exhibit}>
-            <small>Exhibit {i + 1}</small>
-            {exhibit}
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 const answers = [
   {
     label: 'Name',
@@ -199,12 +161,6 @@ const demos = {
     options: questions.map((q) => q.topic),
     label: 'Select a question',
     initial: 0,
-  },
-  classification: {
-    Component: Classify,
-    options: files.map((file) => file.type),
-    label: 'Choose a file',
-    initial: 1,
   },
   precheck: {
     Component: Precheck,

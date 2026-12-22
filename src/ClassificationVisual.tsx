@@ -55,6 +55,37 @@ function Thumbnail({ page }: { page: Page }) {
   )
 }
 
+// The entry: a loose page is filed behind the first sheet, and its exhibit's tab slides out.
+const tabs = ['Letters', 'Diploma', 'Articles', 'Citations', 'Funding']
+export function ClassificationCover() {
+  return (
+    <div className="cover demo classification" aria-hidden="true">
+      <div className="binder">
+        <Thumbnail page="scan" />
+        <Thumbnail page="policy" />
+        <Thumbnail page="report" />
+        {tabs.map((tab, i) => (
+          <div key={tab} className="binder-sheet" style={{ '--n': i } as CSSProperties}>
+            <span>{tab}</span>
+          </div>
+        ))}
+        <div className="binder-loose">
+          <Thumbnail page="citation" />
+        </div>
+        <svg className="binder-front" viewBox="0 0 40 66">
+          <path d="M4 35h32v8H4z" fill="#ffe0a0" stroke="none" />
+          <path
+            d={
+              columns(20, 32) +
+              lines([38, 26], [41, 20], [47, 27], [51, 22], [55, 25], [59, 18], [63, 24])
+            }
+          />
+        </svg>
+      </div>
+    </div>
+  )
+}
+
 const exhibits = [
   'Letters and CVs',
   'Diploma',

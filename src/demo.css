@@ -138,7 +138,6 @@
   font-size: 0.86em;
   margin-bottom: 1cqw;
 }
-.sort-scene,
 .check-scene,
 .scan-scene {
   width: 82%;
@@ -147,60 +146,10 @@
   align-content: center;
   gap: 4cqw;
 }
-.sort-scene small,
 .check-scene small {
   display: block;
   margin: 0;
   font-size: 0.78em;
-}
-.sort-scene .reference {
-  color: #ecdfc6;
-}
-.sort-scene .reference b {
-  color: #fff;
-}
-.sort-steps {
-  display: flex;
-  gap: 2cqw;
-  font-size: 0.9em;
-}
-.sort-steps span {
-  flex: 1;
-  padding: 1.5cqw;
-  border: 1px solid #f4e4c33d;
-  border-radius: 2cqw;
-  text-align: center;
-  color: #d9ccb2;
-}
-.sort-steps [data-passed='true'] {
-  border-style: dashed;
-  opacity: 0.65;
-}
-.sort-steps [data-hit='true'] {
-  color: #2c220d;
-  background: #ffd98f;
-  border-color: #ffd98f;
-  font-weight: 600;
-}
-.sort-exhibits {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2cqw;
-}
-.sort-exhibits div {
-  padding: 2cqw 3cqw;
-  border-radius: 2cqw;
-  color: #eee3cd;
-  background: #f3ead81c;
-  font-weight: 550;
-}
-.sort-exhibits small {
-  color: inherit;
-}
-.sort-exhibits [data-hit='true'] {
-  color: #2c220d;
-  background: #fbf4e6;
-  box-shadow: 0 0 0 0.7cqw #ffd98f;
 }
 .check-form {
   width: 74%;
@@ -327,7 +276,6 @@
 }
 .gallery .draft-scene,
 .gallery .plot-scene,
-.gallery .sort-scene,
 .gallery .check-scene,
 .gallery .scan-scene {
   transform: translateY(-3cqw);
