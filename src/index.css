@@ -555,7 +555,7 @@ small,
   gap: clamp(34px, 3vw, 52px) clamp(18px, 2vw, 34px);
   animation: enter 0.45s var(--ease);
 }
-/* Below the lead project, the rows hold two, three and three. */
+/* Below the lead project, the first row holds two and the others three. */
 @media (min-width: 1121px) {
   .overview {
     grid-template-columns: repeat(6, minmax(0, 1fr));

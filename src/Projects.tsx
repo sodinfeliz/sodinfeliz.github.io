@@ -86,6 +86,20 @@ const all: Project[] = [
     demo: 'drafting',
   },
   {
+    id: 'classification',
+    title: 'Document classification',
+    client: 'Pacston',
+    headline: 'Rules place most files. An LLM reads the rest.',
+    story:
+      'Clients used to sort petition documents into exhibits by hand. I was the main developer of a service that sorts them: file name rules and text matching place what they can, and only the leftovers go to an LLM, which is slower and costs more. Each file comes back with its exhibit and the reason it belongs there.',
+    tools: ['FastAPI', 'GROBID', 'Document AI', 'LLMs', 'AWS'],
+    facts: [
+      ['Role', 'Main developer'],
+      ['Period', 'Jul 2025 – Oct 2026'],
+    ],
+    demo: 'classification',
+  },
+  {
     id: 'tracking',
     title: 'Vehicle tracking',
     client: 'GEOSAT',
@@ -93,6 +107,21 @@ const all: Project[] = [
     story:
       'I built a pipeline that detects vehicles in aerial footage and links them into tracks with SORT. Each track doubles as a set of candidate annotations that reviewers can correct and export for training.',
     tools: ['RetinaNet', 'EfficientDet', 'SORT', 'Pascal VOC'],
+  },
+  {
+    id: 'precheck',
+    title: 'Questionnaire precheck',
+    client: 'Pacston',
+    headline: 'Catching wrong answers before a reviewer starts.',
+    story:
+      'Reviewers checked every questionnaire answer by hand and could still miss two that disagreed. This service does a first pass. Fixed rules compare answers with the client record, then an LLM checks each section against its handbook and the uploaded documents. I was the main developer: I merged the checks into two phases and rebuilt how documents, CVs and addresses are read.',
+    tools: ['FastAPI', 'LLMs', 'Document AI', 'PostgreSQL', 'Google Maps'],
+    facts: [
+      ['Role', 'Main developer'],
+      ['Period', 'Mar – Apr 2026'],
+      ['Team', '3 people'],
+    ],
+    demo: 'precheck',
   },
   {
     id: 'inspection',
@@ -120,6 +149,20 @@ const all: Project[] = [
       height: 1773,
     },
     alt: 'Ember subscription dashboard',
+  },
+  {
+    id: 'quality',
+    title: 'Scan quality checks',
+    client: 'Pacston',
+    headline: 'Spotting a bad scan while the original is still at hand.',
+    story:
+      'Unusable uploads were often noticed only at review, when the applicant might no longer have the original. I built a service that checks each page on upload. It finds the printed text, measures its blur, contrast and letter height, and fails a page only when the evidence is clear. If a page can’t be judged, it says so.',
+    tools: ['OpenCV', 'NumPy', 'FastAPI', 'PostgreSQL', 'AWS'],
+    facts: [
+      ['Role', 'Main developer'],
+      ['Period', 'Aug – Oct 2026'],
+    ],
+    demo: 'quality',
   },
   {
     id: 'tao',

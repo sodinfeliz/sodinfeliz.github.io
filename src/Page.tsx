@@ -181,6 +181,9 @@ const jobs = [
     links: [
       ['evidence', 'Document verification'],
       ['drafting', 'Reply drafting'],
+      ['classification', 'Document classification'],
+      ['precheck', 'Questionnaire precheck'],
+      ['quality', 'Scan quality checks'],
     ],
   },
   {
