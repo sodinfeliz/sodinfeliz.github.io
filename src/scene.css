@@ -38,9 +38,6 @@
 .still svg + svg {
   transform-origin: 78.2% 100%;
 }
-.mesh {
-  opacity: 0;
-}
 .cosmos {
   background: radial-gradient(ellipse at 75% 46%, #1b343b, transparent 55%), #060d11;
 }

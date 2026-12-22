@@ -434,6 +434,12 @@ body:has(:focus-visible) nav a span::after {
 .below {
   animation: enter 0.8s 0.32s var(--ease) backwards;
 }
+.navigated :is(.intro > *, .below) {
+  animation: enter 0.32s var(--ease) backwards;
+}
+.navigated .taipei:not(.switched) .scene {
+  animation: none;
+}
 .chapter {
   min-height: 100svh;
   padding-block: calc(var(--mast) + clamp(44px, 7vh, 110px)) clamp(54px, 7vh, 104px);

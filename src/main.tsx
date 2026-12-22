@@ -27,10 +27,12 @@ function updateMetadata(page: Page) {
 function start(initial: Page) {
   const container = document.getElementById('root')!
   const root = ReactDOM.createRoot(container)
-  let current: Page
+  let current: Page | undefined
 
   // Keep the header mounted and commit the destination before history restores scroll.
   function show(page: Page) {
+    // The full entrance plays on arrival. Pages opened from within the site appear sooner.
+    if (current) container.classList.add('navigated')
     current = page
     updateMetadata(page)
     flushSync(() =>

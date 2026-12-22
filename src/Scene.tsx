@@ -115,7 +115,8 @@ const fragment = `
     gl_FragColor=vec4(grade*clamp(rgb,0.,1.),1.);
   }`
 
-function createRenderer(canvas: HTMLCanvasElement, images: HTMLImageElement[]) {
+async function createRenderer() {
+  const canvas = document.createElement('canvas')
   const gl = canvas.getContext('webgl', { alpha: false, antialias: true, depth: false })
   if (!gl) return
   const program = gl.createProgram()!
@@ -130,6 +131,16 @@ function createRenderer(canvas: HTMLCanvasElement, images: HTMLImageElement[]) {
     gl.deleteShader(sh)
   }
   gl.linkProgram(program)
+  const images = ['dusk', 'explorer'].map((file) => {
+    const img = new Image()
+    img.src = base + file + '.webp'
+    return img
+  })
+  await Promise.all(images.map((i) => i.decode()))
+  // Reading the link status blocks the page until the GPU has compiled, so wait for it to finish.
+  const parallel = gl.getExtension('KHR_parallel_shader_compile')
+  while (parallel && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR))
+    await new Promise((resolve) => setTimeout(resolve, 16))
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
   gl.useProgram(program)
   const buffer = gl.createBuffer()
@@ -138,15 +149,18 @@ function createRenderer(canvas: HTMLCanvasElement, images: HTMLImageElement[]) {
   const attr = gl.getAttribLocation(program, 'position')
   gl.enableVertexAttribArray(attr)
   gl.vertexAttribPointer(attr, 3, gl.FLOAT, false, 0, 0)
-  const textures = images.map((img) => {
-    const t = gl.createTexture()
+  const textures: WebGLTexture[] = []
+  for (const img of images) {
+    // One upload per frame keeps the entrance animation moving.
+    await new Promise(requestAnimationFrame)
+    const t = gl.createTexture()!
     gl.bindTexture(gl.TEXTURE_2D, t)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img)
-    return t
-  })
+    textures.push(t)
+  }
   const uniform = (name: string) => gl.getUniformLocation(program, name)
   const shift = uniform('shift'),
     framing = uniform('framing'),
@@ -155,8 +169,15 @@ function createRenderer(canvas: HTMLCanvasElement, images: HTMLImageElement[]) {
     scale = uniform('scale'),
     gaze = uniform('gaze'),
     subject = uniform('subject')
+  canvas.addEventListener('webglcontextlost', () => {
+    renderer = undefined
+  })
   return {
+    canvas,
     resize(w: number, h: number) {
+      const ratio = Math.min(devicePixelRatio, 1.75)
+      canvas.width = w * ratio
+      canvas.height = h * ratio
       gl.viewport(0, 0, canvas.width, canvas.height)
       const { s, left, offset, framing: factor } = cameraFit(w, h)
       gl.uniform1f(shift, offset)
@@ -174,12 +195,22 @@ function createRenderer(canvas: HTMLCanvasElement, images: HTMLImageElement[]) {
       gl.uniform1f(subject, 1)
       for (let i = 0; i < sections.length - 1; i++) gl.drawArrays(gl.TRIANGLE_STRIP, 4 + i * 98, 98)
     },
-    dispose() {
-      gl.deleteBuffer(buffer)
-      gl.deleteProgram(program)
-      textures.forEach((t) => gl.deleteTexture(t))
+    detach() {
+      canvas.remove()
+      // Keep the program and textures, but release the full-size drawing buffer.
+      canvas.width = canvas.height = 1
     },
   }
+}
+
+// Built once and reused. Rebuilding it on each visit would stall the entrance animation.
+let renderer: ReturnType<typeof createRenderer> | undefined
+export function prepareScene() {
+  renderer ??= createRenderer().catch(() => {
+    renderer = undefined
+    return undefined
+  })
+  return renderer
 }
 
 const outline = [
@@ -199,13 +230,23 @@ function cameraFit(w: number, h: number) {
   return { s, left, offset, framing: mobile ? 0.9 : 0.93 }
 }
 
+// Tracked between visits, so the camera opens where the pointer already is.
+const pointer = { x: 0, y: 0 }
+const rest = () => {
+  pointer.x = pointer.y = 0
+}
+window.addEventListener('pointermove', (e) => {
+  pointer.x = (e.clientX / innerWidth) * 2 - 1
+  pointer.y = (e.clientY / innerHeight) * 2 - 1
+})
+window.addEventListener('blur', rest)
+document.documentElement.addEventListener('pointerleave', rest)
+
 export function Scene({ motion }: { motion: boolean }) {
   const baseView = useRef<HTMLDivElement>(null)
-  const scene = useRef<HTMLCanvasElement>(null)
   const weather = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
-    const layer = scene.current!,
-      rain = weather.current!
+    const rain = weather.current!
     const fallback = baseView.current!
     const [city, person] = Array.from(fallback.children) as HTMLElement[]
     let scale = 1
@@ -229,16 +270,14 @@ export function Scene({ motion }: { motion: boolean }) {
         'deg)'
     }
     const ctx = rain.getContext('2d')!
-    let view: ReturnType<typeof createRenderer>
+    let view: Awaited<ReturnType<typeof createRenderer>>
     let w = 0,
       h = 0,
       frame = 0,
       closed = false,
       prev = 0
-    let x = 0,
-      y = 0,
-      tx = 0,
-      ty = 0
+    let x = motion ? pointer.x : 0,
+      y = motion ? pointer.y : 0
     const drops = Array.from({ length: 620 }, () => {
       const z = Math.random() ** 2
       const s = Math.random()
@@ -246,8 +285,8 @@ export function Scene({ motion }: { motion: boolean }) {
       return { u: Math.random(), v: Math.random(), z, s, group: Math.floor(z * 5) * 4 + Math.floor(s * 4) }
     })
     function resize() {
-      w = layer.clientWidth
-      h = layer.clientHeight
+      w = rain.clientWidth
+      h = rain.clientHeight
       const { s, left, offset, framing: factor } = cameraFit(w, h)
       scale = s
       person.style.left = offset + 'px'
@@ -259,36 +298,26 @@ export function Scene({ motion }: { motion: boolean }) {
         top: -14 * s + 'px',
         visibility: view ? 'hidden' : 'visible',
       })
-      const ratio = Math.min(devicePixelRatio, 1.75)
-      layer.width = w * ratio
-      layer.height = h * ratio
       rain.width = w
       rain.height = h
       view?.resize(w, h)
       paint()
     }
-    const images = ['dusk', 'explorer'].map((file) => {
-      const img = new Image()
-      img.src = base + file + '.webp'
-      return img
+    prepareScene().then((ready) => {
+      if (closed || !ready) return
+      view = ready
+      rain.before(view.canvas)
+      resize()
     })
-    Promise.all(images.map((i) => i.decode()))
-      .then(() => {
-        if (closed) return
-        view = createRenderer(layer, images)
-        resize()
-        if (view) layer.style.opacity = '1'
-      })
-      .catch(() => {})
     function tick(time: number) {
       frame = requestAnimationFrame(tick)
       const d = Math.min((time - prev) / 1000, 0.05)
       if (d < 1 / 65) return
       prev = time
       const speed = 1 - Math.exp(-d * 6)
-      if (Math.abs(tx - x) + Math.abs(ty - y) > 0.0004) {
-        x += (tx - x) * speed
-        y += (ty - y) * speed
+      if (Math.abs(pointer.x - x) + Math.abs(pointer.y - y) > 0.0004) {
+        x += (pointer.x - x) * speed
+        y += (pointer.y - y) * speed
         paint()
       }
       ctx.clearRect(0, 0, w, h)
@@ -315,36 +344,19 @@ export function Scene({ motion }: { motion: boolean }) {
         ctx.stroke(path)
       })
     }
-    const move = (e: PointerEvent) => {
-      tx = (e.clientX / innerWidth) * 2 - 1
-      ty = (e.clientY / innerHeight) * 2 - 1
-    }
-    const rest = () => {
-      tx = 0
-      ty = 0
-    }
     const obs = new ResizeObserver(resize)
-    obs.observe(layer)
+    obs.observe(rain)
     const visibility = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame)
       if (entry.isIntersecting && motion) frame = requestAnimationFrame(tick)
     })
-    if (motion) {
-      window.addEventListener('pointermove', move)
-      document.documentElement.addEventListener('pointerleave', rest)
-      window.addEventListener('blur', rest)
-      visibility.observe(layer)
-    }
+    if (motion) visibility.observe(rain)
     return () => {
       visibility.disconnect()
       closed = true
       cancelAnimationFrame(frame)
       obs.disconnect()
-      window.removeEventListener('pointermove', move)
-      window.removeEventListener('blur', rest)
-      document.documentElement.removeEventListener('pointerleave', rest)
-      view?.dispose()
-      layer.style.opacity = '0'
+      view?.detach()
       fallback.style.visibility = ''
       ctx.clearRect(0, 0, w, h)
     }
@@ -382,7 +394,6 @@ export function Scene({ motion }: { motion: boolean }) {
           />
         </svg>
       </div>
-      <canvas ref={scene} className="mesh" />
       <canvas ref={weather} />
     </div>
   )

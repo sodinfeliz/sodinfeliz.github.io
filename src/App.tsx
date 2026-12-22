@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Globe, preloadGlobe } from './Globe'
-import { Scene } from './Scene'
+import { Scene, prepareScene } from './Scene'
 import { Icon } from './Icon'
 import { Monogram, Wordmark } from './Wordmark'
 import { About, Skills, Experience, Contact, Socials } from './Page'
@@ -50,7 +50,14 @@ function Navigation({ active }: { active: PageId }) {
       }}
     >
       <div className="nav-inner">
-        <a className="signature" href={base} aria-label="Elliot Su home" onClick={() => setOpen(false)}>
+        <a
+          className="signature"
+          href={base}
+          aria-label="Elliot Su home"
+          onPointerEnter={prepareScene}
+          onFocus={prepareScene}
+          onClick={() => setOpen(false)}
+        >
           <Monogram />
         </a>
         <button
@@ -70,6 +77,8 @@ function Navigation({ active }: { active: PageId }) {
               <a
                 key={id}
                 href={base + path}
+                onPointerEnter={id === 'home' ? prepareScene : undefined}
+                onFocus={id === 'home' ? prepareScene : undefined}
                 onClick={() => setOpen(false)}
                 aria-current={active === id ? 'page' : undefined}
               >
@@ -102,10 +111,11 @@ function Clock() {
   )
 }
 function Home() {
-  const [globe, toggle] = useState(false)
+  const [view, setView] = useState<'globe' | 'city'>()
+  const globe = view === 'globe'
   const [motion, setMotion] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
   return (
-    <section id="home" aria-label="Introduction" className={globe ? 'cosmos' : 'taipei'}>
+    <section id="home" aria-label="Introduction" className={globe ? 'cosmos' : view ? 'taipei switched' : 'taipei'}>
       {!globe && <Scene motion={motion} />}
       <div className="frame hero">
         <div className="intro">
@@ -144,7 +154,7 @@ function Home() {
             aria-label={globe ? 'Show Taipei' : 'Show globe'}
             onPointerEnter={globe ? undefined : preloadGlobe}
             onFocus={globe ? undefined : preloadGlobe}
-            onClick={() => toggle(!globe)}
+            onClick={() => setView(globe ? 'city' : 'globe')}
           >
             <Icon name={globe ? 'city' : 'globe'} />
             {globe ? 'Taipei' : 'Globe'}
