@@ -4,6 +4,7 @@ import { ClassificationCover, ClassificationStories } from './ClassificationVisu
 import { DraftingCover, DraftingStories } from './DraftingVisual'
 import { EvidenceCover, EvidenceStories } from './EvidenceVisual'
 import { StrataPoster, StrataStories } from './StrataVisual'
+import { PrecheckCover, PrecheckStories } from './PrecheckVisual'
 import { ProjectDemo, type DemoId } from './ProjectDemo'
 
 const base = import.meta.env.BASE_URL
@@ -125,7 +126,6 @@ const all: Project[] = [
       ['Period', 'Mar – Apr 2026'],
       ['Team', '3 people'],
     ],
-    demo: 'precheck',
   },
   {
     id: 'inspection',
@@ -195,6 +195,7 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.demo) return <ProjectDemo id={p.demo} full={full} />
   if (p.id === 'evidence') return full ? <EvidenceStories /> : <EvidenceCover />
   if (p.id === 'drafting') return full ? <DraftingStories /> : <DraftingCover />
+  if (p.id === 'precheck') return full ? <PrecheckStories /> : <PrecheckCover />
   if (p.id === 'classification') return full ? <ClassificationStories /> : <ClassificationCover />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataPoster />
   if (p.screens)

@@ -1,44 +1,6 @@
 import { useState } from 'react'
 
 // Synthetic examples only. No client documents or training results are included.
-const answers = [
-  {
-    label: 'Name',
-    value: 'Alex Chan',
-    source: 'Client record',
-    comment: 'Your record says Alex Chen. Which spelling is right?',
-  },
-  {
-    label: 'Job title',
-    value: 'Engineer',
-    source: 'Employment letter',
-    comment: 'Your letter says Data analyst. Please confirm your title.',
-  },
-  {
-    label: 'Address',
-    value: '12 Harbor Street',
-    source: 'Address check',
-    comment: 'Please add the city and postal code.',
-  },
-]
-function Precheck({ index }: { index: number }) {
-  return (
-    <div className="check-scene">
-      <div className="check-form">
-        {answers.map((answer, i) => (
-          <div key={answer.label} data-hit={i === index}>
-            <small>{answer.label}</small>
-            {answer.value}
-          </div>
-        ))}
-      </div>
-      <div className="check-comment">
-        <b>{answers[index].source}</b>
-        {answers[index].comment}
-      </div>
-    </div>
-  )
-}
 
 // How far each reading reaches along its bar. Anything short of the cutoff fails.
 const cutoff = 45
@@ -112,12 +74,6 @@ function Report({ index }: { index: number }) {
   )
 }
 const demos = {
-  precheck: {
-    Component: Precheck,
-    options: answers.map((answer) => answer.label),
-    label: 'Choose an answer',
-    initial: 1,
-  },
   quality: {
     Component: Quality,
     options: scans.map((scan) => scan.name),

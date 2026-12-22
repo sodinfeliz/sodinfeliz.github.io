@@ -1,0 +1,481 @@
+/* Sizes are in em of the scene, 24.6 by 19.2, as in evidence.css. */
+.precheck {
+  --paper: #fdf5f4;
+  --ink: #402a37;
+  --plum: #25131f;
+  --peach: #ffb48f;
+  --lift: 0 0.7em 2em #1d0c1666;
+  --glide: 0.7s cubic-bezier(0.45, 0, 0.15, 1);
+}
+.precheck.evidence-stories {
+  background: radial-gradient(ellipse at 18% 10%, #7d4d62, #3a2433 78%);
+}
+.precheck .proof-note span {
+  color: #e3ccd6;
+}
+.precheck.evidence-stories small {
+  color: #d3b3c1;
+}
+.precheck :is(.pre-side, .pre-address) small {
+  color: #86667a;
+}
+.precheck .pre-comment small {
+  color: #ffbd9c;
+}
+
+/* The entry, 25em wide. --x and --y are the middle of the lens. */
+.lens-desk {
+  --zoom: 1.62;
+  --r: 5.5em;
+  --x: 11.6em;
+  --y: 8.1em;
+  position: absolute;
+  inset: 0;
+  font-size: 4cqw;
+  line-height: 1.35;
+  color: var(--ink);
+  rotate: -6deg;
+  scale: 1.05;
+}
+.gallery a:is(:hover, :focus-visible) .lens-desk {
+  --x: 17.4em;
+  --y: 13.05em;
+}
+.lens-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 25em;
+  height: 21em;
+}
+.lens-page > div {
+  position: absolute;
+}
+.lens-page i {
+  display: block;
+  height: 0.5em;
+  background: #94697c;
+  border-radius: 0.2em;
+}
+.lens-page i + i {
+  height: 0.95em;
+  margin-top: 0.45em;
+  background: #7c5266;
+}
+.lens-glass {
+  position: absolute;
+  left: calc(var(--x) - var(--r));
+  top: calc(var(--y) - var(--r));
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  overflow: hidden;
+  background: var(--paper);
+  border-radius: 50%;
+  box-shadow: 0.5em 1.5em 2.6em 0.3em #1a0a13b0;
+  transition:
+    left var(--glide),
+    top var(--glide);
+}
+.lens-glass:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, #0000 70%, #c48fa02e 84%, #8a4f6680 100%);
+  border-radius: 50%;
+}
+/* The same page, enlarged about the middle of the lens. */
+.lens-glass .lens-page {
+  left: calc(var(--r) - var(--x) * var(--zoom));
+  top: calc(var(--r) - var(--y) * var(--zoom));
+  transform-origin: 0 0;
+  scale: var(--zoom);
+  transition:
+    left var(--glide),
+    top var(--glide);
+}
+.lens-glass i,
+.lens-glass i + i {
+  background: #d9c3cb;
+}
+.lens-glass :is(small, b, span) {
+  display: block;
+  width: max-content;
+  margin: 0;
+}
+.lens-glass small {
+  color: #86667a;
+  font-size: 0.52em;
+}
+.lens-glass b {
+  font-size: 1em;
+  font-weight: 620;
+  line-height: 1.2;
+}
+.lens-glass span {
+  margin: 0.4em 0 0 -0.5em;
+  padding: 0.2em 0.55em;
+  font-size: 0.5em;
+  font-weight: 600;
+  background: #ffcfb8;
+  border-radius: 0.4em;
+}
+.lens-frame {
+  position: absolute;
+  left: calc(var(--x) - 7em);
+  top: calc(var(--y) - 7em);
+  width: 24em;
+  height: 24em;
+  overflow: visible;
+  transition:
+    left var(--glide),
+    top var(--glide);
+}
+.lens-frame g:first-of-type {
+  filter: drop-shadow(0 12px 10px #1a0a1390);
+}
+
+/* The questionnaire, one card a section */
+.pre-section {
+  position: absolute;
+  left: calc(var(--x) * 8.4em);
+  top: calc(var(--y) * 9.8em);
+  width: 7.8em;
+  height: 9.2em;
+  padding: 0.95em 1em;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 0.7em;
+  box-shadow: var(--lift);
+  transition:
+    opacity 0.4s,
+    scale 0.5s var(--ease),
+    box-shadow 0.4s calc(var(--k) * 0.05s);
+}
+.pre-section b {
+  display: block;
+  font:
+    600 0.92em/1.3 'Space Grotesk',
+    sans-serif;
+}
+.pre-section i {
+  display: block;
+  height: 0.85em;
+  margin-top: 0.75em;
+  background: #e4d2d8;
+  border-radius: 0.3em;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.pre-section em {
+  position: absolute;
+  right: 0.9em;
+  bottom: 0.8em;
+  padding: 0.1em 0.5em;
+  color: #fff;
+  font:
+    600 0.66em/1.6 'DM Sans',
+    sans-serif;
+  background: #5c3549;
+  border-radius: 1em;
+  opacity: 0;
+  transition: opacity 0.3s calc(var(--k) * 0.05s);
+}
+.pre-form:not([data-stage='0']) [data-by='rules'],
+.pre-form:is([data-stage='2'], [data-stage='3']) [data-by='llm'],
+.pre-form[data-stage='2'] [data-by='mistake'] {
+  background: var(--peach);
+  box-shadow: 0 0 0 0.2em #ffb48f55;
+}
+.pre-form[data-stage='2'] :is([data-by='llm'], [data-by='mistake']) {
+  transition-delay: 0.6s;
+}
+.pre-form[data-stage='2'] .pre-section {
+  box-shadow:
+    0 0 0 0.14em var(--peach),
+    var(--lift);
+}
+.pre-form[data-stage='2'] em {
+  opacity: 1;
+}
+.pre-form[data-stage='3'] .pre-section {
+  opacity: 0.22;
+  scale: 0.96;
+}
+.pre-list {
+  position: absolute;
+  left: 0.4em;
+  right: 0.4em;
+  top: 1.7em;
+  padding: 1em 1.1em 1.1em;
+  background: var(--plum);
+  border: 1px solid #ffb48f80;
+  border-radius: 1em;
+  box-shadow: 0 1.2em 3em #1d0c1699;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 1em;
+  transition: 0.35s var(--ease);
+}
+.pre-form[data-stage='3'] .pre-list {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0.2s;
+}
+.pre-list > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8em;
+  margin-top: 0.55em;
+  padding: 0.62em 0.85em;
+  font-size: 0.92em;
+  font-weight: 500;
+  white-space: nowrap;
+  background: #ffffff12;
+  border-radius: 0.6em;
+}
+.pre-list b {
+  flex: 0 0 4.9em;
+  color: #ffbd9c;
+  font-weight: 600;
+}
+
+/* One answer beside its document */
+.pre-match > * {
+  animation: pre-in 0.35s var(--ease) backwards;
+}
+.pre-match .pre-rule {
+  animation-delay: 0.08s;
+}
+.pre-match .pre-comment {
+  animation-delay: 0.16s;
+}
+@keyframes pre-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
+.pre-side {
+  position: absolute;
+  top: 0.3em;
+  left: 0;
+  width: 11.7em;
+  height: 6.3em;
+  padding: 1em 1.2em;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 0.8em;
+  box-shadow: var(--lift);
+}
+.pre-side[data-side='document'] {
+  left: auto;
+  right: 0;
+  padding-left: 1.9em;
+}
+.pre-side b {
+  display: block;
+  margin-top: 0.45em;
+  font-size: 1.22em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.pre-side span {
+  color: #6b4a5c;
+  font-size: 0.86em;
+}
+[data-result='Missing file'] .pre-side[data-side='document'] {
+  color: #e3ccd6;
+  background: none;
+  border: 1.5px dashed #ffdfe966;
+  box-shadow: none;
+}
+[data-result='Missing file'] .pre-side[data-side='document'] :is(small, span) {
+  color: #d3b3c1;
+}
+.pre-sign {
+  position: absolute;
+  z-index: 1;
+  top: 1.6em;
+  left: calc(50% - 1.05em);
+  width: 2.1em;
+  height: 2.1em;
+  display: grid;
+  place-items: center;
+  color: #3a2433;
+  font:
+    700 1.28em/1 'DM Sans',
+    sans-serif;
+  background: var(--peach);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.22em #5c3a4b;
+}
+.pre-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7.6em;
+  padding: 0.85em 1.2em;
+  font-weight: 550;
+  background: #ffffff14;
+  border: 1px solid #ffdfe930;
+  border-radius: 0.8em;
+}
+.pre-comment {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0.95em 1.2em;
+  font-weight: 500;
+  line-height: 1.5;
+  background: var(--plum);
+  border: 1px solid var(--peach);
+  border-radius: 0.8em;
+}
+.pre-match .pre-comment {
+  top: 12.6em;
+  min-height: 6em;
+}
+[data-result='Match'] .pre-sign {
+  background: var(--mint);
+}
+[data-result='Match'] .pre-comment {
+  border-color: var(--mint);
+}
+.precheck [data-result='Match'] .pre-comment small {
+  color: var(--mint);
+}
+
+/* An address on the map */
+.pre-tile {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #63414f;
+  border-radius: 1em;
+  box-shadow: var(--lift);
+}
+.pre-tile > svg:first-child {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  transform-origin: 72% 41%;
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.15, 1);
+}
+.pre-map:not([data-stage='0']) .pre-tile > svg:first-child {
+  transform: scale(1.5);
+}
+.pre-tile i {
+  position: absolute;
+  left: 16.1em;
+  top: 7.1em;
+  width: 3.4em;
+  height: 1.3em;
+  border: 0.14em solid var(--peach);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pre-map:not([data-stage='0']) .pre-tile i {
+  opacity: 0.7;
+  transition-delay: 0.9s;
+}
+.pre-pin {
+  position: absolute;
+  left: 16.5em;
+  top: 4.55em;
+  width: 2.6em;
+  opacity: 0;
+  translate: 0 -2.4em;
+  transition: 0.25s;
+}
+.pre-map:not([data-stage='0']) .pre-pin {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.2s 0.55s,
+    translate 0.45s 0.55s cubic-bezier(0.5, 0, 0.3, 1.4);
+}
+.pre-address {
+  position: absolute;
+  left: 1em;
+  top: 1em;
+  width: 10.8em;
+  padding: 0.9em 1.05em;
+  color: var(--ink);
+  font-weight: 560;
+  background: var(--paper);
+  border-radius: 0.8em;
+  box-shadow: var(--lift);
+}
+.pre-address > div {
+  margin-inline: -0.45em;
+  padding: 0.32em 0.45em;
+  border-radius: 0.35em;
+  transition: 0.3s;
+}
+.pre-address span {
+  color: #86667a;
+  font-weight: 450;
+}
+.pre-map[data-stage='2'] [data-part='zip'] {
+  background: #ffcfb8;
+  box-shadow: inset 0 0 0 1px #d9743f;
+}
+.pre-place {
+  position: absolute;
+  left: 12.9em;
+  top: 9.2em;
+  width: 11em;
+  padding: 0.6em 0.9em;
+  font-size: 0.94em;
+  font-weight: 550;
+  line-height: 1.45;
+  background: var(--plum);
+  border: 1px solid #ffdfe940;
+  border-radius: 0.7em;
+  opacity: 0;
+  transition: 0.3s;
+}
+.pre-map:not([data-stage='0']) .pre-place {
+  opacity: 1;
+}
+.pre-map[data-stage='1'] .pre-place {
+  transition-delay: 0.8s;
+}
+.pre-place mark {
+  margin-inline: -0.2em;
+  padding: 0.05em 0.2em;
+  color: inherit;
+  background: none;
+  border-radius: 0.2em;
+  transition: 0.3s;
+}
+.pre-map[data-stage='2'] mark {
+  color: #3a2433;
+  background: var(--peach);
+}
+.pre-map .pre-comment {
+  left: 1em;
+  right: 1em;
+  bottom: 0.9em;
+  padding: 0.75em 1.05em;
+  line-height: 1.45;
+  opacity: 0;
+  translate: 0 0.8em;
+  transition: 0.35s var(--ease);
+}
+.pre-map[data-stage='2'] .pre-comment {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Clear of the close button. */
+@media (max-width: 760px) {
+  .precheck .proof-scene {
+    margin-top: 36px;
+  }
+}
