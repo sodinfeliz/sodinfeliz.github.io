@@ -1,0 +1,2046 @@
+/* Ember */
+
+/* The app is set in SF Rounded, which is not on every device. Nunito is the nearest free face. */
+@font-face {
+  font-family: 'Nunito';
+  src: url('/unfurl/fonts/nunito-latin.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+/* One em of a slide is 16 points in the app, and the colors are the app's own. */
+.ember.evidence-stories {
+  background:
+    radial-gradient(ellipse at 86% 0%, #a8481bcc, #a8481b00 58%),
+    radial-gradient(ellipse at 4% 100%, #7a2a1fb0, #7a2a1f00 60%), #1c0e0b;
+  overflow: hidden;
+}
+:where(.ember) :is(.proof-scene, .ember-wall) {
+  --text: #f5f0eb;
+  --sec: #a89e99;
+  --over: #cfbdb4;
+  --detail: #c7ad9d;
+  --accent: #ff904e;
+  --peach: #ffb17d;
+  --glow: #f06228;
+  --card: #1e1210;
+  --red: #ff756a;
+  --go: cubic-bezier(0.3, 0.1, 0.2, 1);
+  color: var(--text);
+  font-family: Nunito, sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: left;
+}
+.ember-glow {
+  opacity: 0.36;
+  stroke-width: 2;
+  filter: blur(3px);
+}
+.ember-threads stop {
+  stop-color: var(--thread, var(--bloom));
+}
+:where(.ember) :is(.proof-scene, .ember-wall) * {
+  margin: 0;
+}
+:where(.ember) :is(.proof-scene, .ember-wall) svg {
+  fill: none;
+}
+:where(.ember) :is(.proof-scene, .ember-wall) :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+:where(.ember) :is(.proof-scene, .ember-wall) small {
+  font-size: 0.84em;
+  font-weight: 600;
+  color: var(--over);
+}
+:where(.ember) :is(.proof-scene, .ember-wall) b {
+  font-weight: 700;
+}
+:where(.ember) :is(.proof-scene, .ember-wall) em,
+:where(.ember) :is(.proof-scene, .ember-wall) i {
+  font-style: normal;
+}
+.ember-icon {
+  display: block;
+  flex: none;
+  box-shadow: 0 0 0 0.04em #ffffff24;
+}
+.ember-glyph {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  vertical-align: -0.13em;
+}
+.ember-tick {
+  stroke: #1b100e;
+  stroke-width: 3;
+}
+.ember-money {
+  font-weight: 800;
+  font-size: 1.9em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.ember-money i {
+  font-size: 0.58em;
+  font-weight: 700;
+  color: var(--over);
+  margin-right: 0.12em;
+}
+.ember-money.ember-big {
+  font-size: 2.7em;
+}
+
+.ember-sheet {
+  position: absolute;
+  inset: 0;
+  padding: 1.15em 1em;
+  border-radius: 1.4em;
+  background: radial-gradient(circle at 92% 12%, #f0622838, #d4510f14 38%, #0000 58%), #130807;
+  box-shadow:
+    0 1em 3em #0a030299,
+    0 0 0 1px #ffd9c426;
+  overflow: hidden;
+  transition: 0.6s var(--go);
+  transition-property: translate, rotate, scale, filter;
+  pointer-events: none;
+}
+.ember-sheet[data-depth='0'] {
+  z-index: 3;
+}
+.ember-sheet[data-depth='1'] {
+  z-index: 2;
+  translate: 3.1em -1.7em;
+  rotate: 6deg;
+  scale: 0.9;
+  filter: brightness(0.8);
+}
+.ember-sheet[data-depth='2'] {
+  z-index: 1;
+  translate: -3.1em -1.5em;
+  rotate: -7deg;
+  scale: 0.88;
+  filter: brightness(0.68);
+}
+.ember-burn {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.45em 0.4em 0;
+  height: 7.2em;
+}
+.ember-burn > div > * {
+  display: block;
+}
+.ember-burn small {
+  color: var(--over);
+  font-size: 0.95em;
+  margin-bottom: 0.35em;
+}
+.ember-burn small .ember-glyph {
+  color: var(--accent);
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.2em;
+}
+.ember-burn em {
+  font-size: 0.84em;
+  font-weight: 600;
+  color: var(--over);
+  margin-top: 0.35em;
+}
+.ember-spark {
+  text-align: right;
+}
+.ember-spark svg {
+  width: 6.9em;
+  height: 3.1em;
+  margin: 0.35em 0 0 auto;
+}
+.ember-week {
+  border-radius: 1.25em;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  padding: 0.95em 0.4em 0.6em;
+}
+.ember-week header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0 0.65em 0.7em;
+  font-size: 1.06em;
+}
+.ember-week header small {
+  font-size: 0.75em;
+  color: var(--detail);
+  margin-right: auto;
+}
+.ember-week ol {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.ember-week li {
+  display: grid;
+  justify-items: center;
+  gap: 0.35em;
+  padding: 0.4em 0;
+}
+.ember-week li small {
+  color: var(--sec);
+  font-size: 0.8em;
+}
+.ember-week li b {
+  width: 1.5em;
+  height: 1.5em;
+  display: grid;
+  place-items: center;
+  font-size: 1.3em;
+  color: var(--sec);
+  border-radius: 0.45em;
+}
+.ember-week li u {
+  height: 1.25em;
+}
+.ember-week [data-charge='true'] small {
+  color: var(--over);
+}
+.ember-week [data-charge='true'] b {
+  color: var(--accent);
+}
+.ember-week [data-today='true'] small,
+.ember-week [data-today='true'] b {
+  color: var(--text);
+}
+.ember-week [data-today='true'] b {
+  background: #3a2724;
+  box-shadow: inset 0 0 0 1px #ffffff1c;
+}
+.ember-month {
+  padding-top: 0.95em;
+}
+.ember-month header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.2em 0.55em;
+}
+.ember-month header b {
+  font-size: 1.32em;
+}
+.ember-month header span {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  color: var(--peach);
+  background: #271614;
+  border-radius: 2em;
+  padding: 0.38em 0.8em;
+  font-size: 0.88em;
+  font-weight: 700;
+}
+.ember-month ol {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.22em 0.3em;
+}
+.ember-month li {
+  position: relative;
+  height: 2.18em;
+  border-radius: 0.75em;
+  text-align: center;
+  padding-top: 0.3em;
+  color: var(--over);
+  font-weight: 600;
+  font-size: 0.95em;
+  line-height: 1.15;
+}
+.ember-month .ember-weekdays {
+  margin-bottom: 0.1em;
+}
+.ember-month .ember-weekdays li {
+  height: 1.4em;
+  padding: 0;
+  font-size: 0.8em;
+}
+.ember-month [data-charge='true'] {
+  background: #ff904e1c;
+  color: var(--text);
+  font-weight: 700;
+}
+.ember-month [data-today='true'] {
+  box-shadow: inset 0 0 0 0.09em var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+.ember-month u {
+  position: absolute;
+  left: 50%;
+  bottom: 0.36em;
+  translate: -50%;
+  width: 0.44em;
+  height: 0.44em;
+  border-radius: 50%;
+  color: var(--peach);
+  text-decoration: none;
+}
+[data-kind='paid'] {
+  background: var(--peach);
+}
+[data-kind='due'] {
+  box-shadow: inset 0 0 0 0.09em var(--peach);
+}
+.ember-month [data-kind='trial'] {
+  width: auto;
+  height: auto;
+  bottom: 0.18em;
+  font-size: 0.72em;
+  line-height: 1;
+}
+.ember-split {
+  padding: 0.75em 0.2em 0;
+}
+.ember-split > div {
+  display: flex;
+  gap: 0.19em;
+  height: 0.5em;
+  border-radius: 1em;
+  overflow: hidden;
+}
+.ember-split > div i {
+  background: linear-gradient(90deg, #ff8143, #ffb569);
+}
+.ember-split > div .ember-hatch {
+  background: repeating-linear-gradient(118deg, #ff904ea6 0 0.09em, #0000 0.09em 0.3em), #ff904e29;
+}
+.ember-split p {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  margin-top: 0.5em;
+  font-size: 0.88em;
+  font-weight: 600;
+  color: var(--over);
+}
+.ember-split p b {
+  font-size: 1.12em;
+  color: var(--text);
+}
+.ember-split p span {
+  margin-left: auto;
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+}
+.ember-month .ember-split u {
+  position: static;
+  translate: none;
+  width: 0.55em;
+  height: 0.55em;
+}
+.ember-trend header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.45em 0.4em 0;
+}
+.ember-trend header small,
+.ember-trend .ember-money {
+  display: block;
+}
+.ember-trend header small {
+  font-size: 0.95em;
+  margin-bottom: 0.35em;
+}
+.ember-trend header p {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  height: 1.4em;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--over);
+}
+.ember-trend p i {
+  width: 1.2em;
+  height: 0.16em;
+  border-radius: 1em;
+  background: var(--accent);
+}
+.ember-trend p .ember-dashed {
+  margin-left: 0.5em;
+  background: repeating-linear-gradient(90deg, var(--peach) 0 0.3em, #0000 0.3em 0.45em);
+}
+.ember-trend > svg {
+  position: absolute;
+  left: 1em;
+  bottom: 1em;
+  width: 22.6em;
+  height: 11.14em;
+}
+.ember-trend text {
+  fill: var(--over);
+  font: 600 12.5px Nunito;
+}
+.ember-trend text.ember-on {
+  fill: var(--peach);
+  font-weight: 800;
+}
+
+.ember-ticket {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24.6em;
+  height: 5.875em;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding-left: 1em;
+  filter: drop-shadow(0 0.8em 1.6em #0a030299);
+}
+.ember-ticket > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ember-ticket > :not(svg) {
+  position: relative;
+}
+.ember-ticket .ember-icon {
+  border-radius: 0.875em !important;
+}
+.ember-ticket > div > * {
+  display: block;
+}
+.ember-ticket b {
+  font-size: 1.25em;
+  margin: 0.12em 0 0.16em;
+}
+.ember-ticket .ember-price {
+  font-size: 0.92em;
+}
+.ember-ticket .ember-stub {
+  position: absolute !important;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 5.6em;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+.ember-stub b {
+  font-size: 1.75em;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.1;
+}
+.ember-stub em {
+  position: relative;
+  font-size: 0.92em;
+  font-weight: 700;
+  color: var(--accent);
+  height: 1.3em;
+  width: 100%;
+}
+.ember-trials .ember-stub em > span {
+  transition:
+    opacity 0.35s,
+    translate 0.45s var(--go);
+}
+.ember-stub em span {
+  position: absolute;
+  inset: 0;
+}
+.ember-trials[data-stage='1'] .ember-stub em {
+  color: var(--red);
+}
+.ember-trials:not([data-stage='1']) .ember-stub em > span:last-child {
+  opacity: 0;
+  translate: 0 0.6em;
+}
+.ember-trials[data-stage='1'] .ember-stub em > span:first-child {
+  opacity: 0;
+  translate: 0 -0.6em;
+}
+
+.ember-head {
+  --t: color-mix(in oklab, var(--bloom), var(--pick) 72%);
+  --thread: color-mix(in oklab, var(--t), var(--text) 6%);
+  position: relative;
+  border-radius: 1.25em;
+  overflow: hidden;
+  background:
+    radial-gradient(14.5em 14.5em at 94% 25%, color-mix(in srgb, var(--t) 20%, #0000), #0000),
+    linear-gradient(160deg, #1f1311, #0f0605);
+  box-shadow: 0 1em 2.6em #0a030299;
+}
+.ember-head:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    #f5f0eb38,
+    #ffffff14 45%,
+    color-mix(in srgb, var(--t) 34%, #0000)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.ember-top {
+  position: relative;
+  padding: 1.15em 1.2em 1em;
+}
+.ember-top > :not(.ember-threads) {
+  position: relative;
+}
+.ember-threads {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 91%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0.85;
+  mask: linear-gradient(90deg, #0000 42%, #000 76%), linear-gradient(#000 55%, #0000);
+  mask-composite: intersect;
+}
+.ember-service {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+}
+.ember-service b {
+  font-size: 1.5em;
+}
+.ember-service .ember-icon {
+  border-radius: 0.875em !important;
+}
+.ember-foot {
+  border-top: 1px solid #ffffff14;
+  margin: 0 1.2em;
+  padding: 0.95em 0 1em;
+}
+.ember-foot p {
+  font-size: 0.95em;
+  font-weight: 600;
+  color: var(--detail);
+  display: flex;
+  gap: 0.45em;
+  align-items: center;
+}
+.ember-foot p b {
+  color: var(--text);
+}
+.ember-foot p .ember-soon {
+  color: var(--accent);
+}
+.ember-foot p span {
+  margin-left: auto;
+  color: var(--over);
+  font-weight: 700;
+}
+.ember-trials .ember-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6.5em;
+}
+.ember-trials .ember-foot {
+  padding: 0.8em 0 0.85em;
+}
+.ember-countdown {
+  margin-top: 1em;
+  height: 4.4em;
+  position: relative;
+}
+.ember-countdown > span {
+  font-size: 1.06em;
+  font-weight: 700;
+}
+.ember-countdown strong {
+  position: absolute;
+  left: 6.9em;
+  top: -0.75em;
+  font-size: 1em;
+}
+.ember-countdown strong > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 2.8em;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ember-countdown strong em {
+  font-size: 0.46em;
+  font-weight: 700;
+  margin-left: 0.05em;
+}
+.ember-last-day .ember-countdown strong {
+  color: var(--peach);
+}
+.ember-countdown small {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-size: 0.95em;
+  color: var(--detail);
+}
+.ember-countdown small span {
+  position: absolute;
+  left: 1.5em;
+  top: 0;
+  white-space: nowrap;
+}
+.ember-panel {
+  position: absolute;
+  inset: 1.8em 0 0;
+  border-radius: 1.8em;
+  background: linear-gradient(#190b09, #110706);
+  box-shadow:
+    0 1em 3em #0a0302b0,
+    inset 0 0 0 1px #f5f0eb26;
+  overflow: hidden;
+  opacity: 0;
+  scale: 0.94;
+  translate: 0 -1em;
+  transition: 0.45s var(--go);
+  transition-property: opacity, scale, translate;
+}
+.ember-trials[data-stage='2'] .ember-panel {
+  opacity: 1;
+  scale: 1;
+  translate: 0;
+}
+.ember-trials :is(.ember-ticket, .ember-head, .ember-note) {
+  transition: 0.5s var(--go);
+  transition-property: opacity, scale, translate, rotate, filter;
+}
+.ember-trials[data-stage='2'] .ember-head {
+  opacity: 0;
+  scale: 0.97;
+}
+.ember-trials[data-stage='1'] .ember-ticket {
+  translate: 0 5.75em;
+}
+.ember-trials[data-stage='2'] .ember-ticket {
+  translate: 0 -2.6em;
+  rotate: -4deg;
+  filter: brightness(0.6);
+}
+.ember-trials .ember-last-day {
+  top: 12.55em;
+  opacity: 0;
+  translate: 0 1.5em;
+}
+.ember-last-day {
+  --thread: var(--bloom);
+}
+.ember-last-day .ember-top {
+  padding: 0.95em 1.2em 1.05em;
+}
+.ember-last-day .ember-countdown {
+  margin-top: 0.35em;
+}
+.ember-trials[data-stage='1'] .ember-head:not(.ember-last-day) {
+  opacity: 0;
+  translate: 0 3em;
+}
+.ember-trials[data-stage='1'] .ember-last-day {
+  opacity: 1;
+  translate: 0;
+}
+.ember-trials .ember-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+.ember-trials:not([data-stage='1']) .ember-note {
+  opacity: 0;
+  translate: 0 -2.5em;
+  scale: 0.94;
+}
+.ember-panel header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  padding: 1.25em 1.35em 0;
+}
+.ember-panel header b {
+  font-size: 1.35em;
+}
+.ember-converts {
+  position: relative;
+  padding: 1em 1.35em 1.3em;
+  white-space: nowrap;
+}
+.ember-converts small {
+  display: block;
+  font-size: 0.95em;
+  color: var(--peach);
+  margin-bottom: 0.35em;
+}
+.ember-converts .ember-money {
+  font-size: 2.45em;
+}
+.ember-converts em {
+  font-weight: 700;
+  color: var(--detail);
+  margin-left: 0.25em;
+}
+.ember-wave {
+  position: absolute;
+  right: 0;
+  top: -0.4em;
+  width: 12.25em;
+  height: 5.9em;
+}
+.ember-panel ul {
+  border-top: 1px solid #f5f0eb21;
+  margin: 0 1.35em;
+}
+.ember-panel li {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.72em 0;
+}
+.ember-panel li + li {
+  border-top: 1px solid #ffffff12;
+}
+.ember-panel li div > * {
+  display: block;
+}
+.ember-panel li b {
+  font-size: 1.03em;
+}
+.ember-panel li small {
+  margin-top: 0.15em;
+  color: var(--detail);
+}
+.ember-panel .ember-amounts {
+  margin-left: auto;
+  text-align: right;
+}
+.ember-panel li:first-child .ember-amounts small {
+  color: var(--accent);
+}
+
+.ember-shot,
+.ember-review {
+  position: absolute;
+  border-radius: 1.5em;
+  overflow: hidden;
+  transition: 0.5s var(--go);
+  transition-property: opacity, scale, translate, rotate;
+}
+.ember-shot {
+  inset: 0 2.7em;
+  white-space: nowrap;
+  background: #1c1c1e;
+  box-shadow:
+    0 1em 3em #0a0302b0,
+    0 0 0 0.1em #ffffff2e;
+  font-family: 'DM Sans', sans-serif;
+}
+.ember-shot.ember-front {
+  z-index: 2;
+}
+.ember-shot.ember-under-0 {
+  rotate: 7deg;
+  translate: 3.6em -0.7em;
+  scale: 0.93;
+  filter: brightness(0.62);
+}
+.ember-shot.ember-under-1 {
+  rotate: -8deg;
+  translate: -3.6em -0.5em;
+  scale: 0.92;
+  filter: brightness(0.5);
+}
+.ember-import[data-stage='1'] .ember-under-0 {
+  translate: 4.6em -0.5em;
+  filter: brightness(0.4);
+}
+.ember-import[data-stage='1'] .ember-under-1 {
+  translate: -4.6em -0.3em;
+  filter: brightness(0.34);
+}
+.ember-reading {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: -0.75em;
+  translate: -50% 1em;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.55em 1.1em;
+  border-radius: 2em;
+  background: #271614f2;
+  box-shadow:
+    0 0.6em 1.6em #0a030299,
+    inset 0 0 0 1px #ff904e52;
+  font-size: 0.92em;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transition: 0.4s var(--go);
+}
+.ember-reading i {
+  width: 0.95em;
+  height: 0.95em;
+  border-radius: 50%;
+  border: 0.16em solid #ff904e40;
+  border-top-color: var(--accent);
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+.ember-import[data-stage='1'] .ember-reading {
+  opacity: 1;
+  translate: -50% 0;
+}
+.ember-shot header {
+  text-align: center;
+  font-weight: 700;
+  padding: 0.95em 0 0.5em;
+}
+.ember-shot h5 {
+  font: 600 0.8em 'DM Sans';
+  color: #98989f;
+  padding: 0 1.4em 0.3em;
+}
+.ember-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin: 0 1.1em;
+  padding: 0.5em 0;
+}
+.ember-row + .ember-row {
+  border-top: 1px solid #ffffff17;
+}
+.ember-row > div > * {
+  display: block;
+}
+.ember-row b {
+  font-size: 0.98em;
+}
+.ember-row span {
+  font-size: 0.8em;
+  color: #98989f;
+  margin-top: 0.12em;
+}
+.ember-row em {
+  margin-left: auto;
+  font-size: 0.88em;
+  color: #c7c7cc;
+}
+.ember-row .ember-glyph {
+  color: #636366;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: -0.35em;
+}
+.ember-row q {
+  quotes: none;
+  padding: 0.04em 0.28em;
+  margin: -0.04em -0.28em;
+  border-radius: 0.3em;
+  transition:
+    background 0.3s calc(0.3s + var(--i) * 0.22s),
+    box-shadow 0.3s calc(0.3s + var(--i) * 0.22s),
+    color 0.3s calc(0.3s + var(--i) * 0.22s);
+}
+.ember-import[data-stage='1'] .ember-row q {
+  background: #ff904e1f;
+  box-shadow: 0 0 0 0.07em #ff904e8c;
+  color: #fff;
+}
+.ember-import[data-stage='1'] .ember-row .ember-renews q {
+  background: var(--accent);
+  color: #1b0a04;
+  font-weight: 700;
+}
+.ember-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0.13em;
+  background: var(--accent);
+  box-shadow: 0 0 1.2em 0.25em var(--glow);
+  opacity: 0;
+}
+.ember-import[data-stage='1'] .ember-beam {
+  animation: beam 1.25s 0.1s cubic-bezier(0.4, 0, 0.5, 1) both;
+}
+@keyframes beam {
+  0% {
+    top: 3em;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 0;
+  }
+}
+.ember-review {
+  z-index: 3;
+  inset: 0;
+  padding: 1em;
+  background: radial-gradient(circle at 90% 0%, #f0622830, #0000 55%), #130807;
+  box-shadow:
+    0 1em 3em #0a0302b0,
+    0 0 0 1px #ffd9c426;
+  opacity: 0;
+  translate: 0 2.5em;
+}
+.ember-import[data-stage='2'] .ember-review {
+  opacity: 1;
+  translate: 0;
+}
+.ember-import[data-stage='2'] .ember-front {
+  opacity: 0;
+  scale: 0.92;
+}
+.ember-import[data-stage='2'] .ember-under-0 {
+  translate: 4.8em -1.8em;
+}
+.ember-import[data-stage='2'] .ember-under-1 {
+  translate: -4.8em -1.6em;
+}
+.ember-review header {
+  padding: 0 0.4em 0.6em;
+}
+.ember-review header > * {
+  display: block;
+}
+.ember-review header b {
+  font-size: 1.1em;
+}
+.ember-review header small {
+  color: var(--sec);
+  margin-top: 0.1em;
+}
+.ember-review ul {
+  background: var(--card);
+  border-radius: 1.25em;
+  padding: 0 0.85em;
+}
+.ember-review li {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.42em 0;
+  height: 2.95em;
+}
+.ember-review li + li {
+  border-top: 1px solid #ffffff12;
+}
+.ember-review li div {
+  margin-right: auto;
+}
+.ember-review li div > * {
+  display: block;
+  line-height: 1.2;
+}
+.ember-review u {
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.11em var(--sec);
+  text-decoration: none;
+}
+.ember-review u svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke: var(--sec);
+  stroke-width: 2.2;
+}
+.ember-review [data-kept='true'] u {
+  background: var(--accent);
+  box-shadow: none;
+}
+.ember-review [data-kept='true'] u svg {
+  stroke: #1b0a04;
+  stroke-width: 3;
+}
+.ember-review [data-tracked='true'] > *:not(u) {
+  opacity: 0.55;
+}
+.ember-review > p {
+  display: block;
+  width: 100%;
+  margin-top: 0.75em;
+  padding: 0.62em;
+  border-radius: 1em;
+  background: var(--accent);
+  color: #0d0504;
+  font-size: 1.02em;
+  font-weight: 800;
+  text-align: center;
+}
+
+.ember-sample {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.ember-sample[data-on='true'] {
+  opacity: 1;
+}
+.ember-all {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em;
+}
+.ember-tile {
+  padding: 0.7em 0.85em;
+  opacity: 0;
+  scale: 0.9;
+  transition:
+    opacity 0.35s,
+    scale 0.5s var(--go);
+}
+.ember-color[data-stage='3'] .ember-tile {
+  opacity: 1;
+  scale: 1;
+  transition-delay: calc(var(--i) * 55ms);
+}
+.ember-tile > :not(.ember-threads) {
+  position: relative;
+}
+.ember-tile .ember-service {
+  gap: 0.6em;
+}
+.ember-tile .ember-service b {
+  font-size: 1.08em;
+}
+.ember-tile .ember-service .ember-icon {
+  border-radius: 0.62em !important;
+}
+.ember-tile > p {
+  margin-top: 0.6em;
+}
+.ember-tile .ember-money {
+  font-size: 1.45em;
+}
+.ember-tile em {
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--detail);
+  margin-left: 0.35em;
+}
+.ember-tile .ember-threads {
+  width: 112%;
+}
+.ember-backdrop {
+  position: absolute;
+  left: -14em;
+  top: -7.5em;
+  width: 46em;
+  height: 27em;
+  opacity: 0.42;
+  pointer-events: none;
+}
+.ember-backdrop .ember-threads {
+  width: 100%;
+  opacity: 1;
+  mask: radial-gradient(closest-side, #000 40%, #0000);
+}
+.ember-wash {
+  position: absolute;
+  inset: -3em -4em;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--bloom) 34%, #0000), #0000);
+  filter: blur(1em);
+}
+.ember-sampling {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 6em;
+  padding: 0 0.9em;
+  color: #ffd9c499;
+}
+.ember-sampling > .ember-glyph {
+  width: 1.3em;
+  height: 1.3em;
+}
+.ember-sampling .ember-icon {
+  border-radius: 1.45em !important;
+  box-shadow:
+    0 0.5em 1.4em #0a030280,
+    0 0 0 1px #ffffff2e;
+}
+.ember-pixels {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  width: 5.4em;
+  height: 5.4em;
+  gap: 0.05em;
+}
+.ember-pixels i {
+  border-radius: 0.08em;
+}
+.ember-pixels [data-skipped='true'] {
+  opacity: 0.32;
+}
+.ember-pixels [data-best='true'] {
+  position: relative;
+  z-index: 1;
+  scale: 1.7;
+  border-radius: 0.16em;
+  box-shadow:
+    0 0 0 0.1em #fff,
+    0 0.15em 0.6em #000a;
+}
+.ember-swatch {
+  display: block;
+  width: 5.12em;
+  height: 5.12em;
+  border-radius: 50%;
+  background: var(--pick);
+  box-shadow:
+    0 0 2.6em color-mix(in srgb, var(--pick) 60%, #0000),
+    inset 0 0 0 0.08em #ffffff40;
+}
+.ember-sample .ember-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7.2em;
+}
+.ember-rate {
+  margin-top: 0.95em;
+}
+.ember-rate .ember-money {
+  font-size: 2.75em;
+}
+.ember-rate em {
+  font-weight: 600;
+  color: var(--detail);
+  margin-left: 0.45em;
+}
+
+.ember-flow > :not(.ember-backdrop, .ember-peek) {
+  position: relative;
+}
+.ember-peek {
+  position: absolute;
+  top: 4.6em;
+  bottom: 1.4em;
+  width: 24.6em;
+  border-radius: 1.25em;
+  background: #1b100e;
+  box-shadow: inset 0 0 0 1px #ffffff17;
+  filter: brightness(0.72);
+}
+.ember-before {
+  right: calc(100% + 0.7em);
+}
+.ember-after {
+  left: calc(100% + 0.7em);
+}
+.ember-peek div {
+  position: absolute;
+  top: 6.75em;
+  padding: 0 1em;
+}
+.ember-before div {
+  right: 0;
+  text-align: right;
+}
+.ember-peek :is(b, small) {
+  display: block;
+}
+.ember-peek b {
+  font-size: 1.06em;
+}
+.ember-peek small {
+  margin-top: 0.2em;
+  color: var(--detail);
+  white-space: nowrap;
+}
+.ember-peek i {
+  position: absolute;
+  top: 11.2em;
+  left: 1em;
+  right: 1em;
+  height: 0.12em;
+  border-radius: 1em;
+  background: var(--accent);
+}
+.ember-flow {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8em;
+}
+.ember-name {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0 0.2em;
+  font-size: 1em;
+}
+.ember-name b {
+  font-size: 1.3em;
+}
+.ember-period {
+  border-radius: 1.25em;
+  background: #1b100e;
+  box-shadow:
+    0 1em 2.6em #0a030299,
+    inset 0 0 0 1px #ffffff17;
+  padding-bottom: 0.95em;
+}
+.ember-totals {
+  display: flex;
+  justify-content: space-between;
+  padding: 1em;
+  margin-bottom: 1em;
+  border-bottom: 1px solid #ffffff14;
+}
+.ember-totals small {
+  display: block;
+  color: var(--detail);
+}
+.ember-totals .ember-money {
+  display: block;
+  margin: 0.2em 0 0.25em;
+}
+.ember-change {
+  width: 9em;
+}
+.ember-change p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.ember-change p b {
+  color: var(--accent);
+  font-size: 0.95em;
+}
+.ember-change svg:not(.ember-glyph) {
+  display: block;
+  width: 100%;
+  height: 1.88em;
+  margin: 0.3em 0;
+}
+.ember-change .ember-glyph {
+  width: 0.85em;
+  height: 0.85em;
+}
+.ember-dates {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1em;
+}
+.ember-dates div > * {
+  display: block;
+}
+.ember-dates div:last-child {
+  text-align: right;
+}
+.ember-dates b {
+  font-size: 1.06em;
+}
+.ember-dates small {
+  margin-top: 0.2em;
+  color: var(--detail);
+}
+.ember-dates small b {
+  display: inline;
+  font-size: 1em;
+  color: var(--text);
+}
+.ember-dates small i {
+  color: var(--peach);
+}
+.ember-line {
+  display: block;
+  width: 24.6em;
+  height: 2.75em;
+  margin: 0.5em 0 0.1em;
+}
+.ember-caption {
+  position: relative;
+  width: max-content;
+  translate: -50%;
+  color: var(--accent);
+  font-size: 0.86em;
+  font-weight: 700;
+  white-space: pre;
+}
+
+.ember-switch {
+  height: 9.5em;
+  border-radius: 1.25em;
+  background: var(--card);
+  box-shadow:
+    0 1em 2.6em #0a030299,
+    inset 0 0 0 1px #ffffff12;
+  padding: 1em 1.1em;
+}
+.ember-pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--accent);
+}
+.ember-card {
+  position: relative;
+  width: 9.5em;
+  height: 5.98em;
+  margin-top: -1.75em;
+  border-radius: 0.55em;
+  overflow: hidden;
+  color: #fff;
+  box-shadow:
+    0 0.4em 1.2em #0008,
+    inset 0 0 0 1px #ffffff30;
+  transition: 0.6s var(--go);
+  transition-property: filter, translate, rotate, scale;
+}
+.ember-card:first-child {
+  rotate: -6deg;
+  translate: -0.6em -0.2em;
+}
+.ember-card:last-child {
+  rotate: 5deg;
+  translate: 0.6em 0.1em;
+}
+.ember-cards[data-stage='2'] .ember-card:first-child {
+  rotate: -10deg;
+  scale: 0.9;
+  translate: -0.9em -0.5em;
+}
+.ember-cards[data-stage='2'] .ember-card:last-child {
+  rotate: 0deg;
+  scale: 1.06;
+  translate: -0.5em -0.1em;
+}
+.ember-card svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ember-card > :not(svg) {
+  position: absolute;
+  left: 0.75em;
+}
+.ember-card b {
+  top: 0.5em;
+  font-size: 0.9em;
+}
+.ember-card span {
+  bottom: 0.4em;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.14em;
+  font-size: 0.95em;
+}
+.ember-card span i {
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: #fffc;
+}
+.ember-card span i:last-of-type {
+  margin-right: 0.25em;
+}
+.ember-switch p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0.8em;
+  white-space: nowrap;
+}
+.ember-switch p b {
+  font-size: 0.95em;
+  transition: color 0.4s;
+}
+.ember-switch p small {
+  color: var(--detail);
+}
+.ember-bar {
+  display: flex;
+  gap: 0.25em;
+  margin-top: 0.5em;
+}
+.ember-bar i {
+  flex: 1;
+  height: 0.32em;
+  border-radius: 1em;
+  background: #f5f0eb1c;
+  transition: background 0.4s;
+}
+.ember-cards[data-stage='1'] .ember-bar i:first-child {
+  background: var(--accent);
+}
+.ember-cards[data-stage='2'] .ember-bar i {
+  background: #72c9a0;
+}
+.ember-cards[data-stage='2'] .ember-switch p b {
+  color: #72c9a0;
+}
+.ember-cards[data-stage='2'] .ember-card:first-child {
+  filter: saturate(0.15) brightness(0.6);
+}
+.ember-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9em;
+}
+.ember-bill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2.85em;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0 1em;
+  border-radius: 0.95em;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  translate: 0 calc(var(--at) * 3.05em);
+  transition: translate 0.6s var(--go);
+}
+.ember-bill .ember-icon {
+  width: 2.05em !important;
+  height: 2.05em !important;
+}
+.ember-bill div {
+  margin-right: auto;
+}
+.ember-bill b {
+  display: block;
+  font-size: 0.98em;
+}
+.ember-bill small {
+  position: relative;
+  display: block;
+  color: var(--detail);
+  height: 1.2em;
+}
+.ember-bill small span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+.ember-bill small span:last-child {
+  opacity: 0;
+}
+.ember-bill > .ember-glyph {
+  color: #a89e99a6;
+  width: 0.85em;
+  height: 0.85em;
+}
+.ember-bill u {
+  width: 0;
+  height: 1.35em;
+  margin-right: -0.7em;
+  border-radius: 50%;
+  background: #72c9a0;
+  scale: 0;
+  transition: 0.4s var(--go);
+  transition-property: width, margin, scale;
+  text-decoration: none;
+}
+.ember-bill u svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ember-bill[data-moved='true'] u {
+  width: 1.35em;
+  margin-right: 0;
+  scale: 1;
+}
+.ember-bill[data-moved='true'] small span {
+  opacity: 0;
+}
+.ember-bill[data-moved='true'] small span:last-child {
+  opacity: 1;
+}
+
+:where(.ember) :is(.proof-scene, .ember-wall) {
+  isolation: isolate;
+  z-index: 0;
+}
+:where(.ember) :is(.sample-options, .proof-note, .story-controls) {
+  position: relative;
+  z-index: 1;
+}
+.ember-note {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.75em 0.9em;
+  border-radius: 1.5em;
+  background: #4a322bd9;
+  backdrop-filter: blur(1.2em);
+  box-shadow:
+    0 1em 2.4em #0a030299,
+    inset 0 0 0 1px #ffffff24;
+  z-index: 2;
+}
+.ember-note img {
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 0.6em;
+  flex: none;
+}
+.ember-note div {
+  flex: 1;
+}
+.ember-note p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.ember-note b {
+  font-size: 1em;
+}
+.ember-note small {
+  font-size: 0.8em;
+  color: #f5f0eb99;
+}
+.ember-note span {
+  display: block;
+  font-size: 0.92em;
+  font-weight: 500;
+  line-height: 1.28;
+  margin-top: 0.1em;
+}
+.ember-outside > * {
+  transition: 0.5s var(--go);
+  transition-property: opacity, translate, scale, rotate;
+}
+.ember-phone {
+  position: absolute;
+  inset: -6em 1.1em -6em;
+  border-radius: 3.4em;
+  background:
+    radial-gradient(ellipse at 76% 22%, #c9552a, #0000 62%),
+    radial-gradient(ellipse at 14% 74%, #8a2f3c, #0000 60%), #2a1218;
+  box-shadow:
+    0 0 0 0.32em #0c0706,
+    0 0 0 0.42em #ffffff38,
+    0 1em 4em #0a0302b0;
+  mask: linear-gradient(#000 72%, #0000 96%);
+}
+.ember-outside[data-stage='2'] .ember-phone {
+  opacity: 0;
+  scale: 0.95;
+}
+.ember-home,
+.ember-lock {
+  position: absolute;
+  inset: 0 2.45em;
+}
+.ember-outside:not([data-stage='0']) .ember-home,
+.ember-outside:not([data-stage='1']) .ember-lock {
+  opacity: 0;
+  scale: 0.95;
+  pointer-events: none;
+}
+.ember-home {
+  font-size: 0.866em;
+  inset: 0;
+  margin: auto;
+  width: 22.75em;
+  height: 22.17em;
+}
+.ember-widget {
+  position: absolute;
+  border-radius: 1.5em;
+  background: linear-gradient(#1a0b08, #0d0504 70%);
+  box-shadow:
+    0 0.7em 1.8em #0a030273,
+    inset 0 0 0 1px #ffffff14;
+  padding: 1em;
+}
+.ember-medium {
+  inset: 0 0 auto;
+  height: 10.6em;
+  display: flex;
+  gap: 0.6em;
+}
+.ember-burn-widget {
+  width: 42%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  border-right: 1px solid #cfbdb43d;
+  padding-right: 0.5em;
+}
+.ember-flame {
+  display: block;
+}
+.ember-burn-widget .ember-flame {
+  height: 2.4em;
+  filter: drop-shadow(0 0.12em 0.5em #d4510f70);
+}
+.ember-burn-widget b {
+  font-size: 1.62em;
+  font-weight: 800;
+  margin-top: 0.45em;
+}
+.ember-burn-widget small {
+  font-size: 0.75em;
+  margin-top: 0.45em;
+}
+.ember-upcoming {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ember-upcoming > b {
+  font-size: 0.84em;
+  color: var(--over);
+}
+.ember-upcoming p {
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+}
+.ember-upcoming p .ember-icon {
+  border-radius: 0.375em !important;
+}
+.ember-upcoming p b {
+  display: block;
+  font-size: 0.83em;
+}
+.ember-upcoming p small {
+  display: block;
+  font-size: 0.7em;
+  margin-top: 0.05em;
+}
+.ember-small {
+  left: 0;
+  bottom: 0;
+  width: 10.6em;
+  height: 10.6em;
+  display: flex;
+  flex-direction: column;
+}
+.ember-widget-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-bottom: auto !important;
+}
+.ember-widget-title b {
+  font-size: 0.9em;
+}
+.ember-widget-title .ember-icon {
+  border-radius: 0.375em !important;
+}
+.ember-small small {
+  font-size: 0.76em;
+}
+.ember-small strong {
+  font-size: 1.75em;
+  font-weight: 800;
+  margin-bottom: 0.2em !important;
+}
+.ember-apps {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10.6em;
+  height: 10.6em;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  align-content: space-between;
+}
+.ember-apps p {
+  display: grid;
+  justify-items: center;
+  gap: 0.3em;
+}
+.ember-apps :is(img, .ember-icon) {
+  width: 3.75em !important;
+  height: 3.75em !important;
+  border-radius: 0.9em !important;
+  box-shadow: 0 0.3em 0.9em #0a030259;
+}
+.ember-apps small {
+  font-size: 0.72em;
+  color: #fff;
+}
+.ember-lock {
+  text-align: center;
+  color: #fff;
+}
+.ember-lock > p {
+  font-size: 0.95em;
+  font-weight: 700;
+  margin-top: -0.3em;
+  opacity: 0.92;
+}
+.ember-lock > strong {
+  display: block;
+  font-size: 5.6em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  opacity: 0.95;
+}
+.ember-accessory {
+  width: 10.2em;
+  margin: 0.55em auto 0 !important;
+  padding: 0.6em 0.8em;
+  border-radius: 0.9em;
+  background: #ffffff1f;
+  text-align: left;
+  font-size: 0.92em;
+}
+.ember-accessory b {
+  font-size: 0.84em;
+}
+.ember-accessory p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92em;
+  font-weight: 600;
+  margin-top: 0.12em;
+}
+.ember-accessory span {
+  opacity: 0.65;
+}
+.ember-lock .ember-note {
+  position: absolute;
+  left: -0.6em;
+  right: -0.6em;
+  bottom: 0.2em;
+  text-align: left;
+  background: #5a3a33bf;
+}
+.ember-year {
+  position: absolute;
+  left: 50%;
+  bottom: -0.3em;
+  width: 22.5em;
+  margin-left: -11.25em;
+  transform-origin: 50% 100%;
+  font-size: 0.73em;
+  padding: 0 1.4em 1.2em;
+  border-radius: 1.5em;
+  background: radial-gradient(circle at 100% 0%, #d4510f4d, #0000 72%), #160e0c;
+  box-shadow:
+    0 1.4em 4em #0a0302c0,
+    0 0 0 1px #ffd9c42e;
+  overflow: hidden;
+  rotate: -3deg;
+}
+.ember-outside:not([data-stage='2']) .ember-year {
+  opacity: 0;
+  translate: 0 3em;
+  rotate: 0deg;
+}
+.ember-year small {
+  font-size: 0.81em;
+  color: var(--over);
+}
+.ember-year-mark {
+  position: absolute;
+  right: -0.12em;
+  top: -0.07em;
+  font-size: 8.5em;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #d4510f14;
+  -webkit-text-stroke: 1px #ff904ead;
+  mask: linear-gradient(#000 31%, #0000 80%);
+}
+.ember-year .ember-year-label {
+  display: block;
+  padding-top: 4.6em;
+  font-size: 0.94em;
+  font-weight: 800;
+  color: var(--peach);
+}
+.ember-year-total {
+  display: block;
+  font-size: 2.8em;
+  font-weight: 800 !important;
+  line-height: 1.15;
+}
+.ember-year-forecast {
+  margin-top: 0.6em !important;
+}
+.ember-year-forecast b {
+  display: block;
+  font-size: 0.94em;
+  margin-top: 0.25em;
+}
+.ember-year-forecast em {
+  color: var(--peach);
+  font-weight: 600;
+  font-size: 0.87em;
+  margin-left: 0.5em;
+}
+.ember-year-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.75em;
+  font-weight: 600;
+  color: var(--over);
+  margin: 1.8em 0 1.1em !important;
+}
+.ember-year-legend b {
+  font-size: 1.16em;
+  margin-right: auto;
+}
+.ember-year-legend i {
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 0.17em;
+  background: var(--accent);
+}
+.ember-year-legend .ember-hatch {
+  margin-left: 0.5em;
+}
+.ember-year .ember-hatch {
+  background: repeating-linear-gradient(118deg, #ff904ea6 0 0.09em, #0000 0.09em 0.3em), #ff904e29;
+}
+.ember-year ol {
+  display: flex;
+  gap: 0.3em;
+  height: 5.5em;
+  padding-bottom: 1.2em !important;
+  border-bottom: 1px solid #ffffff14;
+  box-sizing: content-box;
+}
+.ember-year li {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.12em;
+}
+.ember-year li i {
+  width: 1em;
+  border-radius: 0.19em;
+  background: var(--accent);
+}
+.ember-year li small {
+  margin-top: 0.35em;
+  font-size: 0.75em;
+}
+.ember-year-figures {
+  display: flex;
+  padding: 1em 0;
+  border-bottom: 1px solid #ffffff14;
+}
+.ember-year-figures p {
+  flex: 1;
+}
+.ember-year-figures b {
+  display: block;
+  font-size: 1.19em;
+}
+.ember-year-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding-top: 0.9em;
+}
+.ember-year-foot .ember-flame {
+  height: 1.2em;
+}
+.ember-year .ember-year-foot small {
+  margin-left: auto;
+}
+.ember-sample .ember-backdrop,
+.ember-flow .ember-backdrop {
+  left: -19em;
+  top: -13.5em;
+  width: 54em;
+  height: 30em;
+  opacity: 0.8;
+}
+.ember-outside > .ember-wave {
+  left: -6em;
+  right: auto;
+  top: -1em;
+  width: 38em;
+  height: 19em;
+  opacity: 0;
+}
+.ember-outside[data-stage='2'] > .ember-wave {
+  opacity: 0.75;
+}
+
+/* The cover is 25em wide. On hover the days left turn into hours, and the other cards step back. */
+.demo.ember {
+  background:
+    radial-gradient(ellipse at 80% 8%, #a8481bcc, #a8481b00 60%),
+    radial-gradient(ellipse at 8% 100%, #7a2a1fb0, #7a2a1f00 62%), #1c0e0b;
+}
+.demo.ember::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 48%, #0000 46%, #0d0504b8 116%);
+}
+.ember-wall {
+  position: absolute;
+  inset: 0;
+  font-size: 4cqw;
+}
+.ember-wall > div {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  rotate: -8deg;
+}
+.ember-plan {
+  --t: color-mix(in oklab, var(--bloom), var(--pick) 72%);
+  --thread: color-mix(in oklab, var(--t), var(--text) 6%);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 10.4em;
+  height: 6.5em;
+  padding: 0.95em 1em;
+  translate: -50% -50%;
+  overflow: hidden;
+  border-radius: 1.1em;
+  background:
+    radial-gradient(12em 12em at 94% 25%, color-mix(in srgb, var(--t) 26%, #0000), #0000),
+    linear-gradient(160deg, #241614, #110706);
+  box-shadow:
+    inset 0 0 0 0.08em color-mix(in srgb, var(--t) 46%, #0000),
+    0 0.8em 2em #0a030280;
+  filter: brightness(0.8);
+  transition:
+    filter 0.6s,
+    translate 0.9s var(--go),
+    box-shadow 0.5s;
+}
+.ember-plan > :not(.ember-threads) {
+  position: relative;
+}
+.ember-plan .ember-threads {
+  width: 96%;
+  opacity: 0.9;
+  mask: linear-gradient(90deg, #0000 34%, #000 74%);
+}
+.ember-plan .ember-service {
+  gap: 0.6em;
+}
+.ember-plan .ember-service b {
+  font-size: 1.15em;
+  font-weight: 800;
+}
+.ember-plan .ember-money {
+  display: block;
+  margin-top: 0.42em;
+  font-size: 1.65em;
+}
+.ember-ending {
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 13.6em;
+  height: 10em;
+  padding: 1.2em 1.3em;
+  border-radius: 1.35em;
+  filter: none;
+  box-shadow:
+    0 0 0 0.2em var(--accent),
+    0 1em 2.6em 0.4em #0a0302cc;
+}
+.ember-ending .ember-service b {
+  font-size: 1.45em;
+}
+.ember-ending > span {
+  display: block;
+  margin-top: 0.95em;
+  font-size: 1.02em;
+  font-weight: 700;
+  color: var(--over);
+}
+.ember-left {
+  height: 1.2em;
+  overflow: hidden;
+  font-size: 2.35em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.ember-left span {
+  display: block;
+  transition: translate 0.7s var(--go);
+}
+.ember-left span + span {
+  color: var(--accent);
+}
+.gallery a:is(:hover, :focus-visible) .ember-plan:not(.ember-ending) {
+  filter: brightness(0.46) saturate(0.75);
+  translate: calc(-50% + var(--x) * 0.05) calc(-50% + var(--y) * 0.05);
+}
+.gallery a:is(:hover, :focus-visible) .ember-ending {
+  box-shadow:
+    0 0 0 0.22em var(--accent),
+    0 0 3.4em 0.7em #ff7a3380;
+}
+.gallery a:is(:hover, :focus-visible) .ember-left span {
+  translate: 0 -100%;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .ember-year {
+    font-size: 0.64em;
+  }
+  /* Clear of the close button. */
+  .ember-spark > small,
+  .ember-trials .ember-note small {
+    margin-right: 1.9em;
+  }
+}

@@ -467,7 +467,7 @@ article h3 {
   letter-spacing: -0.026em;
   line-height: 1.25;
 }
-.chapter p:not(.eyebrow, .availability),
+.chapter p:not(.eyebrow, .availability, .proof-scene *),
 article p {
   color: var(--soft);
   font-weight: 440;
@@ -640,12 +640,6 @@ small,
 }
 .gallery a:is(:hover, :focus-visible) .cover > * {
   scale: 1.05;
-}
-.cover > img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 .caption,
 .case-links {
@@ -872,57 +866,6 @@ small,
     background: #181714;
   }
 }
-.ember {
-  --accent: #e86e3c;
-  background: linear-gradient(135deg, #562e34, #251b22);
-}
-.orbits,
-.orbits:before,
-.orbits:after {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  position: absolute;
-}
-.orbits {
-  width: 89%;
-  background: var(--accent);
-  top: 20%;
-  left: 2%;
-}
-.orbits:before,
-.orbits:after {
-  content: '';
-  inset: -9%;
-  border: 1px solid var(--accent);
-  opacity: 0.56;
-}
-.orbits:after {
-  inset: -18%;
-  opacity: 0.35;
-}
-.devices img {
-  width: auto;
-  object-fit: contain;
-  top: 12%;
-  height: 114%;
-  border-radius: 14%/6.5%;
-  box-shadow:
-    0 0 0 4px #161718,
-    0 0 0 5px #767879,
-    0 12px 28px 3px #0004;
-}
-.devices .first {
-  transform: translateX(-29%) rotate(-9deg);
-}
-.devices .second {
-  transform: translateX(48%) rotate(9deg);
-  top: 24%;
-  height: 105%;
-}
-.ember img {
-  box-shadow: none;
-  filter: drop-shadow(0 9px 16px #0004);
-}
 dialog {
   padding: 0;
   border: 1px solid var(--line);
@@ -968,14 +911,6 @@ html:has(dialog[open]) {
   aspect-ratio: auto;
   min-height: 520px;
   border-radius: 0;
-}
-.case .devices img {
-  height: 75%;
-  top: 12%;
-}
-.case .devices .second {
-  height: 70%;
-  top: 18%;
 }
 .dismiss {
   position: absolute;
@@ -1325,10 +1260,6 @@ footer .icon {
   .case {
     grid-template-columns: 41% 59%;
   }
-  .case .devices img {
-    height: 56%;
-    top: 21%;
-  }
   .split,
   .about {
     grid-template-columns: 1fr;
@@ -1494,14 +1425,6 @@ footer .icon {
   .case .cover {
     height: min(29svh, 60vw);
     min-height: 205px;
-  }
-  .case .devices img {
-    height: 85%;
-    top: 9%;
-  }
-  .case .devices .second {
-    height: 79%;
-    top: 15%;
   }
   article {
     padding: 20px 6% 0;

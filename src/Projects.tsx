@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import { Icon } from './Icon'
 import { ClassificationCover, ClassificationStories } from './ClassificationVisual'
 import { DraftingCover, DraftingStories } from './DraftingVisual'
+import { EmberCover, EmberStories } from './EmberVisual'
 import { EvidenceCover, EvidenceStories } from './EvidenceVisual'
 import { InspectionCover, InspectionStories } from './InspectionVisual'
 import { StrataCover, StrataStories } from './StrataVisual'
@@ -23,9 +24,7 @@ type Project = {
   story: string
   tools: string[]
   facts?: [string, string][]
-  screens?: { first: string; second: string; width: number; height: number }
   icon?: string
-  alt?: string
 }
 const all: Project[] = [
   {
@@ -155,15 +154,12 @@ const all: Project[] = [
     client: 'Independent · iOS',
     headline: 'When does that free trial end?',
     story:
-      'I designed Ember to put subscriptions, renewals and free trials on one timeline. You can see what’s due next and how much you’re spending across services.',
-    tools: ['iOS', 'Subscriptions', 'Reminders'],
-    screens: {
-      first: 'work/ember-dashboard.webp',
-      second: 'work/ember-insights.webp',
-      width: 900,
-      height: 1773,
-    },
-    alt: 'Ember subscription dashboard',
+      'Subscriptions are easy to start and easy to forget. Ember shows what the next week will cost, counts down every free trial, and keeps the history of each bill. I designed and built all of it. There’s no account and no bank login: what you add stays on the phone, and in your own iCloud if you turn on sync.',
+    tools: ['SwiftUI', 'SwiftData', 'CloudKit', 'WidgetKit', 'Vision'],
+    facts: [
+      ['Role', 'Sole developer'],
+      ['Period', 'Feb 2026 – present'],
+    ],
   },
   {
     id: 'quality',
@@ -197,13 +193,6 @@ const work = all.filter((p) => !p.icon)
 const categories = ['All', 'iPhone apps', 'AI engineering'] as const
 const readProject = () => all.find((p) => location.hash === '#projects/' + p.id)
 
-function prepareScreens({ currentTarget }: React.SyntheticEvent<HTMLAnchorElement>) {
-  // The dialog reuses both screenshots at a larger size. Never block a click on decoding.
-  for (const image of currentTarget.querySelectorAll<HTMLImageElement>('.devices img')) {
-    image.decode().catch(() => {})
-  }
-}
-
 function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.id === 'tao') return full ? <TaoStories /> : <TaoCover />
   if (p.id === 'evidence') return full ? <EvidenceStories /> : <EvidenceCover />
@@ -216,28 +205,8 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.id === 'inspection') return full ? <InspectionStories /> : <InspectionCover />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataCover />
   if (p.id === 'unfurl') return full ? <UnfurlStories /> : <UnfurlCover />
-  if (!p.screens) return null
-  return (
-    <div className={'cover devices ' + p.id}>
-      <div className="orbits" />
-      <img
-        loading="lazy"
-        className="second"
-        src={base + p.screens.second}
-        width={p.screens.width}
-        height={p.screens.height}
-        alt=""
-      />
-      <img
-        loading={full ? 'eager' : 'lazy'}
-        className="first"
-        src={base + p.screens.first}
-        width={p.screens.width}
-        height={p.screens.height}
-        alt={p.alt}
-      />
-    </div>
-  )
+  if (p.id === 'ember') return full ? <EmberStories /> : <EmberCover />
+  return null
 }
 function CaseStudy({
   p,
@@ -377,8 +346,6 @@ export function Projects() {
             className={p === featured ? 'featured' : isLarge(p) ? 'large' : undefined}
             href={'#projects/' + p.id}
             aria-haspopup="dialog"
-            onPointerEnter={prepareScreens}
-            onFocus={prepareScreens}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
               e.preventDefault()
