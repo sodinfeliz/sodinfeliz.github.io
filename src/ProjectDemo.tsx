@@ -2,38 +2,6 @@ import { useState } from 'react'
 
 // Synthetic examples only. No client documents or training results are included.
 
-// How far each reading reaches along its bar. Anything short of the cutoff fails.
-const cutoff = 45
-const scans = [
-  { name: 'Clear', readings: [86, 82, 74], verdict: 'Pass' },
-  { name: 'Blurry', readings: [22, 71, 74], verdict: 'Too blurry. Scan it again.' },
-  { name: 'Faint', readings: [68, 18, 74], verdict: 'Too faint. Scan it again.' },
-]
-function Quality({ index }: { index: number }) {
-  const scan = scans[index]
-  return (
-    <div className="scan-scene">
-      <div className="scan-page" data-scan={scan.name}>
-        <strong>Birth certificate</strong>
-        {['Alex Chen', '8 March 1994', 'Harbor City', 'Robin Chen'].map((line) => (
-          <div key={line}>{line}</div>
-        ))}
-      </div>
-      <div className="scan-readings">
-        {['Sharpness', 'Contrast', 'Letter height'].map((label, i) => (
-          <div key={label} data-fail={scan.readings[i] < cutoff}>
-            {label}
-            <i style={{ backgroundSize: scan.readings[i] + '% 100%' }}>
-              <u style={{ left: cutoff + '%' }} />
-            </i>
-          </div>
-        ))}
-        <b data-fail={scan.verdict !== 'Pass'}>{scan.verdict}</b>
-      </div>
-    </div>
-  )
-}
-
 const runs = [
   [32, 40, 37, 49, 54, 61, 56, 65, 69, 74, 71, 78, 79, 84, 82, 86],
   [25, 30, 38, 44, 45, 43, 49, 55, 53, 64, 62, 60, 73, 72, 77, 79],
@@ -74,12 +42,6 @@ function Report({ index }: { index: number }) {
   )
 }
 const demos = {
-  quality: {
-    Component: Quality,
-    options: scans.map((scan) => scan.name),
-    label: 'Choose a scan',
-    initial: 1,
-  },
   tao: {
     Component: Report,
     options: ['Epoch 5', 'Epoch 10', 'Epoch 16'],

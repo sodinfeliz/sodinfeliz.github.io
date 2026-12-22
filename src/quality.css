@@ -1,0 +1,560 @@
+/* Slide sizes are in em of the scene, 24.6 by 19.2, as in evidence.css. */
+.quality {
+  --paper: #f8faf6;
+  --ink: #24404d;
+  --deep: #0f2430;
+  --peach: #ffab84;
+}
+.quality.evidence-stories {
+  background: radial-gradient(ellipse at 80% 8%, #37728c, #152b38 78%);
+}
+.quality .proof-note span {
+  color: #c6dce6;
+}
+
+/* The entry: a word cut into four strips. Sizes are in em of the card, 25 wide. */
+.slip-desk {
+  position: absolute;
+  inset: 0;
+  font-size: 4cqw;
+  line-height: 1.35;
+}
+.slip-row {
+  position: absolute;
+  left: 1.08em;
+  top: 1.5em;
+  width: 22.85em;
+  height: 17.1em;
+  rotate: -4deg;
+  filter: drop-shadow(0 0.25em 0.3em #04121a59) drop-shadow(0 1.1em 1.3em #04121a80);
+}
+/* --shift moves a strip up or down, and what is printed on it moves back by the same amount. */
+.slip {
+  --line: #d3eefb1f;
+  --track: #ffffff24;
+  --reading: var(--peach);
+  --glide: 0.6s cubic-bezier(0.3, 0.1, 0.15, 1);
+  --turn: 0.3s calc(0.12s + var(--k) * 0.07s);
+  position: absolute;
+  left: calc(var(--k) * 5.75em);
+  top: 0;
+  width: 5.6em;
+  height: 100%;
+  overflow: hidden;
+  color: #f2fbfa;
+  background: linear-gradient(168deg, #2b5261 20%, #17333f);
+  border-radius: 0.42em;
+  translate: 0 var(--shift);
+  transition:
+    translate var(--glide),
+    left var(--glide),
+    border-radius 0.3s;
+}
+.slip[data-name='Clear'] {
+  --reading: var(--mint);
+}
+/* The top and the foot of the letters */
+.slip:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(6.1em - var(--shift));
+  height: 4.88em;
+  border-block: 1px solid var(--line);
+  transition: top var(--glide);
+}
+.slip:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0.06em #ffffff70,
+    inset 0.06em 0 #ffffff40,
+    inset -0.06em 0 #00000014;
+  transition: opacity 0.3s;
+}
+.slip > b {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: calc((2.32em - var(--shift)) / 9.3);
+  font:
+    640 9.3em/1.2 'DM Sans',
+    sans-serif;
+  text-align: center;
+  transition:
+    top var(--glide),
+    opacity var(--turn);
+}
+.slip:not([data-name='Clear']) > b:not(.slip-damaged) {
+  opacity: 0;
+}
+[data-name='Blurred'] .slip-damaged {
+  filter: blur(0.052em);
+}
+[data-name='Faint'] .slip-damaged {
+  opacity: 0.4;
+  filter: url(#slip-worn);
+}
+.slip-pixels {
+  position: absolute;
+  left: 0.36em;
+  top: calc(6.1em - var(--shift));
+  width: 4.88em;
+  height: 4.88em;
+  fill: currentColor;
+  transition:
+    top var(--glide),
+    opacity var(--turn);
+}
+.slip-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(var(--line) 0 1px, #0000 1px 0.61em),
+    repeating-linear-gradient(90deg, var(--line) 0 1px, #0000 1px 0.61em);
+  background-position:
+    0 calc(-6.1em - var(--shift)),
+    -0.25em 0;
+  mask-image: linear-gradient(#0000 20%, #000 36% 62%, #0000 78%);
+  transition: opacity var(--turn);
+}
+.slip-label {
+  position: absolute;
+  left: 1.85em;
+  top: 0.95em;
+  color: #c6dce6;
+  font-size: 0.84em;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.slip-label:before {
+  content: '';
+  position: absolute;
+  left: -1em;
+  top: 0.4em;
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--reading);
+  border-radius: 50%;
+  transition: background var(--turn);
+}
+.slip-label span {
+  transition: opacity var(--turn);
+}
+.slip-label span + span {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+}
+.slip-ruler {
+  position: absolute;
+  left: 0.75em;
+  right: 0.75em;
+  bottom: 1em;
+  height: 0.95em;
+  background: repeating-linear-gradient(
+      90deg,
+      var(--track) 0 1px,
+      #0000 1px calc((100% - 1px) / 10)
+    )
+    0 0/100% 0.45em no-repeat;
+}
+/* The cutoff */
+.slip-ruler:before {
+  content: '';
+  position: absolute;
+  left: 45%;
+  top: -0.15em;
+  height: 1.2em;
+  border-left: 0.11em solid;
+}
+.slip-ruler i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.26em;
+  background: var(--track);
+  border-radius: 1em;
+}
+.slip-ruler i:after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--level);
+  background: var(--reading);
+  border-radius: inherit;
+  transition:
+    width 0.6s calc(0.1s + var(--k) * 0.07s) var(--ease),
+    background var(--turn);
+}
+/* The strips close up into one clear sheet. */
+.gallery a:is(:hover, :focus-visible) .slip-desk {
+  scale: 1;
+}
+.gallery a:is(:hover, :focus-visible) .slip {
+  --shift: 0em !important;
+  --level: calc(74% + var(--k) * 4%) !important;
+  --reading: var(--mint);
+  left: calc(0.15em + var(--k) * 5.57em);
+  border-radius: 0;
+}
+.gallery a:is(:hover, :focus-visible) .slip:first-child {
+  border-radius: 0.42em 0 0 0.42em;
+}
+.gallery a:is(:hover, :focus-visible) .slip:last-child {
+  border-radius: 0 0.42em 0.42em 0;
+}
+.gallery a:is(:hover, :focus-visible) .slip:after {
+  opacity: 0.4;
+}
+.gallery a:is(:hover, :focus-visible) .slip :is(.slip-damaged, .slip-pixels, .slip-grid) {
+  opacity: 0;
+}
+.gallery a:is(:hover, :focus-visible) .slip > b:not(.slip-damaged) {
+  opacity: 1;
+}
+.gallery a:is(:hover, :focus-visible) .slip-label span:not(:only-child) {
+  opacity: 0;
+}
+.gallery a:is(:hover, :focus-visible) .slip-label span + span:not(:only-child) {
+  opacity: 1;
+}
+
+/* The scan and what is found on it */
+.qc-page {
+  position: absolute;
+  left: 4.3em;
+  top: -0.2em;
+  width: 16em;
+  height: 19.6em;
+  padding: 1.7em 1.6em;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 0.5em;
+  box-shadow: 0 1em 3em #06161f80;
+}
+.qc-page > div {
+  margin-bottom: 0.62em;
+  font-size: 1.02em;
+  font-weight: 540;
+  white-space: nowrap;
+}
+.qc-page > div:first-child {
+  margin-bottom: 1.1em;
+  font:
+    600 1.3em/1.3 'Space Grotesk',
+    sans-serif;
+}
+.qc-page span {
+  position: relative;
+  display: inline-block;
+}
+.qc-page span:after {
+  content: '';
+  position: absolute;
+  inset: -0.12em -0.35em;
+  background: #3fe0a226;
+  border: 0.12em solid #1fae78;
+  border-radius: 0.3em;
+  opacity: 0;
+  transform: scaleX(0.2);
+  transform-origin: 0 50%;
+  transition: 0.35s var(--ease);
+}
+.qc-find:not([data-stage='0']) .qc-page span:after {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--k) * 0.08s);
+}
+.qc-page svg {
+  position: absolute;
+  transition: opacity 0.4s;
+}
+.qc-find[data-stage='2'] .qc-page svg {
+  opacity: 0.22;
+}
+.qc-photo {
+  right: 1.1em;
+  top: 4.3em;
+  width: 3.2em;
+}
+.qc-stamp {
+  right: 1.4em;
+  bottom: 1.3em;
+  width: 5.2em;
+  rotate: -14deg;
+  opacity: 0.8;
+}
+.qc-signature {
+  left: 1.5em;
+  bottom: 1.5em;
+  width: 7em;
+}
+.qc-tag {
+  position: absolute;
+  right: -0.2em;
+  top: 6.6em;
+  padding: 0.35em 0.8em;
+  font-size: 0.86em;
+  font-weight: 560;
+  white-space: nowrap;
+  background: var(--deep);
+  border: 1px solid #d3eefb66;
+  border-radius: 2em;
+  opacity: 0;
+  scale: 0.9;
+  transition: 0.3s var(--ease);
+}
+.qc-tag[data-name='Stamp'] {
+  top: auto;
+  bottom: 4em;
+}
+.qc-tag[data-name='Handwriting'] {
+  right: auto;
+  top: auto;
+  left: 0.2em;
+  bottom: 2.4em;
+}
+.qc-find[data-stage='2'] .qc-tag {
+  opacity: 1;
+  scale: 1;
+  transition-delay: 0.15s;
+}
+
+/* One word, clear and damaged, with what is measured under it */
+.qc-column {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11.9em;
+  height: 19.2em;
+  overflow: hidden;
+  background: var(--deep);
+  border-radius: 0.9em;
+  box-shadow: 0 0.8em 2.4em #06161f70;
+  animation: qc-in 0.35s var(--ease) backwards;
+}
+.qc-column + .qc-column {
+  left: auto;
+  right: 0;
+  animation-delay: 0.07s;
+}
+@keyframes qc-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
+.qc-word {
+  position: relative;
+  height: 7.4em;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--paper);
+}
+.qc-word small {
+  position: absolute;
+  left: 1.1em;
+  top: 0.9em;
+  color: #5f7884;
+  font-weight: 450;
+}
+.qc-word span {
+  padding-top: 0.35em;
+  font-size: 2.9em;
+  letter-spacing: -0.02em;
+}
+[data-reading='Blur'] .qc-column + .qc-column span {
+  filter: blur(0.085em);
+}
+[data-reading='Contrast'] .qc-column + .qc-column span {
+  color: #cbd5d5;
+}
+[data-reading='Letter height'] .qc-column + .qc-column span {
+  padding-top: 0.6em;
+  font-size: 0.72em;
+}
+.qc-column svg {
+  width: 100%;
+  height: 8.8em;
+  margin-top: 0.5em;
+}
+.qc-column text {
+  font:
+    600 9px 'DM Sans',
+    sans-serif;
+  text-anchor: middle;
+}
+.qc-column .qc-letter {
+  font-size: 104px;
+  fill: var(--ink);
+}
+.qc-bracket {
+  stroke: #d3eefb;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.qc-curve {
+  stroke: var(--mint);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.qc-column b {
+  display: block;
+  color: var(--mint);
+  font-weight: 600;
+  text-align: center;
+}
+.qc-column + .qc-column .qc-curve {
+  stroke: var(--peach);
+}
+.qc-column + .qc-column b {
+  color: var(--peach);
+}
+
+/* The page, its readings and the verdict */
+.qc-scan {
+  position: absolute;
+  left: 0.3em;
+  top: 0.3em;
+  width: 10em;
+  height: 13em;
+  padding: 1.3em 1.1em;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 0.4em;
+  box-shadow: 0 0.9em 2.6em #06161f80;
+  rotate: -2.5deg;
+}
+.qc-scan div {
+  margin-bottom: 0.85em;
+  font-size: 0.76em;
+  font-weight: 560;
+  white-space: nowrap;
+  transition:
+    filter 0.4s,
+    color 0.4s;
+}
+.qc-scan div:first-child {
+  margin-bottom: 1.1em;
+  font:
+    600 1em/1.4 'Space Grotesk',
+    sans-serif;
+}
+[data-verdict='Fail'] .qc-scan div {
+  color: #8ea1a8;
+  filter: blur(0.07em);
+}
+.qc-scan svg {
+  height: 100%;
+}
+.qc-levels {
+  position: absolute;
+  right: 0;
+  top: 0.3em;
+  width: 12.6em;
+  height: 13em;
+  padding: 0.4em 1.2em;
+  display: grid;
+  align-content: space-evenly;
+  background: var(--deep);
+  border-radius: 0.9em;
+}
+.qc-levels > div {
+  --level: var(--mint);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-weight: 540;
+}
+.qc-levels [data-state='Too low'] {
+  --level: var(--peach);
+}
+.qc-levels em {
+  color: var(--level);
+  font-size: 0.86em;
+  font-style: normal;
+}
+.qc-levels i {
+  position: relative;
+  flex: 0 0 100%;
+  height: 0.5em;
+  margin-top: 0.5em;
+  background: #ffffff1f;
+  border-radius: 1em;
+}
+/* The cutoff */
+.qc-levels i:after {
+  content: '';
+  position: absolute;
+  left: 45%;
+  top: -0.25em;
+  height: 1em;
+  border-left: 0.13em solid #fff;
+}
+.qc-levels u {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--level);
+  border-radius: 1em;
+  transition: width 0.5s var(--ease);
+}
+.qc-levels [data-state='None'] {
+  --level: #a9c8d6;
+}
+.qc-levels [data-state='None'] i {
+  background: none;
+  outline: 1px dashed #d3eefb66;
+}
+.qc-levels [data-state='None'] i:after {
+  display: none;
+}
+.qc-result {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.85em 1.2em;
+  font-size: 0.98em;
+  background: var(--deep);
+  border: 1px solid var(--mint);
+  border-radius: 0.9em;
+}
+.qc-result b {
+  display: block;
+  color: var(--mint);
+  font-weight: 620;
+}
+[data-verdict='Fail'] .qc-result {
+  border-color: var(--peach);
+}
+[data-verdict='Fail'] .qc-result b {
+  color: var(--peach);
+}
+[data-verdict='Can’t tell'] .qc-result {
+  border: 1px dashed #d3eefb88;
+}
+[data-verdict='Can’t tell'] .qc-result b {
+  color: #fff;
+}
+
+/* The cards are shorter on a phone. */
+@media (max-width: 600px) {
+  .slip-row {
+    top: 0.7em;
+    scale: 0.93;
+  }
+}
+
+/* Clear of the close button. */
+@media (max-width: 760px) {
+  .quality .proof-scene {
+    margin-top: 36px;
+  }
+}
