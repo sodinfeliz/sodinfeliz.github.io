@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import { Icon } from './Icon'
+import { ClassificationStories } from './ClassificationVisual'
 import { EvidenceCover, EvidenceStories } from './EvidenceVisual'
 import { StrataPoster, StrataStories } from './StrataVisual'
 import { ProjectDemo, type DemoId } from './ProjectDemo'
@@ -91,7 +92,7 @@ const all: Project[] = [
     client: 'Pacston',
     headline: 'Rules place most files. An LLM reads the rest.',
     story:
-      'Clients used to sort petition documents into exhibits by hand. I was the main developer of a service that sorts them: file name rules and text matching place what they can, and only the leftovers go to an LLM, which is slower and costs more. Each file comes back with its exhibit and the reason it belongs there.',
+      'Clients used to sort petition documents into exhibits by hand. I was the main developer of a service that sorts them: file name rules and text matching place what they can, and only the leftovers get a full read by an LLM, which is slower and costs more. Each file comes back with its exhibit and the reason it belongs there.',
     tools: ['FastAPI', 'GROBID', 'Document AI', 'LLMs', 'AWS'],
     facts: [
       ['Role', 'Main developer'],
@@ -188,6 +189,7 @@ function prepareScreens({ currentTarget }: React.SyntheticEvent<HTMLAnchorElemen
 }
 
 function Visual({ p, full = false }: { p: Project; full?: boolean }) {
+  if (p.id === 'classification' && full) return <ClassificationStories />
   if (p.demo) return <ProjectDemo id={p.demo} full={full} />
   if (p.id === 'evidence') return full ? <EvidenceStories /> : <EvidenceCover />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataPoster />

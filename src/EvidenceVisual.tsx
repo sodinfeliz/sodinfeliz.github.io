@@ -1,9 +1,9 @@
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useState, type ComponentType, type CSSProperties, type ReactNode } from 'react'
 import { Icon } from './Icon'
 import { useCarousel } from './useCarousel'
 
 // Synthetic examples only. No client documents are included.
-function Options({
+export function Options({
   label,
   options,
   index,
@@ -25,7 +25,7 @@ function Options({
   )
 }
 
-function Note({ title, children }: { title: string; children: ReactNode }) {
+export function Note({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="proof-note" aria-live="polite" aria-atomic="true">
       <strong>{title}</strong>
@@ -377,16 +377,23 @@ function Review() {
   )
 }
 
-const slides = [Documents, Process, Review]
-export function EvidenceStories() {
+export function Stories({
+  id,
+  label,
+  slides,
+}: {
+  id: string
+  label: string
+  slides: ComponentType[]
+}) {
   const { index, step, bind } = useCarousel(slides.length)
   const Slide = slides[index]
   return (
     <div
       {...bind}
-      className="cover evidence evidence-stories"
+      className={'cover evidence-stories ' + id}
       role="group"
-      aria-label="How document verification works"
+      aria-label={label}
       aria-roledescription="carousel"
     >
       <Slide />
@@ -403,4 +410,9 @@ export function EvidenceStories() {
       </div>
     </div>
   )
+}
+
+const slides = [Documents, Process, Review]
+export function EvidenceStories() {
+  return <Stories id="evidence" label="How document verification works" slides={slides} />
 }
