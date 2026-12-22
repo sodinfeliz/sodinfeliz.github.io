@@ -2,88 +2,38 @@ import { useState, type CSSProperties } from 'react'
 import { Note, Options, Stories } from './EvidenceVisual'
 
 // Synthetic examples only. No client answers or documents are included.
-// Each number is the width of an answer. The two that a pass flags are readable through the lens.
-const answers = [
-  [6, 4.6, 5.6],
-  [5, 4.4, 5.6],
-  [5.6, { label: 'Job title', value: 'Engineer', source: 'Letter: Data analyst', width: 5.4 }, 5],
-  [4.6, 4, { label: 'ZIP code', value: '00120', source: 'Map: 00210', width: 5 }],
-  [5.4, 4.4, 5.6],
+// The entry: every answer on its own tile. The two that differ from a document say what it has.
+const answers: { label: string; value: string; source?: string }[][] = [
+  [
+    { label: 'Full name', value: 'Alex Chen' },
+    { label: 'Employer', value: 'Northline' },
+    { label: 'Job title', value: 'Engineer', source: 'Letter: Data analyst' },
+    { label: 'Degree', value: 'BSc Statistics' },
+    { label: 'Hours a week', value: '40' },
+  ],
+  [
+    { label: 'City', value: 'Harbor City' },
+    { label: 'Date of birth', value: '8 March 1994' },
+    { label: 'Arrival', value: '3 August 2021' },
+    { label: 'ZIP code', value: '00120', source: 'Map: 00210' },
+    { label: 'Phone', value: '555 0142' },
+  ],
 ]
-const columns = [1.2, 9, 15.9]
-function Page({ readable = false }: { readable?: boolean }) {
-  return (
-    <div className="lens-page">
-      {answers.map((row, y) =>
-        row.map((answer, x) => {
-          const flagged = typeof answer === 'number' ? undefined : answer
-          const width = typeof answer === 'number' ? answer : answer.width
-          return (
-            <div key={x + '-' + y} style={{ left: columns[x] + 'em', top: y * 5.1 - 3.7 + 'em' }}>
-              {readable && flagged ? (
-                <>
-                  <small>{flagged.label}</small>
-                  <b>{flagged.value}</b>
-                  <span>{flagged.source}</span>
-                </>
-              ) : (
-                <>
-                  <i style={{ width: width / 2 + 'em' }} />
-                  <i style={{ width: width + 'em' }} />
-                </>
-              )}
-            </div>
-          )
-        }),
-      )}
-    </div>
-  )
-}
 export function PrecheckCover() {
   return (
     <div className="cover demo precheck" aria-hidden="true">
-      <div className="lens-desk">
-        <Page />
-        <div className="lens-glass">
-          <Page readable />
-        </div>
-        <svg className="lens-frame" viewBox="0 0 480 480" fill="none">
-          <defs>
-            <linearGradient id="lens-rim" x1=".15" y1="0" x2=".85" y2="1">
-              <stop stopColor="#fff0e6" />
-              <stop offset=".28" stopColor="#f3b08c" />
-              <stop offset=".55" stopColor="#a55f48" />
-              <stop offset=".78" stopColor="#f0a985" />
-              <stop offset="1" stopColor="#7d4234" />
-            </linearGradient>
-            <linearGradient id="lens-band" x1="0" y1="0" x2="0" y2="1">
-              <stop stopColor="#ffe6d6" />
-              <stop offset=".4" stopColor="#eda27c" />
-              <stop offset="1" stopColor="#7d4234" />
-            </linearGradient>
-            <linearGradient id="lens-grip" x1="0" y1="0" x2="0" y2="1">
-              <stop stopColor="#7b485c" />
-              <stop offset=".3" stopColor="#452536" />
-              <stop offset="1" stopColor="#1b0d16" />
-            </linearGradient>
-          </defs>
-          <g transform="rotate(46 140 140)">
-            <path d="M250 132h26v16h-26z" fill="url(#lens-band)" />
-            <path
-              d="M284 128c70-5 160-6 236-4a16 16 0 0 1 0 32c-76 2-166 1-236-4z"
-              fill="url(#lens-grip)"
-            />
-            <path d="M292 132.5c66-4 150-5 230-3.5" stroke="#c98fa38c" strokeWidth="2.2" />
-            <rect x="272" y="125" width="14" height="30" rx="4" fill="url(#lens-band)" />
-          </g>
-          <circle cx="140" cy="140" r="115" stroke="url(#lens-rim)" strokeWidth="10" />
-          <circle cx="140" cy="140" r="109.5" stroke="#4a2230b3" strokeWidth="1.6" />
-          <circle cx="140" cy="140" r="119.6" stroke="#ffffff59" strokeWidth=".8" />
-          <g stroke="#fff" strokeLinecap="round">
-            <path d="M70.5 75.3A95 95 0 0 1 105 51.7M119 47.5a95 95 0 0 1 9-1.7" strokeWidth="7" />
-            <path d="M229 173a95 95 0 0 1-34 44" strokeOpacity=".6" strokeWidth="4" />
-          </g>
-        </svg>
+      <div className="answer-wall">
+        {answers.map((column, i) => (
+          <div key={i}>
+            {column.map(({ label, value, source }) => (
+              <div key={label} data-flagged={source !== undefined}>
+                <small>{label}</small>
+                <b>{value}</b>
+                {source && <span>{source}</span>}
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   )

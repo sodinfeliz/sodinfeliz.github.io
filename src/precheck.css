@@ -23,115 +23,91 @@
   color: #ffbd9c;
 }
 
-/* The entry, 25em wide. --x and --y are the middle of the lens. */
-.lens-desk {
-  --zoom: 1.62;
-  --r: 5.5em;
-  --x: 11.6em;
-  --y: 8.1em;
+/* The entry: two columns of answers, one of them lit. Sizes are in em of the card, 25 wide. */
+.answer-wall {
   position: absolute;
   inset: 0;
   font-size: 4cqw;
   line-height: 1.35;
-  color: var(--ink);
-  rotate: -6deg;
-  scale: 1.05;
+  rotate: -5deg;
 }
-.gallery a:is(:hover, :focus-visible) .lens-desk {
-  --x: 17.4em;
-  --y: 13.05em;
+.gallery a:is(:hover, :focus-visible) .answer-wall {
+  scale: 1;
 }
-.lens-page {
+.answer-wall > div {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 25em;
-  height: 21em;
+  left: 0.7em;
+  top: -7em;
+  width: 12em;
+  display: grid;
+  gap: 0.6em;
+  transition: translate var(--glide);
 }
-.lens-page > div {
-  position: absolute;
+.answer-wall > div + div {
+  left: 13.3em;
+  top: -9.6em;
 }
-.lens-page i {
-  display: block;
-  height: 0.5em;
-  background: #94697c;
-  border-radius: 0.2em;
+.answer-wall > div > div {
+  position: relative;
+  height: 6.1em;
+  padding: 0.95em 1.15em;
+  color: #e9d3dc;
+  background: linear-gradient(168deg, #6d4759, #51303f);
+  border-radius: 0.6em;
+  box-shadow: inset 0 0 0 1px #ffd9e81f;
 }
-.lens-page i + i {
-  height: 0.95em;
-  margin-top: 0.45em;
-  background: #7c5266;
-}
-.lens-glass {
-  position: absolute;
-  left: calc(var(--x) - var(--r));
-  top: calc(var(--y) - var(--r));
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  overflow: hidden;
-  background: var(--paper);
-  border-radius: 50%;
-  box-shadow: 0.5em 1.5em 2.6em 0.3em #1a0a13b0;
-  transition:
-    left var(--glide),
-    top var(--glide);
-}
-.lens-glass:after {
+/* Laid over a tile whose answer a document contradicts. */
+.answer-wall [data-flagged='true']::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(closest-side, #0000 70%, #c48fa02e 84%, #8a4f6680 100%);
-  border-radius: 50%;
+  background: #2c1823;
+  border: 0.16em solid var(--peach);
+  border-radius: inherit;
+  box-shadow: 0 0.8em 2em #1a0a1380;
 }
-/* The same page, enlarged about the middle of the lens. */
-.lens-glass .lens-page {
-  left: calc(var(--r) - var(--x) * var(--zoom));
-  top: calc(var(--r) - var(--y) * var(--zoom));
-  transform-origin: 0 0;
-  scale: var(--zoom);
-  transition:
-    left var(--glide),
-    top var(--glide);
-}
-.lens-glass i,
-.lens-glass i + i {
-  background: #d9c3cb;
-}
-.lens-glass :is(small, b, span) {
+.answer-wall :is(small, b, span) {
+  position: relative;
   display: block;
-  width: max-content;
-  margin: 0;
+  white-space: nowrap;
 }
-.lens-glass small {
-  color: #86667a;
-  font-size: 0.52em;
+.answer-wall small {
+  color: #c9a5b5;
+  font-size: 0.88em;
 }
-.lens-glass b {
-  font-size: 1em;
-  font-weight: 620;
-  line-height: 1.2;
+.answer-wall b {
+  font:
+    600 1.42em/1.25 'Space Grotesk',
+    sans-serif;
+  letter-spacing: -0.02em;
 }
-.lens-glass span {
-  margin: 0.4em 0 0 -0.5em;
-  padding: 0.2em 0.55em;
-  font-size: 0.5em;
-  font-weight: 600;
-  background: #ffcfb8;
-  border-radius: 0.4em;
+.answer-wall span {
+  margin-top: 0.2em;
+  color: #ffbd9c;
+  font-size: 0.92em;
+  font-weight: 560;
 }
-.lens-frame {
-  position: absolute;
-  left: calc(var(--x) - 7em);
-  top: calc(var(--y) - 7em);
-  width: 24em;
-  height: 24em;
-  overflow: visible;
-  transition:
-    left var(--glide),
-    top var(--glide);
+.answer-wall [data-flagged='true']::before,
+.answer-wall span {
+  transition: opacity 0.35s;
 }
-.lens-frame g:first-of-type {
-  filter: drop-shadow(0 12px 10px #1a0a1390);
+/* The first column is lit at rest and the second on hover, as the columns slide past each other. */
+.answer-wall > div + div [data-flagged='true']::before,
+.answer-wall > div + div span,
+.gallery a:is(:hover, :focus-visible) .answer-wall > div:first-child [data-flagged='true']::before,
+.gallery a:is(:hover, :focus-visible) .answer-wall > div:first-child span {
+  opacity: 0;
+}
+.gallery a:is(:hover, :focus-visible) .answer-wall > div + div [data-flagged='true']::before,
+.gallery a:is(:hover, :focus-visible) .answer-wall > div + div span {
+  opacity: 1;
+  transition-delay: 0.25s;
+}
+.gallery a:is(:hover, :focus-visible) .answer-wall > div:first-child {
+  translate: 0 -2.6em;
+}
+.gallery a:is(:hover, :focus-visible) .answer-wall > div + div {
+  translate: 0 -0.6em;
 }
 
 /* The questionnaire, one card a section */
