@@ -3,7 +3,7 @@ import { Icon } from './Icon'
 import { ClassificationCover, ClassificationStories } from './ClassificationVisual'
 import { DraftingCover, DraftingStories } from './DraftingVisual'
 import { EvidenceCover, EvidenceStories } from './EvidenceVisual'
-import { StrataPoster, StrataStories } from './StrataVisual'
+import { StrataCover, StrataStories } from './StrataVisual'
 import { PrecheckCover, PrecheckStories } from './PrecheckVisual'
 import { QualityCover, QualityStories } from './QualityVisual'
 import { TaoCover, TaoStories } from './TaoVisual'
@@ -200,7 +200,7 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.id === 'precheck') return full ? <PrecheckStories /> : <PrecheckCover />
   if (p.id === 'quality') return full ? <QualityStories /> : <QualityCover />
   if (p.id === 'classification') return full ? <ClassificationStories /> : <ClassificationCover />
-  if (p.id === 'strata') return full ? <StrataStories /> : <StrataPoster />
+  if (p.id === 'strata') return full ? <StrataStories /> : <StrataCover />
   if (p.screens)
     return (
       <div className={'cover devices ' + p.id}>
