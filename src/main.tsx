@@ -5,6 +5,7 @@ import App from './App'
 import { pages, pageTitle, type Page } from './routes'
 import './index.css'
 import './demo.css'
+import './evidence.css'
 import './scene.css'
 
 const base = import.meta.env.BASE_URL

@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import { Icon } from './Icon'
+import { EvidenceCover, EvidenceStories } from './EvidenceVisual'
 import { StrataPoster, StrataStories } from './StrataVisual'
 import { ProjectDemo, type DemoId } from './ProjectDemo'
 
@@ -12,6 +13,7 @@ type Project = {
   headline: string
   story: string
   tools: string[]
+  facts?: [string, string][]
   screens?: { first: string; second: string; width: number; height: number }
   icon?: string
   alt?: string
@@ -24,9 +26,13 @@ const all: Project[] = [
     client: 'Pacston',
     headline: 'A click takes reviewers back to the evidence.',
     story:
-      'I led the backend work to link form fields to specific regions in a PDF. Reviewers can click a value to see its source and check discrepancies flagged across forms and supporting records.',
-    tools: ['OCR', 'Document AI', 'Python'],
-    demo: 'evidence',
+      'I led a team of five building a service that finds each questionnaire answer in an applicant’s supporting documents and returns where it sits on the page. An LLM picks the value, OCR locates it, and reviewers click a field to see the matching box in the source. I built the shared OCR and rotation pipeline, the step that ties each answer to its box, and detectors for travel documents, birth certificates, pay stubs, employment letters and diplomas.',
+    tools: ['OCR', 'Document AI', 'LLMs', 'FastAPI', 'AWS'],
+    facts: [
+      ['Role', 'Project lead'],
+      ['Period', 'Sep – Dec 2025'],
+      ['Team', '5 people'],
+    ],
   },
   {
     id: 'strata',
@@ -137,6 +143,7 @@ function prepareScreens({ currentTarget }: React.SyntheticEvent<HTMLAnchorElemen
 
 function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.demo) return <ProjectDemo id={p.demo} full={full} />
+  if (p.id === 'evidence') return full ? <EvidenceStories /> : <EvidenceCover />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataPoster />
   if (p.screens)
     return (
@@ -238,6 +245,16 @@ function CaseStudy({
             </div>
           </div>
           <h3>{p.headline}</h3>
+          {p.facts && (
+            <dl className="facts">
+              {p.facts.map(([term, value]) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           <p>{p.story}</p>
           <small>{p.tools.join('  ·  ')}</small>
           <div className="case-links">

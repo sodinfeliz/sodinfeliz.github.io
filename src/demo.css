@@ -156,22 +156,12 @@
   position: absolute;
   right: 7%;
   top: 45%;
-  transition: top 0.28s var(--ease);
   background: #0a2728;
   padding: 2.4cqw 3.4cqw;
   border: 1px solid #88e0b5;
   border-radius: 2.4cqw;
   box-shadow: 0 2cqw 4cqw #12282540;
   min-width: 31%;
-}
-.extracted[data-row='0'] {
-  top: 28%;
-}
-.extracted[data-row='2'] {
-  top: 62%;
-}
-.case .record {
-  transform: none;
 }
 .extracted span {
   justify-content: space-between;
@@ -282,21 +272,6 @@
   }
   .case .sample-stage > div {
     font-size: 4.05cqw;
-  }
-  .case .record {
-    padding: 3.2cqw;
-    width: 59%;
-    left: 10%;
-  }
-  .case .record-title {
-    font-size: 1em;
-    margin: 3cqw 0 2cqw;
-  }
-  .case .record-row {
-    padding-block: 1.4cqw;
-  }
-  .case .extracted {
-    right: 4%;
   }
   .case .reference {
     font-size: 0.94em;

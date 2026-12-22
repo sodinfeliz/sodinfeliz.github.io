@@ -1052,6 +1052,24 @@ article small {
   display: block;
   margin: 20px 0 28px;
 }
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin: 0 0 20px;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.facts dt {
+  color: var(--sub);
+  font-size: 13px;
+}
+.facts dd {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font-size: 15px;
+  white-space: nowrap;
+}
 .case-links {
   border-top: 1px solid var(--line);
   border-image: var(--divider) 1;

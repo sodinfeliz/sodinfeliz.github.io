@@ -2,39 +2,6 @@ import { useState } from 'react'
 import { Icon } from './Icon'
 
 // Synthetic examples only. No client documents or training results are included.
-const fields = [
-  ['Name', 'Alex Chen'],
-  ['Role', 'Data analyst'],
-  ['Start date', '12 May 2022'],
-]
-function Evidence({ index }: { index: number }) {
-  const [label, value] = fields[index]
-  return (
-    <div className="source-scene">
-      <div className="record">
-        <div className="stationery">
-          <i />
-          Northline
-        </div>
-        <div className="record-title">Employment record</div>
-        {fields.map(([name, text], i) => (
-          <div className="record-row" key={name}>
-            <span>{name}</span>
-            <b data-hit={i === index}>{text}</b>
-          </div>
-        ))}
-      </div>
-      <div className="extracted" data-row={index}>
-        <span>
-          {label}
-          <Icon name="check" />
-        </span>
-        <b>{value}</b>
-      </div>
-    </div>
-  )
-}
-
 const questions = [
   {
     topic: 'Receipt',
@@ -118,12 +85,6 @@ function Report({ index }: { index: number }) {
   )
 }
 const demos = {
-  evidence: {
-    Component: Evidence,
-    options: fields.map(([name]) => name),
-    label: 'Locate a field',
-    initial: 1,
-  },
   drafting: {
     Component: Draft,
     options: questions.map((q) => q.topic),

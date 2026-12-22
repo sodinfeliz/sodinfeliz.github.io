@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
 import { Icon } from './Icon'
+import { useCarousel } from './useCarousel'
 
 const images = import.meta.env.BASE_URL + 'strata/images/'
 
@@ -61,51 +61,17 @@ const stories = [
 ]
 
 export function StrataStories() {
-  const [index, setIndex] = useState(0)
-  const touch = useRef<{ clientX: number; clientY: number } | null>(null)
-  const gallery = useRef<HTMLDivElement>(null)
+  const { index, step, bind } = useCarousel(stories.length)
   const story = stories[index]
   const src = images + story.image
 
-  function step(direction: number) {
-    setIndex((i) => (i + direction + stories.length) % stories.length)
-  }
-
-  useEffect(() => {
-    // The close button receives focus when a project opens.
-    const dialog = gallery.current?.closest('dialog')
-    function navigate(event: KeyboardEvent) {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
-      event.preventDefault()
-      step(event.key === 'ArrowRight' ? 1 : -1)
-    }
-    dialog?.addEventListener('keydown', navigate)
-    return () => dialog?.removeEventListener('keydown', navigate)
-  }, [])
-
   return (
     <div
-      ref={gallery}
+      {...bind}
       className="cover strata strata-stories"
       role="group"
       aria-label="Election stories"
       aria-roledescription="carousel"
-      onTouchStart={(event) => {
-        touch.current = event.touches.length === 1 ? event.touches[0] : null
-      }}
-      onTouchCancel={() => {
-        touch.current = null
-      }}
-      onTouchEnd={(event) => {
-        const start = touch.current
-        touch.current = null
-        if (!start) return
-        const end = event.changedTouches[0]
-        const dx = end.clientX - start.clientX
-        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(end.clientY - start.clientY))
-          step(dx < 0 ? 1 : -1)
-      }}
     >
       <div key={story.scene} className={'story-art ' + story.scene}>
         <div>
