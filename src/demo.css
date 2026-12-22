@@ -18,47 +18,7 @@
   background: radial-gradient(ellipse at 30% 0%, #4a8198, #25505f 45%, #142b37 100%);
 }
 .tao {
-  background: radial-gradient(ellipse at 15% 100%, #493d6a, #241f3d 80%);
-}
-.sample {
-  width: 100%;
-  min-width: 0;
-  display: grid;
-  justify-items: center;
-  line-height: 1.35;
-  gap: 12px;
-}
-.sample-label {
-  font-size: 13px;
-  color: #e4f5f4;
-  text-align: center;
-  padding: 0 12px;
-}
-.sample-stage {
-  width: 100%;
-  display: grid;
-  place-items: center;
-  font-size: 3.6cqw;
-}
-.gallery .sample-label {
-  position: absolute;
-  right: 5%;
-  bottom: 5%;
-  padding: 0;
-  font-size: clamp(10px, 2.9cqw, 14px);
-  opacity: 0.86;
-}
-.gallery .demo .sample {
-  transition: none;
-}
-.gallery a:hover .demo .sample {
-  scale: 1;
-}
-.gallery .sample-stage {
-  transition: transform 0.5s var(--ease);
-}
-.gallery a:hover .sample-stage {
-  transform: translateY(-1.2cqw);
+  background: radial-gradient(ellipse at 12% 100%, #5f4f92, #241f3d 82%);
 }
 .sample-options {
   display: flex;
@@ -80,60 +40,7 @@
   background: var(--mint);
   color: #0a2120;
 }
-.series {
-  display: flex;
-  align-items: center;
-  gap: 1.5cqw;
-}
-.plot-scene {
-  width: 81%;
-  font-variant-numeric: tabular-nums;
-}
-.plot-scene > div:first-child {
-  font:
-    500 1.22em 'Space Grotesk',
-    sans-serif;
-}
-.plot-scene svg {
-  width: 100%;
-  margin: 1cqw 0;
-}
-.series {
-  gap: 5cqw;
-  color: #8ef4d3;
-  font-size: 0.95em;
-}
-.series span + span {
-  color: #d3c8ff;
-}
-.gallery .plot-scene {
-  transform: translateY(-3cqw);
-}
-.case .demo {
-  padding-block: 20px;
-}
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  .case .demo {
-    height: auto;
-    padding: 14px 0 10px;
-  }
-  .case .sample {
-    gap: 10px;
-  }
-  .case .sample-label {
-    font-size: 12px;
-    justify-self: start;
-    padding: 0;
-    margin: 0 58px 0 6%;
-    text-align: left;
-  }
-  .case .sample-stage {
-    width: min(100%, clamp(300px, 40svh, 396px));
-    container-type: inline-size;
-  }
-  .case .sample-stage > div {
-    font-size: 4.05cqw;
-  }
   .case .sample-options button {
     padding-inline: clamp(8px, 3cqw, 16px);
   }

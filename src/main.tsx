@@ -10,6 +10,7 @@ import './classification.css'
 import './drafting.css'
 import './precheck.css'
 import './quality.css'
+import './tao.css'
 import './scene.css'
 
 const base = import.meta.env.BASE_URL

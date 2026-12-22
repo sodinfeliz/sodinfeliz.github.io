@@ -6,7 +6,7 @@ import { EvidenceCover, EvidenceStories } from './EvidenceVisual'
 import { StrataPoster, StrataStories } from './StrataVisual'
 import { PrecheckCover, PrecheckStories } from './PrecheckVisual'
 import { QualityCover, QualityStories } from './QualityVisual'
-import { ProjectDemo, type DemoId } from './ProjectDemo'
+import { TaoCover, TaoStories } from './TaoVisual'
 
 const base = import.meta.env.BASE_URL
 type Project = {
@@ -22,7 +22,6 @@ type Project = {
   screens?: { first: string; second: string; width: number; height: number }
   icon?: string
   alt?: string
-  demo?: DemoId
 }
 const all: Project[] = [
   {
@@ -172,11 +171,14 @@ const all: Project[] = [
     id: 'tao',
     title: 'TaoAnalyzer',
     client: 'Innodisk',
-    headline: 'From training logs to a reviewable report.',
+    headline: 'From scattered results to one report.',
     story:
-      'Comparing training runs meant digging through long log files. I wrote a Python package that extracts metrics from NVIDIA TAO logs, plots them and produces a PDF for model reviews.',
-    tools: ['Python', 'NVIDIA TAO', 'PDF'],
-    demo: 'tao',
+      'NVIDIA TAO spreads a model’s results across a training log, a table of scores and the dataset files, so every review meant writing the analysis by hand. I built a Python package that reads all three, compares every cutoff, picks out the images worth checking, and puts it all in one PDF. It was used to review the inspection models behind iVIT AOI.',
+    tools: ['Python', 'NVIDIA TAO', 'pandas', 'scikit-learn', 'ReportLab'],
+    facts: [
+      ['Role', 'Sole developer'],
+      ['Period', 'Mar – Aug 2024'],
+    ],
   },
 ]
 const apps = all.filter((p) => p.icon)
@@ -192,7 +194,7 @@ function prepareScreens({ currentTarget }: React.SyntheticEvent<HTMLAnchorElemen
 }
 
 function Visual({ p, full = false }: { p: Project; full?: boolean }) {
-  if (p.demo) return <ProjectDemo id={p.demo} full={full} />
+  if (p.id === 'tao') return full ? <TaoStories /> : <TaoCover />
   if (p.id === 'evidence') return full ? <EvidenceStories /> : <EvidenceCover />
   if (p.id === 'drafting') return full ? <DraftingStories /> : <DraftingCover />
   if (p.id === 'precheck') return full ? <PrecheckStories /> : <PrecheckCover />
