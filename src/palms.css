@@ -76,7 +76,7 @@
   box-shadow: 0 0.9em 2.4em #080d04cc;
 }
 .palms-lot:first-child::after {
-  border: 0.15em solid #ffbe98;
+  border: 0.15em solid var(--sun);
   box-shadow: none;
 }
 .palms-lot:first-child .palms-read {
@@ -98,7 +98,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid #ffbe9833;
+  border-top: 1px solid #ffd84d38;
   background: var(--ink);
   color: #dbe5c8;
   font-weight: 560;

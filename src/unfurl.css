@@ -45,7 +45,7 @@
   content: none;
 }
 .unfurl-tile[data-named='true']::after {
-  border: 0.15em solid #ffbe98;
+  border: 0.15em solid #86e3ee;
   box-shadow: none;
 }
 .unfurl-name {
@@ -56,7 +56,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid #ffbe9833;
+  border-top: 1px solid #86e3ee38;
   background: #0b2430;
   color: #fff;
   font: 600 1em/1 'Space Grotesk';
@@ -67,7 +67,7 @@
   width: 1.4em;
   height: 1.4em;
   border-radius: 50%;
-  background: #ffbe98
+  background: #86e3ee
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2430' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12.5 3.5 3.5 7-8'/%3E%3C/svg%3E")
     center / 90%;
 }
