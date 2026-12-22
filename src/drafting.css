@@ -1,0 +1,419 @@
+/* Sizes are in em of the scene, 24.6 by 19.2, as in evidence.css. */
+.drafting {
+  --paper: #e9f1ff;
+  --ink: #1b3357;
+  --navy: #0d2140;
+  --line: #a9cbff3d;
+  --glide: 0.6s cubic-bezier(0.45, 0, 0.15, 1);
+}
+.drafting.evidence-stories {
+  background: radial-gradient(ellipse at 80% 10%, #3b6092, #192d4e 78%);
+}
+.drafting .proof-note span {
+  color: #c9d8ee;
+}
+.drafting.evidence-stories small {
+  color: #a9c1e2;
+}
+.drafting :is(.mail-message, .mail-reply, .mail-draft) small {
+  color: #5a7196;
+}
+.mail-message,
+.mail-reply,
+.mail-draft {
+  position: absolute;
+  color: var(--ink);
+  box-shadow: 0 0.9em 2.4em #08193466;
+}
+
+/* The entry, 25em wide. */
+.mail-strips {
+  position: absolute;
+  inset: 0;
+  font-size: 4cqw;
+  color: var(--ink);
+  rotate: -3deg;
+  scale: 1.04;
+}
+.gallery a:is(:hover, :focus-visible) .mail-strips {
+  scale: 1.04;
+}
+.mail-strips > div {
+  position: absolute;
+  left: 2.5em;
+  top: calc(-0.55em + var(--n, 0) * 3.72em);
+  width: 21.2em;
+  height: 3.6em;
+}
+.mail-strips > [data-by='ai'] {
+  left: 0.4em;
+  transform-style: preserve-3d;
+  transform: perspective(40em) rotateX(0deg);
+  transition: transform 0.7s calc(var(--seat) * 0.14s) cubic-bezier(0.45, 0, 0.15, 1);
+}
+.mail-strips > [data-by='staff'] {
+  left: 3em;
+  width: 23em;
+  transition: opacity 0.4s;
+}
+.mail-strip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0 0.8em;
+  font-weight: 480;
+  white-space: nowrap;
+  color: #6c82a5;
+  background: var(--paper);
+  backface-visibility: hidden;
+  box-shadow: 0 0.4em 1.2em #08193466;
+}
+.mail-strip span {
+  font-size: 0.93em;
+  font-weight: 560;
+  color: var(--ink);
+}
+.mail-strip i {
+  flex: 0 0 1.75em;
+  height: 1.75em;
+  display: grid;
+  place-items: center;
+  font:
+    600 0.8em 'Space Grotesk',
+    sans-serif;
+  color: #fff;
+  background: #2d64b4;
+  border-radius: 50%;
+}
+[data-by='staff'] > .mail-strip {
+  background: #38588a;
+}
+[data-by='staff'] > .mail-strip span {
+  color: var(--paper);
+}
+[data-by='staff'] > .mail-strip i {
+  color: #10264a;
+  background: #a9cbff;
+}
+.mail-back {
+  background: #a4f0cb;
+  transform: rotateX(180deg);
+}
+.mail-back span {
+  color: #07312a;
+}
+.mail-back i {
+  background: #0f5a45;
+}
+.mail-back svg {
+  width: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+.gallery a:is(:hover, :focus-visible) .mail-strips > [data-by='ai'] {
+  transform: perspective(40em) rotateX(180deg);
+}
+.gallery a:is(:hover, :focus-visible) .mail-strips > [data-by='staff'] {
+  opacity: 0.6;
+}
+
+/* Splitting: each question leaves the message, then joins whoever answers it. */
+.mail-message {
+  left: 0;
+  top: 0.6em;
+  width: 11.7em;
+  padding: 0.95em 1em 1em;
+  font-size: 0.96em;
+  line-height: 1.56;
+  background: var(--paper);
+  border-radius: 1.1em 1.1em 1.1em 0.25em;
+  transition:
+    translate var(--glide),
+    scale var(--glide);
+}
+.mail-split[data-stage='0'] .mail-message {
+  translate: 7em 0.6em;
+  scale: 1.12;
+}
+.mail-message small {
+  margin-bottom: 0.3em;
+}
+.mail-message span {
+  padding: 0.1em 0.15em;
+  margin: 0 -0.15em;
+  border-radius: 0.25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background 0.3s calc(var(--k) * 0.1s);
+}
+.mail-split:not([data-stage='0']) .mail-message span {
+  background: #b9d5ff;
+}
+.mail-question {
+  position: absolute;
+  left: 12.2em;
+  right: 0;
+  top: 0;
+  height: 3.4em;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0 0.8em;
+  background: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: 0.65em;
+  transform: translateY(calc(0.6em + var(--k) * 4.6em));
+  opacity: 0;
+  translate: -1.4em 0;
+  transition:
+    transform var(--glide),
+    opacity 0.3s,
+    translate 0.5s var(--ease),
+    background 0.4s,
+    border-color 0.4s,
+    color 0.4s;
+}
+.mail-question span {
+  font-size: 0.84em;
+  font-weight: 550;
+  line-height: 1.32;
+}
+.mail-question i {
+  flex: 0 0 1.75em;
+  height: 1.75em;
+  display: grid;
+  place-items: center;
+  font:
+    600 0.72em 'Space Grotesk',
+    sans-serif;
+  color: #10264a;
+  background: #a9cbff;
+  border-radius: 50%;
+}
+.mail-split:not([data-stage='0']) .mail-question {
+  opacity: 1;
+  translate: 0 0;
+}
+.mail-split[data-stage='1'] .mail-question {
+  --in: calc(0.2s + var(--k) * 0.1s);
+  transition-delay: 0s, var(--in), var(--in), 0s;
+}
+.mail-split[data-stage='2'] .mail-question {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: #fff;
+  transform: translateY(calc(1.5em + var(--seat) * 3.75em));
+}
+.mail-split[data-stage='2'] .mail-question[data-by='staff'] {
+  color: inherit;
+  background: #a9cbff14;
+  border: 1px dashed #a9cbff66;
+  transform: translateY(calc(11.1em + var(--seat) * 3.75em));
+}
+.mail-lane {
+  position: absolute;
+  left: 14.2em;
+  top: 0;
+  font:
+    600 0.86em/1.4 'Space Grotesk',
+    sans-serif;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.mail-lane[data-by='staff'] {
+  top: 11.2em;
+  color: #c9d8ee;
+}
+.mail-split[data-stage='2'] .mail-lane {
+  opacity: 1;
+  transition: opacity 0.4s 0.35s;
+}
+
+/* Sources: both panels open on what was found, and the draft marks what it took. */
+.mail-sources {
+  height: 20.6em;
+}
+.mail-ask {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 0.62em 1em;
+  font-size: 0.94em;
+  font-weight: 550;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 1em 1em 0.25em 1em;
+}
+.mail-panel {
+  position: absolute;
+  left: 0;
+  top: 3.1em;
+  width: 11.9em;
+  height: 9.95em;
+  padding: 0.7em 0.8em;
+  background: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: 0.8em;
+}
+.mail-panel[data-source='form'] {
+  left: auto;
+  right: 0;
+}
+.mail-panel > small {
+  margin-bottom: 0.45em;
+}
+.mail-panel > div {
+  padding: 0.34em 0.6em;
+  margin: 0 -0.35em;
+  font-size: 0.84em;
+  font-weight: 550;
+  color: #c9d8ee;
+  border-radius: 0.45em;
+  transition: 0.35s;
+}
+.mail-panel em {
+  float: right;
+  font-style: normal;
+  font-weight: 450;
+  color: #8fa9cd;
+}
+.mail-panel [data-found] > div {
+  max-height: 0;
+  overflow: hidden;
+  font-weight: 450;
+  line-height: 1.36;
+  opacity: 0;
+  transition:
+    max-height 0.45s var(--ease),
+    opacity 0.3s;
+}
+.mail-sources:not([data-stage='0']) .mail-panel > div:not([data-found]) {
+  opacity: 0.5;
+}
+.mail-sources:not([data-stage='0']) [data-found] {
+  color: var(--ink);
+  background: var(--paper);
+}
+.mail-sources:not([data-stage='0']) [data-found] > div {
+  max-height: 3em;
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+.mail-sources mark {
+  padding: 0.05em 0.14em;
+  margin: 0 -0.14em;
+  color: inherit;
+  white-space: nowrap;
+  background: transparent;
+  border-radius: 0.2em;
+  transition: background 0.4s;
+}
+.mail-sources[data-stage='2'] mark {
+  background: #ffdc8f;
+}
+.mail-sources[data-stage='2'] mark[data-source='form'] {
+  background: #a4f0cb;
+}
+.mail-slot,
+.mail-reply {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 13.65em;
+  height: 6.95em;
+  padding: 0.75em 1em;
+  border-radius: 1em 1em 1em 0.25em;
+}
+.mail-slot {
+  border: 1.5px dashed #a9cbff40;
+}
+.mail-reply {
+  font-weight: 480;
+  line-height: 1.5;
+  background: #fbfdff;
+  opacity: 0;
+  translate: 0 0.8em;
+  transition: 0.4s var(--ease);
+}
+.mail-reply small {
+  margin-bottom: 0.1em;
+}
+.mail-sources[data-stage='2'] .mail-reply {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Deciding */
+.mail-draft {
+  left: 0;
+  right: 0;
+  top: 1em;
+  height: 12em;
+  padding: 1.1em 1.2em;
+  font-weight: 480;
+  line-height: 1.55;
+  background: #fbfdff;
+  border-radius: 1em;
+  transition: opacity 0.35s;
+}
+.mail-draft[data-dismissed='true'] {
+  opacity: 0.42;
+}
+.mail-draft ins {
+  text-decoration: none;
+  background: #a4f0cb;
+  border-radius: 0.2em;
+}
+.mail-basis {
+  position: absolute;
+  inset: auto 1.3em 0.95em;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 0.65em;
+  font-size: 0.9em;
+  font-weight: 560;
+  line-height: 1.4;
+  border-top: 1px solid #cfdbee;
+}
+.mail-basis svg {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  padding: 0.1em;
+  margin-right: 0.45em;
+  vertical-align: -0.15em;
+  color: #fff;
+  stroke-width: 3.4;
+  background: #2d64b4;
+  border-radius: 0.25em;
+}
+.mail-outcome {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 13.9em;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em;
+}
+.mail-outcome > div {
+  padding: 0.75em 0.95em;
+  font-size: 0.88em;
+  font-weight: 560;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: 0.7em;
+}
+/* Clear of the close button. */
+@media (max-width: 760px) {
+  .drafting .proof-scene {
+    margin-top: 36px;
+  }
+}

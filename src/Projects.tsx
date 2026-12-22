@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { Icon } from './Icon'
 import { ClassificationCover, ClassificationStories } from './ClassificationVisual'
+import { DraftingCover, DraftingStories } from './DraftingVisual'
 import { EvidenceCover, EvidenceStories } from './EvidenceVisual'
 import { StrataPoster, StrataStories } from './StrataVisual'
 import { ProjectDemo, type DemoId } from './ProjectDemo'
@@ -82,9 +83,12 @@ const all: Project[] = [
     client: 'Pacston',
     headline: 'One message can contain several questions.',
     story:
-      'I built a service that separates questions, retrieves approved guidance and case details, then drafts a reply for staff to review. I evaluated each topic separately to see which questions the model missed.',
-    tools: ['LLMs', 'Retrieval', 'F1 evaluation'],
-    demo: 'drafting',
+      'Staff answered client messages by hand, though many asked things the firm already had approved answers for. I was the main developer of a service that splits each message into questions, drafts replies from approved answers and the client’s own form, and leaves the rest to staff. I also built the tools that score it against labeled messages.',
+    tools: ['FastAPI', 'Claude', 'Agent Skills', 'MySQL', 'AWS'],
+    facts: [
+      ['Role', 'Main developer'],
+      ['Period', 'Apr – Oct 2026'],
+    ],
   },
   {
     id: 'classification',
@@ -190,6 +194,7 @@ function prepareScreens({ currentTarget }: React.SyntheticEvent<HTMLAnchorElemen
 function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.demo) return <ProjectDemo id={p.demo} full={full} />
   if (p.id === 'evidence') return full ? <EvidenceStories /> : <EvidenceCover />
+  if (p.id === 'drafting') return full ? <DraftingStories /> : <DraftingCover />
   if (p.id === 'classification') return full ? <ClassificationStories /> : <ClassificationCover />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataPoster />
   if (p.screens)

@@ -7,6 +7,7 @@ import './index.css'
 import './demo.css'
 import './evidence.css'
 import './classification.css'
+import './drafting.css'
 import './scene.css'
 
 const base = import.meta.env.BASE_URL

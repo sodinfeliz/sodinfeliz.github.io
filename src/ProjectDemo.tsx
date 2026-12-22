@@ -1,50 +1,6 @@
 import { useState } from 'react'
-import { Icon } from './Icon'
 
 // Synthetic examples only. No client documents or training results are included.
-const questions = [
-  {
-    topic: 'Receipt',
-    question: 'Did you get my file?',
-    source: 'Upload log',
-    detail: 'Design.pdf received May 12',
-    reply: 'We received Design.pdf on May 12.',
-  },
-  {
-    topic: 'Next step',
-    question: 'What happens next?',
-    source: 'Review guide',
-    detail: 'Staff review before follow-up',
-    reply: 'Our team will review it and let you know if anything is missing.',
-  },
-]
-function Draft({ index }: { index: number }) {
-  const active = questions[index]
-  return (
-    <div className="draft-scene">
-      <div className="incoming">
-        {questions.map((q, i) => (
-          <span key={q.topic} data-hit={index === i}>
-            {q.question}{' '}
-          </span>
-        ))}
-      </div>
-      <div className="reference">
-        <Icon name="document" />
-        <div>
-          <b>{active.source}</b>
-          <br />
-          {active.detail}
-        </div>
-      </div>
-      <div className="outgoing">
-        <b>Draft reply</b>
-        {active.reply}
-      </div>
-    </div>
-  )
-}
-
 const answers = [
   {
     label: 'Name',
@@ -156,12 +112,6 @@ function Report({ index }: { index: number }) {
   )
 }
 const demos = {
-  drafting: {
-    Component: Draft,
-    options: questions.map((q) => q.topic),
-    label: 'Select a question',
-    initial: 0,
-  },
   precheck: {
     Component: Precheck,
     options: answers.map((answer) => answer.label),
