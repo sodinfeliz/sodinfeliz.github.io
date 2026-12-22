@@ -296,34 +296,124 @@
 }
 .proof-process {
   --glide: 0.7s cubic-bezier(0.4, 0, 0.15, 1);
+  --turn: 0s;
+  --wait: 0s;
+}
+/* Straight from the scan, the values wait for the page to turn. */
+.proof-process[data-from='scan'] {
+  --wait: 0.6s;
+}
+/* Reading comes first: the page turns once the words have voted on its angle. */
+.proof-process[data-stage='read'] {
+  --turn: 2.1s;
 }
 .proof-process .proof-letter {
+  translate: 3.6em 0;
   transition:
-    transform var(--glide),
-    filter 0.5s;
+    translate var(--glide),
+    rotate var(--glide) var(--turn),
+    scale var(--glide) var(--turn),
+    filter 0.5s var(--turn);
 }
 .proof-process[data-stage='scan'] .proof-letter {
-  transform: rotate(-90deg);
+  translate: 0 0;
+  rotate: -90deg;
+  scale: 0.78;
   filter: sepia(0.18) contrast(0.86) brightness(0.9);
+  animation: proof-shrink 0.8s 0.5s cubic-bezier(0.4, 0, 0.15, 1) backwards;
 }
+@keyframes proof-shrink {
+  from {
+    scale: 1;
+  }
+}
+
+/* Scan: the page shrinks inside the outline of its original size. */
+.proof-original,
+.proof-size {
+  position: absolute;
+  font-size: 0.72em;
+  font-weight: 550;
+  color: #d8ebe6;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.proof-original {
+  /* The letter on its side, 18 by 15.6 em in the scene. */
+  left: 4.58em;
+  top: 2.22em;
+  width: 25em;
+  height: 21.67em;
+  padding: 0.35em 0.7em;
+  border: 1.5px dashed #cfe9e27a;
+  border-radius: 0.5em;
+}
+.proof-size {
+  left: 7.33em;
+  top: 21.75em;
+  width: 19.5em;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  white-space: nowrap;
+  color: var(--mint);
+}
+.proof-size:before,
+.proof-size:after {
+  content: '';
+  flex: 1;
+  height: 0.7em;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
+  border-left: 1.5px solid;
+}
+.proof-size:after {
+  border-left: 0;
+  border-right: 1.5px solid;
+}
+.proof-process[data-stage='scan'] .proof-original {
+  opacity: 1;
+  transition: opacity 0.4s 0.5s;
+}
+.proof-process[data-stage='scan'] .proof-size {
+  opacity: 1;
+  transition: opacity 0.4s 1.2s;
+}
+
+/* Read: words, then the unclear mark, then the angle. */
 .proof-process[data-stage='read'] .proof-word {
   background: #3b9b8c1c;
   outline-color: #3b9b8c;
+  transition-delay: calc(0.5s + var(--i) * 0.03s);
 }
-.proof-process:is([data-stage='extract'], [data-stage='match']) .proof-letter {
-  transform: translateX(3.6em);
+.proof-sign svg {
+  border-radius: 0.2em;
+  outline: 1.5px dashed transparent;
+  outline-offset: 0.1em;
+  transition:
+    opacity 0.3s,
+    outline-color 0.3s;
 }
-.proof-process[data-stage='extract'] .proof-answer {
-  background: #aff5d23d;
-  outline-color: #5db893;
+.proof-process[data-stage='read'] .proof-sign svg {
+  opacity: 0.4;
+  outline-color: #b9632f;
+  transition-delay: 1.4s;
 }
-.proof-process[data-stage='match'] .proof-answer {
-  color: #074330;
-  background: #aff5d2;
-  outline-color: #138961;
+
+.proof-ask {
+  position: absolute;
+  left: 0.1em;
+  top: 5.4em;
+  font-size: 0.76em;
+  font-weight: 550;
+  color: #d8ebe6;
+  opacity: 0;
+  transition: opacity 0.2s;
 }
-/* The answers wait behind the letter and slide out as it moves aside. */
-.proof-values {
+.proof-process[data-stage='extract'] .proof-ask {
+  opacity: 1;
+  transition: opacity 0.3s 0.35s;
+}
+.proof-slots {
   position: absolute;
   left: 0;
   top: 6.25em;
@@ -333,10 +423,9 @@
   width: 7.84em;
   font-size: 0.88em;
 }
-.proof-values div {
+.proof-slot {
+  position: relative;
   height: 3.24em;
-  padding: 0 0.8em;
-  align-content: center;
   font-weight: 550;
   line-height: 1.3;
   white-space: nowrap;
@@ -344,24 +433,109 @@
   border: 1px solid #88e0b5;
   border-radius: 0.75em;
   box-shadow: 0 0.7em 1.6em #12282555;
-  /* Hidden once tucked away, or the turning letter uncovers them. */
-  visibility: hidden;
-  transform: translateX(5.7em);
+  opacity: 0;
+  translate: -0.6em 0;
   pointer-events: none;
   transition:
-    transform var(--glide),
-    visibility 0s var(--hide-after, 0.7s),
+    opacity 0.2s,
+    translate 0.4s var(--ease),
     background 0.2s,
-    color 0.2s;
+    border-color 0.3s;
 }
-.proof-values small {
+.proof-process:not([data-stage='scan']) .proof-slot {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.3s var(--in),
+    translate 0.4s var(--ease) var(--in),
+    background 0.2s,
+    border-color 0.3s;
+  --in: calc(0.4s + var(--k) * 0.08s);
+}
+.proof-process[data-stage='read'] .proof-slot {
+  --in: calc(1.05s + var(--k) * 0.45s);
+}
+.proof-process:is([data-stage='extract'], [data-stage='match']) .proof-slot {
+  pointer-events: auto;
+}
+.proof-process[data-stage='extract'] .proof-slot {
+  border-color: #88e0b57a;
+}
+.proof-slot small {
   color: var(--mint);
 }
-.proof-process:is([data-stage='extract'], [data-stage='match']) .proof-values div {
-  --hide-after: 0s;
-  visibility: visible;
-  transform: none;
-  pointer-events: auto;
+.proof-check,
+.proof-field {
+  position: absolute;
+  inset: 0;
+  padding: 0 0.8em;
+  align-content: center;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.proof-process[data-stage='read'] .proof-check,
+.proof-process:is([data-stage='extract'], [data-stage='match']) .proof-field {
+  opacity: 1;
+}
+/* An empty line until the value arrives. */
+.proof-field i {
+  position: absolute;
+  left: 0.8em;
+  right: 0.8em;
+  bottom: 0.75em;
+  border-bottom: 1.5px dashed #a9c4bf80;
+  transition: opacity 0.2s;
+}
+.proof-field b {
+  display: inline-block;
+  font-weight: inherit;
+  padding: 0 0.15em;
+  margin: 0 -0.15em;
+  border-radius: 0.2em;
+  opacity: 0;
+}
+.proof-process[data-stage='match'] .proof-field i {
+  opacity: 0;
+  transition-delay: calc(var(--wait) + 0.5s + var(--k) * 0.35s);
+}
+.proof-process[data-stage='match'] .proof-field b {
+  opacity: 1;
+  animation: proof-fill 0.75s calc(var(--wait) + 0.15s + var(--k) * 0.35s) cubic-bezier(0.5, 0, 0.15, 1) backwards;
+}
+.proof-slot:nth-child(1) {
+  --dy: 1.68em;
+}
+.proof-slot:nth-child(2) {
+  --dy: -0.32em;
+}
+.proof-slot:nth-child(3) {
+  --dy: -2.36em;
+}
+/* Each value leaves its words in the letter and lands in its field. */
+@keyframes proof-fill {
+  from {
+    opacity: 0;
+    translate: 10.05em var(--dy);
+    color: #074330;
+    background: #aff5d2;
+  }
+  8% {
+    opacity: 1;
+  }
+  70% {
+    color: #074330;
+    background: #aff5d2;
+  }
+}
+.proof-process[data-stage='extract'] .proof-answer {
+  background: #aff5d23d;
+  outline-color: #5db893;
+  transition-delay: calc(0.5s + var(--k) * 0.12s);
+}
+.proof-process[data-stage='match'] .proof-answer {
+  color: #074330;
+  background: #aff5d2;
+  outline-color: #138961;
 }
 .proof-links {
   position: absolute;
@@ -374,22 +548,21 @@
 }
 .proof-links path {
   stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  stroke-dashoffset: -1;
   opacity: 0;
 }
 .proof-process[data-stage='match'] .proof-links path {
   stroke-dashoffset: 0;
   opacity: 1;
   transition:
-    stroke-dashoffset 0.5s var(--ease),
+    stroke-dashoffset 0.6s calc(var(--wait) + 0.25s + var(--k) * 0.35s) var(--ease),
     opacity 0.2s;
 }
-/* Pointing at an answer lights it on both sides and quiets the other two. */
-.proof-process[data-hover='true'] .proof-values div[data-hit='true'] {
+.proof-process[data-hover='true'] .proof-slot[data-hit='true'] {
   color: #07312a;
   background: var(--mint);
 }
-.proof-values div[data-hit='true'] small {
+.proof-process[data-hover='true'] .proof-slot[data-hit='true'] small {
   color: #1c5a4b;
 }
 .proof-process[data-hover='true'][data-stage] .proof-answer[data-hit='false'] {
@@ -410,22 +583,85 @@
   grid-row: 1 / 3;
   height: 23.5em;
 }
-.proof-review .proof-letter {
+.proof-review .proof-passport {
   left: 0;
-  top: 0;
-  height: 20em;
-  transform: rotate(-2.2deg);
+  top: 2em;
+  font-size: 0.86em;
 }
-.proof-under {
-  left: 0.8em;
-  top: 0.5em;
-  width: 15.6em;
-  height: 20em;
-  background: #d9e1d6;
-  transform: rotate(2.6deg);
+.proof-review .proof-birth {
+  left: 1.7em;
+  top: 0.2em;
+}
+.proof-review .proof-letter {
+  left: 1.2em;
+  top: 0;
+  height: 19em;
+}
+.proof-review .proof-under {
+  left: 1.6em;
+  top: 0.4em;
+  height: 18.6em;
+  background: #aebdb2;
+  filter: brightness(0.62);
+  transform: translate(1.9em, 0.3em) rotate(8deg);
+}
+.proof-review .proof-paper[data-depth] {
+  transition:
+    transform 0.65s cubic-bezier(0.4, 0, 0.15, 1),
+    filter 0.5s;
+}
+.proof-review .proof-paper[data-depth='0'] {
+  z-index: 3;
+  transform: rotate(-2deg);
+}
+.proof-review .proof-paper[data-depth='1'] {
+  z-index: 2;
+  transform: translate(1.5em, 0.2em) rotate(3.5deg) scale(0.97);
+  filter: brightness(0.78);
+}
+.proof-review .proof-paper[data-depth='2'] {
+  z-index: 1;
+  transform: translate(0.3em, 0.4em) rotate(-6deg) scale(0.95);
+  filter: brightness(0.66);
+}
+/* The document is drawn out of the stack, then laid on top. */
+.proof-review[data-moved='true'] .proof-paper[data-depth='0'] {
+  animation: proof-draw 0.65s;
+}
+@keyframes proof-draw {
+  0% {
+    z-index: 1;
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  45% {
+    z-index: 1;
+    translate: 6.5em -0.3em;
+  }
+  46% {
+    z-index: 3;
+    translate: 6.5em -0.3em;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.15, 1);
+  }
+  100% {
+    z-index: 3;
+    translate: 0 0;
+  }
+}
+.proof-review :is(.proof-hit, .proof-answer) {
+  color: inherit;
+  background: transparent;
+  outline-color: transparent;
+}
+.proof-review [data-depth='0'] :is(.proof-hit, .proof-answer[data-hit='true']) {
+  color: #074330;
+  background: #aff5d2;
+  outline-color: #138961;
+  transition-delay: 0.45s;
 }
 .proof-form {
   position: absolute;
+  z-index: 4;
   right: 0;
   bottom: -0.4em;
   width: 12.8em;
