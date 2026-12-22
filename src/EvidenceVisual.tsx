@@ -3,45 +3,6 @@ import { Icon } from './Icon'
 import { useCarousel } from './useCarousel'
 
 // Synthetic examples only. No client documents are included.
-export function EvidenceCover() {
-  return (
-    <div className="cover demo evidence">
-      <div className="sample" aria-hidden="true">
-        <div className="sample-stage">
-          <div className="source-scene">
-            <div className="record">
-              <div className="stationery">
-                <i />
-                Northline
-              </div>
-              <div className="record-title">Employment record</div>
-              <div className="record-row">
-                <span>Name</span>
-                <b>Alex Chen</b>
-              </div>
-              <div className="record-row">
-                <span>Role</span>
-                <b data-hit="true">Data analyst</b>
-              </div>
-              <div className="record-row">
-                <span>Start date</span>
-                <b>12 May 2022</b>
-              </div>
-            </div>
-            <div className="extracted">
-              <span>
-                Role
-                <Icon name="check" />
-              </span>
-              <b>Data analyst</b>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function Options({
   label,
   options,
@@ -80,7 +41,7 @@ const placeIn = (index: number, count: number) => (i: number): Place => ({
   'data-depth': (i - index + count) % count,
   'aria-hidden': i !== index,
 })
-function Passport({ place }: { place: Place }) {
+function Passport({ place, children }: { place?: Place; children?: ReactNode }) {
   return (
     <div className="proof-paper proof-passport" {...place}>
       <div className="proof-heading">
@@ -122,10 +83,19 @@ function Passport({ place }: { place: Place }) {
         <br />
         {'X0000000<0UTO9403080X3106140'.padEnd(35, '<')}
       </div>
+      {children}
     </div>
   )
 }
-function Birth({ place, hit }: { place: Place; hit: 'name' | 'date' }) {
+function Birth({
+  place,
+  hit,
+  children,
+}: {
+  place?: Place
+  hit: 'name' | 'date'
+  children?: ReactNode
+}) {
   return (
     <div className="proof-paper proof-birth" {...place}>
       <strong>Birth certificate</strong>
@@ -145,6 +115,26 @@ function Birth({ place, hit }: { place: Place; hit: 'name' | 'date' }) {
         <small>Mother</small>
         Robin Chen
       </div>
+      {children}
+    </div>
+  )
+}
+function Diploma({ place, hit }: { place?: Place; hit: 'name' | 'degree' }) {
+  return (
+    <div className="proof-paper proof-diploma" {...place}>
+      <strong>Harbor University</strong>
+      <small>This certifies that</small>
+      <div>{hit === 'name' ? mark('Alex Chen') : 'Alex Chen'}</div>
+      <small>has been awarded the degree of</small>
+      {hit === 'degree' ? mark('Bachelor of Science') : 'Bachelor of Science'} in Statistics
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="#266a62" />
+        <circle cx="20" cy="20" r="12.5" fill="none" stroke="#fffcf0" strokeWidth="1.2" />
+        <path
+          d="m20 12 2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"
+          fill="#fffcf0"
+        />
+      </svg>
     </div>
   )
 }
@@ -158,21 +148,7 @@ function Documents() {
       <div className="proof-scene">
         <Passport place={place(0)} />
         <Birth place={place(1)} hit="name" />
-        <div className="proof-paper proof-diploma" {...place(2)}>
-          <strong>Harbor University</strong>
-          <small>This certifies that</small>
-          <div>{mark('Alex Chen')}</div>
-          <small>has been awarded the degree of</small>
-          Bachelor of Science in Statistics
-          <svg viewBox="0 0 40 40" aria-hidden="true">
-            <circle cx="20" cy="20" r="17" fill="#266a62" />
-            <circle cx="20" cy="20" r="12.5" fill="none" stroke="#fffcf0" strokeWidth="1.2" />
-            <path
-              d="m20 12 2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"
-              fill="#fffcf0"
-            />
-          </svg>
-        </div>
+        <Diploma place={place(2)} hit="name" />
       </div>
       <Options label="Choose a document" options={types} index={index} select={select} />
       <Note title="Nine document types">Each type has its own detector.</Note>
@@ -197,7 +173,7 @@ function Words({ from, children }: { from: number; children: string }) {
     </span>
   ))
 }
-function Letter({ hit, place }: { hit?: number; place?: Place }) {
+function Letter({ hit, place, children }: { hit?: number; place?: Place; children?: ReactNode }) {
   const answer = (i: number, from: number) => (
     <span className="proof-answer" data-hit={i === hit} style={order('--k', i)}>
       <Words from={from}>{answers[i][1]}</Words>
@@ -228,6 +204,61 @@ function Letter({ hit, place }: { hit?: number; place?: Place }) {
         <small>
           <Words from={18}>HR manager</Words>
         </small>
+      </div>
+      {children}
+    </div>
+  )
+}
+
+const tag = (text: string) => (
+  <span className="proof-tag">
+    {text}
+    <Icon name="check" />
+  </span>
+)
+// Left, top, width and height of the outlines that carry the wall on behind the text.
+const outlines = [
+  [-14.6, -2.5, 14.7, 10.2],
+  [-30.2, -2.5, 14.7, 10.2],
+  [-10.2, 8.6, 10.9, 14],
+  [-22, 8.6, 10.9, 14],
+  [-35.5, 8.6, 12.6, 11],
+  [-14.6, -13.6, 14.7, 10.2],
+]
+export function EvidenceCover() {
+  return (
+    <div className="cover demo evidence" aria-hidden="true">
+      <div className="proof-wall">
+        {outlines.map(([left, top, width, height]) => (
+          <i
+            key={left + ' ' + top}
+            style={{
+              left: left + 'em',
+              top: top + 'em',
+              width: width + 'em',
+              height: height + 'em',
+            }}
+          />
+        ))}
+        <Passport>{tag('Name')}</Passport>
+        <Diploma hit="degree" />
+        <Letter hit={1}>{tag('Job title')}</Letter>
+        <Birth hit="date">{tag('Date of birth')}</Birth>
+        <div className="proof-paper proof-stub">
+          <div className="proof-brand">
+            <i />
+            Northline
+          </div>
+          <strong>Pay stub</strong>
+          <div>
+            <span>Employee</span>
+            Alex Chen
+          </div>
+          <div>
+            <span>Employer</span>
+            {mark('Northline')}
+          </div>
+        </div>
       </div>
     </div>
   )

@@ -11,6 +11,7 @@ type Project = {
   lang?: string
   client: string
   headline: string
+  intro?: string
   story: string
   tools: string[]
   facts?: [string, string][]
@@ -25,6 +26,8 @@ const all: Project[] = [
     title: 'Document verification',
     client: 'Pacston',
     headline: 'A click takes reviewers back to the evidence.',
+    intro:
+      'A service that finds each questionnaire answer in an applicant’s documents and marks where it sits on the page, so reviewers can check it in one click.',
     story:
       'I led a team of five building a service that finds each questionnaire answer in an applicant’s supporting documents and returns where it sits on the page. An LLM picks the value, OCR locates it, and reviewers click a field to see the matching box in the source. I built the shared OCR and rotation pipeline, the step that ties each answer to its box, and detectors for travel documents, birth certificates, pay stubs, employment letters and diplomas.',
     tools: ['OCR', 'Document AI', 'LLMs', 'FastAPI', 'AWS'],
@@ -347,7 +350,7 @@ export function Projects() {
               <div className="feature-copy">
                 <small>{p.client}</small>
                 <h2>{p.title}</h2>
-                <p>{p.headline}</p>
+                <p>{p.intro ?? p.headline}</p>
                 <div className="inline">
                   View project <Icon name="arrow" />
                 </div>

@@ -71,110 +71,16 @@
   background: var(--mint);
   color: #0a2120;
 }
-.source-scene,
 .draft-scene {
   position: relative;
   width: 100%;
   height: 64cqw;
 }
-.record {
-  position: absolute;
-  left: 13%;
-  top: 3%;
-  width: 57%;
-  padding: 4.5cqw;
-  border-radius: 1.2cqw;
-  color: #263d3e;
-  background: #fcf9ed;
-  box-shadow: 0 2cqw 6cqw #011a2160;
-  transform: rotate(-7deg);
-}
-.record:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  transform: rotate(5deg) translate(3%, 1%);
-  z-index: -1;
-  background: #e2e7db;
-  border-radius: inherit;
-}
-.record:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #fffdf3;
-  z-index: -1;
-  border-radius: inherit;
-}
-.stationery,
-.extracted span,
 .reference,
 .series {
   display: flex;
   align-items: center;
   gap: 1.5cqw;
-}
-.stationery {
-  font-size: 0.8em;
-  font-weight: 700;
-  color: #235454;
-}
-.stationery i {
-  width: 4cqw;
-  height: 4cqw;
-  background: repeating-linear-gradient(115deg, #266a62 0 0.85cqw, transparent 0.85cqw 1.4cqw);
-}
-.record-title {
-  font:
-    600 1.12em/1.25 'Space Grotesk',
-    sans-serif;
-  letter-spacing: -0.04em;
-  margin: 4.5cqw 0 2.5cqw;
-}
-.record-row {
-  border-top: 1px solid #cdd6ce;
-  padding: 1.6cqw 0;
-  font-size: 0.91em;
-}
-.record-row span {
-  display: block;
-  font-size: 0.75em;
-  color: #476667;
-}
-.record-row b {
-  font-weight: 550;
-  padding: 0 0.5cqw;
-  margin-left: -0.5cqw;
-  border-radius: 0.38cqw;
-}
-.record-row [data-hit='true'] {
-  background: #aff5d2;
-  outline: 1px solid #138961;
-  color: #074330;
-}
-.extracted {
-  position: absolute;
-  right: 7%;
-  top: 45%;
-  background: #0a2728;
-  padding: 2.4cqw 3.4cqw;
-  border: 1px solid #88e0b5;
-  border-radius: 2.4cqw;
-  box-shadow: 0 2cqw 4cqw #12282540;
-  min-width: 31%;
-}
-.extracted span {
-  justify-content: space-between;
-  color: var(--mint);
-  font-size: 0.86em;
-  margin-bottom: 0.65cqw;
-}
-.extracted svg {
-  width: 4cqw;
-  height: 4cqw;
-}
-.extracted b {
-  font-weight: 550;
 }
 .draft-scene {
   display: flex;

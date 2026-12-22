@@ -8,7 +8,8 @@
   color: #f6fffe;
   touch-action: pan-y pinch-zoom;
 }
-.evidence-stories small {
+.evidence-stories small,
+.proof-wall small {
   display: block;
   margin: 0;
   font-size: 0.72em;
@@ -714,6 +715,123 @@
 }
 .proof-form [aria-pressed='true'] svg {
   opacity: 1;
+}
+/* The entry: documents laid out as a slanted wall that runs off the card. */
+.proof-wall {
+  position: absolute;
+  inset: 0;
+  font-size: 4.4cqw;
+  line-height: 1.4;
+  transform: rotate(-8deg);
+  transition: transform 0.8s var(--ease);
+}
+.featured .proof-wall {
+  left: 49cqw;
+  font-size: max(1.505cqw, 14px);
+}
+.gallery a:is(:hover, :focus-visible) .proof-wall {
+  scale: none;
+  transform: rotate(-8deg) translateX(-1em);
+}
+.proof-wall > i {
+  position: absolute;
+  border: 1px solid #a9e6d12e;
+  border-radius: 0.35em;
+  background: linear-gradient(115deg, #a9e6d10d, #a9e6d103);
+}
+.proof-wall > i:before,
+.proof-wall > i:after {
+  content: '';
+  position: absolute;
+  left: 10%;
+}
+.proof-wall > i:before {
+  right: 38%;
+  top: 16%;
+  height: 0.5em;
+  border-radius: 1em;
+  background: #a9e6d114;
+}
+.proof-wall > i:after {
+  right: 18%;
+  top: 34%;
+  height: 42%;
+  background: repeating-linear-gradient(#a9e6d116 0 1px, transparent 1px 1.7em);
+}
+.proof-wall .proof-paper {
+  font-size: 0.7em;
+}
+.proof-wall .proof-passport {
+  left: 1.4em;
+  top: -3.6em;
+}
+.proof-wall .proof-diploma {
+  left: 23.6em;
+  top: -3.6em;
+}
+.proof-wall .proof-letter {
+  left: 2.4em;
+  top: 11.6em;
+  height: 20em;
+}
+.proof-wall .proof-birth {
+  left: 19.2em;
+  top: 11.6em;
+}
+.proof-stub {
+  left: 35em;
+  top: 11.6em;
+  width: 18em;
+  height: 16em;
+  padding: 1.5em;
+}
+.proof-stub strong {
+  margin: 0.9em 0 0.5em;
+}
+.proof-stub > div:not(.proof-brand) {
+  display: flex;
+  gap: 1.1em;
+  padding: 0.55em 0;
+  border-top: 1px solid #cdd6ce;
+  font-size: 0.86em;
+  font-weight: 560;
+}
+.proof-tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.35em 0.75em;
+  font-size: 0.8em;
+  font-weight: 550;
+  white-space: nowrap;
+  color: var(--mint);
+  background: #0a2728;
+  border: 1px solid #88e0b5;
+  border-radius: 0.8em;
+  box-shadow: 0 0.7em 1.6em #12282566;
+}
+.proof-tag svg {
+  width: 1em;
+  height: 1em;
+}
+.proof-passport .proof-tag {
+  left: 16.6em;
+  top: 12em;
+}
+.proof-letter .proof-tag {
+  left: 11.5em;
+  top: 6.9em;
+}
+.proof-birth .proof-tag {
+  left: 9.5em;
+  top: 5.2em;
+}
+@media (max-width: 760px) {
+  .featured .proof-wall {
+    left: 0;
+    font-size: 3.4cqw;
+  }
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .case .evidence-stories {
