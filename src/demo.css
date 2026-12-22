@@ -20,6 +20,9 @@
 .tao {
   background: radial-gradient(ellipse at 12% 100%, #5f4f92, #241f3d 82%);
 }
+.palms {
+  background: radial-gradient(ellipse at 80% 6%, #5d7040, #1f2917 78%);
+}
 .sample-options {
   display: flex;
   background: #07121899;

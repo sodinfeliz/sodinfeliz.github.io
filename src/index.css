@@ -1011,8 +1011,7 @@ html:has(dialog[open]) {
   height: 70%;
   top: 18%;
 }
-.case .tracking video,
-.case .palms img {
+.case .tracking video {
   object-fit: contain;
   background: #080d0f;
 }

@@ -4,6 +4,7 @@ import { ClassificationCover, ClassificationStories } from './ClassificationVisu
 import { DraftingCover, DraftingStories } from './DraftingVisual'
 import { EvidenceCover, EvidenceStories } from './EvidenceVisual'
 import { StrataCover, StrataStories } from './StrataVisual'
+import { PalmsCover, PalmsStories } from './PalmsVisual'
 import { PrecheckCover, PrecheckStories } from './PrecheckVisual'
 import { QualityCover, QualityStories } from './QualityVisual'
 import { TaoCover, TaoStories } from './TaoVisual'
@@ -57,9 +58,12 @@ const all: Project[] = [
     client: 'GEOSAT',
     headline: 'Mapping oil palms in about 95% less labeling time.',
     story:
-      'I worked on a pipeline that splits aerial imagery into tiles, merges overlapping predictions and converts each palm crown to a point on a map. Reviewers could correct the predictions instead of marking every tree by hand.',
-    tools: ['DeepLabv3+', 'Segmentation', 'GIS'],
-    alt: 'Aerial view of individually marked oil palm crowns',
+      'Counting oil palms meant marking every tree by hand across whole plantation surveys. I trained a segmentation model that finds the crowns, and built the pipeline around it: it cuts the imagery into tiles, merges the overlapping predictions and turns each crown into a point on the map. Reviewers correct those points instead of placing them. It grew out of my master’s thesis, which I wrote with GEOSAT’s drone surveys.',
+    tools: ['PyTorch', 'DeepLabv3+', 'OpenCV', 'GDAL'],
+    facts: [
+      ['Role', 'Contributor'],
+      ['Period', 'Oct 2019 – Apr 2020'],
+    ],
   },
   {
     id: 'unfurl',
@@ -200,6 +204,7 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.id === 'precheck') return full ? <PrecheckStories /> : <PrecheckCover />
   if (p.id === 'quality') return full ? <QualityStories /> : <QualityCover />
   if (p.id === 'classification') return full ? <ClassificationStories /> : <ClassificationCover />
+  if (p.id === 'palms') return full ? <PalmsStories /> : <PalmsCover />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataCover />
   if (p.screens)
     return (

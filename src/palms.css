@@ -1,0 +1,416 @@
+/* Oil palm detection */
+.palms {
+  --sun: #ffd84d;
+  --ink: #141c0e;
+}
+
+/* The cover is 25em wide. One tile of the survey is read, and the rest follow on hover. */
+.demo.palms {
+  background: radial-gradient(ellipse at 74% 0%, #39482a, #151c0e 80%);
+}
+.palms-wall {
+  position: absolute;
+  inset: 0;
+  font-size: 4cqw;
+  line-height: 1.3;
+}
+.palms-wall > div {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  rotate: -5deg;
+}
+.palms-lot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  overflow: hidden;
+  border-radius: 0.95em;
+  background: var(--ink);
+  box-shadow: 0 0.55em 1.3em #0a1005a6;
+}
+/* Both pictures cover the whole wall, and each tile shows its own part. */
+.palms-lot::before,
+.palms-read::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/work/palms-survey.webp') calc(-15.9em - var(--x)) calc(-14.04em - var(--y)) /
+    33.3em auto no-repeat;
+}
+.palms-read::before {
+  background-image: url('/work/palms-cutouts.webp');
+}
+.palms-lot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px #f0fbd52e,
+    inset 0 1px 0 #f6ffe04d;
+}
+.palms-read {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 40% 20%, #212d16, #131a0c);
+  opacity: 0;
+  transition: opacity 0.45s var(--delay);
+}
+.palms-read i {
+  position: absolute;
+  width: 0.6em;
+  height: 0.6em;
+  margin: -0.3em;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow:
+    0 0 0 0.15em #1a2310,
+    0 0 0.9em #ffd84d73;
+  scale: 0;
+  transition: scale 0.4s var(--ease) calc(var(--delay) + 0.12s);
+}
+.palms-lot:first-child {
+  z-index: 1;
+  box-shadow: 0 0.9em 2.4em #080d04cc;
+}
+.palms-lot:first-child::after {
+  border: 0.15em solid #ffbe98;
+  box-shadow: none;
+}
+.palms-lot:first-child .palms-read {
+  bottom: 2.61em;
+}
+.palms-lot:first-child .palms-read,
+.gallery a:is(:hover, :focus-visible) .palms-read {
+  opacity: 1;
+}
+.palms-lot:first-child i,
+.gallery a:is(:hover, :focus-visible) .palms-read i {
+  scale: 1;
+}
+.palms-total {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2.61em;
+  padding: 0 1.1em 0.1em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #ffbe9833;
+  background: var(--ink);
+  color: #dbe5c8;
+  font-weight: 560;
+}
+.palms-total b {
+  color: #fff;
+  font: 600 1.95em/1 'Space Grotesk';
+  letter-spacing: -0.03em;
+}
+
+/* The slides. The photo is 24.6em wide on the first one, like the scene. */
+.palms .proof-note span {
+  color: #d5dec3;
+}
+.palms-tile,
+.palms-plate {
+  background: url('/work/palms-field.webp') no-repeat;
+}
+.palms-plate {
+  border-radius: 0.9em;
+  box-shadow:
+    0 1em 3em #0a120680,
+    0 0 0 1px #e9f3cf26;
+}
+.palms-plate svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  fill: none;
+}
+
+/* 1. Six tiles lie on each other's edges, move apart, then come back together. */
+.palms-survey {
+  --high: 16.87em;
+  --top: calc((19.2em - var(--high)) / 2);
+}
+.palms-survey::before,
+.palms-merged {
+  content: '';
+  position: absolute;
+  inset: var(--top) 0 auto;
+  height: var(--high);
+  border-radius: 0.9em;
+  transition: opacity 0.5s;
+}
+.palms-survey::before {
+  box-shadow: 0 1em 3em #0a120680;
+}
+.palms-survey[data-step='1']::before {
+  opacity: 0;
+}
+.palms-tile {
+  position: absolute;
+  left: 0;
+  top: var(--top);
+  width: 9.12em;
+  height: 9.12em;
+  background-size: 24.6em auto;
+  background-position: calc(var(--column) * -7.75em) calc(var(--row) * -7.75em);
+  transform-origin: 0 0;
+  translate: calc(var(--column) * 7.75em) calc(var(--row) * 7.75em);
+  overflow: hidden;
+  transition:
+    translate 0.8s var(--ease),
+    scale 0.8s var(--ease),
+    border-radius 0.5s,
+    box-shadow 0.5s;
+}
+.palms-tile:nth-child(1) {
+  border-top-left-radius: 0.9em;
+}
+.palms-tile:nth-child(3) {
+  border-top-right-radius: 0.9em;
+}
+.palms-tile:nth-child(4) {
+  border-bottom-left-radius: 0.9em;
+}
+.palms-tile:nth-child(6) {
+  border-bottom-right-radius: 0.9em;
+}
+/* The strips that two tiles share. */
+.palms-tile::before,
+.palms-tile::after {
+  --strip: #ffd84d3d;
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.palms-tile::before {
+  background: linear-gradient(90deg, var(--strip) 15%, #0000 0 85%, var(--strip) 0);
+}
+.palms-tile:nth-child(3n + 1)::before {
+  background: linear-gradient(90deg, #0000 85%, var(--strip) 0);
+}
+.palms-tile:nth-child(3n)::before {
+  background: linear-gradient(90deg, var(--strip) 15%, #0000 0);
+}
+.palms-tile::after {
+  background: linear-gradient(#0000 85%, var(--strip) 0);
+}
+.palms-tile:nth-child(n + 4)::after {
+  background: linear-gradient(var(--strip) 15%, #0000 0);
+}
+.palms-survey u {
+  position: absolute;
+  left: 8.89em;
+  top: 5.43em;
+  width: 2.5em;
+  height: 2.5em;
+  margin: -1.25em;
+  border: 0.19em solid #fff;
+  border-radius: 50%;
+}
+.palms-tile u {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.palms-tile:nth-child(2) u {
+  left: 1.14em;
+}
+.palms-survey[data-step='1'] .palms-tile {
+  translate: calc(var(--column) * 8.516em) calc(var(--row) * 8.516em + 0.39em);
+  scale: 0.83;
+  border-radius: 0.6em;
+  box-shadow: 0 0.8em 2em #0a120680;
+}
+.palms-survey[data-step='1'] .palms-tile::before,
+.palms-survey[data-step='1'] .palms-tile::after,
+.palms-survey[data-step='1'] .palms-tile u {
+  opacity: 1;
+  transition-delay: 0.35s;
+}
+.palms-merged {
+  background: url('/work/palms-crowns.webp') 0 0 / 100% 100% #141c0e99;
+  opacity: 0;
+}
+.palms-survey[data-step='2'] .palms-merged {
+  opacity: 1;
+  transition-delay: 0.6s;
+}
+
+/* 2. A close-up, 150 of the photo's 455 units wide. */
+.palms-crowns {
+  background-size: 74.62em auto;
+  background-position: -7.216em -13.776em;
+}
+.palms-crowns svg > g,
+.palms-tag {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.palms-areas path {
+  stroke: #fff3b8;
+  stroke-width: 0.35;
+}
+.palms-crowns[data-step='1'] .palms-areas {
+  opacity: 1;
+}
+.palms-crowns[data-step='2'] .palms-areas {
+  opacity: 0.42;
+}
+.palms-crowns[data-step='2'] .palms-centers {
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+.palms-split {
+  stroke: #fff;
+  stroke-width: 0.55;
+  stroke-dasharray: 1.8 1.5;
+}
+.palms-point {
+  fill: var(--sun);
+  stroke: #1b2413;
+  stroke-width: 0.5;
+}
+.palms-tag,
+.palms-fix span {
+  padding: 0.3em 0.8em;
+  border: 1px solid #e9f3cf55;
+  border-radius: 2em;
+  background: #141c0eee;
+  font-size: 0.86em;
+  font-weight: 560;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.palms-tag {
+  position: absolute;
+  left: 15.07em;
+  top: 11.45em;
+  translate: -50%;
+}
+.palms-crowns[data-step='1'] .palms-tag {
+  opacity: 1;
+  transition-delay: 0.25s;
+}
+
+/* 3. The same field, marked by hand and then corrected. */
+.palms-review {
+  background-size: 28em 19.2em;
+  background-position: -0.492em 0;
+}
+.palms-todo {
+  stroke: #fff;
+  stroke-width: 1.1;
+  stroke-dasharray: 3 2.4;
+  opacity: 0.85;
+}
+.palms-review .palms-point {
+  stroke-width: 1.1;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.25s var(--delay, 0s),
+    scale 0.3s var(--ease) var(--delay, 0s);
+}
+.palms-review .palms-point[data-shown='false'] {
+  opacity: 0;
+  scale: 0.3;
+  transition-delay: 0s;
+}
+.palms-ring {
+  stroke: #fff;
+  stroke-width: 1.8;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.palms-ring[data-shown='true'] {
+  opacity: 1;
+}
+.palms-review[data-step='1'] .palms-ring[data-shown='true'] {
+  transition-delay: 0.6s;
+}
+.palms-ring[data-kind='missed'] {
+  stroke-dasharray: 4 3;
+}
+.palms-ring[data-kind='added'] {
+  stroke: var(--mint);
+}
+.palms-ring[data-kind='wrong'] {
+  stroke: #ff9a7a;
+}
+.palms-cursor {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+/* The button reaches down over the ring that its label names. */
+.palms-fix {
+  position: absolute;
+  left: var(--x);
+  top: calc(var(--y) + 0.95em);
+  translate: -50% -100%;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  height: 3.6em;
+  color: #fff;
+  font-size: 1em;
+  transition: opacity 0.3s 0.6s;
+}
+.palms-fix:disabled {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0s;
+}
+.palms-fix span {
+  box-shadow: 0 0.3em 1em #0a120699;
+}
+.palms-fix[data-kind='wrong'] span {
+  color: #ffc2ad;
+  border-color: #ff9a7a99;
+}
+@media (hover: hover) {
+  .palms-fix:hover span {
+    background: #2c3a1d;
+  }
+}
+.palms-count {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: -50% -50%;
+  padding: 0.5em 1.1em 0.55em;
+  border: 1px solid #e9f3cf40;
+  border-radius: 0.7em;
+  background: var(--ink);
+  box-shadow: 0 0.6em 1.6em #0a120699;
+  white-space: nowrap;
+}
+.palms-count b {
+  margin-right: 0.15em;
+  color: var(--sun);
+  font: 600 1.7em/1 'Space Grotesk';
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 760px) {
+  /* Clear of the close button. */
+  .palms .proof-scene {
+    margin-top: 36px;
+  }
+  /* Clear of the tabs. */
+  .palms-count {
+    top: auto;
+    bottom: 0.7em;
+    translate: -50%;
+  }
+}
