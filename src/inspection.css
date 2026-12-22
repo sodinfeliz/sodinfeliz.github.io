@@ -1,0 +1,707 @@
+/* iVIT AOI */
+.inspection {
+  --flag: #ff8d78;
+  --ok: #8ff0ae;
+  --ink: #12121a;
+  --panel: #12121ae6;
+  --slide: cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+/* The cover is 25em wide. On hover the colored light passes over the chip and finds a dry pin. */
+.demo.inspection::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 46%, #0000 48%, #0b0b14a6 112%);
+}
+.inspection-sweep {
+  --pass: 1.2s var(--slide);
+  position: absolute;
+  left: calc(50% - 16.5em);
+  top: calc(50% - 14.7em);
+  width: 33em;
+  height: 28.2em;
+  font-size: 4cqw;
+  rotate: -9deg;
+  transform-origin: 50% 14.7em;
+}
+.inspection-sweep img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.inspection-sweep img + img {
+  clip-path: inset(0 48.5% 0 0);
+  transition: clip-path var(--pass);
+}
+.inspection-sweep u {
+  position: absolute;
+  inset: 0 auto 0 51.5%;
+  width: 0.16em;
+  margin-left: -0.08em;
+  background: #fff;
+  box-shadow:
+    0 0 1.2em 0.3em #b9b4ffb0,
+    -1.6em 0 3em 1.2em #8a8cff4d;
+  transition: left var(--pass);
+}
+.inspection-sweep i {
+  position: absolute;
+  left: 18.84em;
+  top: 17.19em;
+  width: 2.52em;
+  height: 3.96em;
+  border: 0.2em solid var(--flag);
+  border-radius: 0.5em;
+  box-shadow: 0 0 1.6em 0.3em #ff8d7880;
+  opacity: 0;
+  scale: 1.5;
+  transition:
+    opacity 0.25s,
+    scale 0.4s;
+}
+.gallery a:is(:hover, :focus-visible) .inspection-sweep img + img {
+  clip-path: inset(0);
+}
+.gallery a:is(:hover, :focus-visible) .inspection-sweep u {
+  left: 102%;
+}
+.gallery a:is(:hover, :focus-visible) .inspection-sweep i {
+  opacity: 1;
+  scale: 1;
+  transition-delay: 0.55s;
+}
+
+/* The slides. */
+.case .inspection {
+  background:
+    radial-gradient(ellipse at 0% 0%, #7a2f38cc, #7a2f3800 62%),
+    radial-gradient(ellipse at 100% 100%, #2b3f9ccc, #2b3f9c00 66%), #15151f;
+}
+.inspection .proof-note span {
+  color: #d2d0de;
+}
+.evidence-stories.inspection::before {
+  border-color: #e8e6f52b;
+}
+.evidence-stories.inspection .story-controls button {
+  border-color: #e8e6f555;
+}
+.inspection [data-on] {
+  transition: opacity 0.4s;
+}
+.inspection [data-on='false'] {
+  opacity: 0;
+}
+.inspection .proof-scene svg {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.inspection-plate {
+  border-radius: 0.9em;
+  box-shadow:
+    0 1em 3em #08081280,
+    0 0 0 1px #e8e6f526;
+}
+.inspection-plate > :is(img, svg:not(.inspection-rig)) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.inspection-count {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 100%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.5em 1.1em 0.55em;
+  border: 1px solid #e8e6f540;
+  border-radius: 0.7em;
+  background: var(--ink);
+  box-shadow: 0 0.6em 1.6em #08081280;
+  color: #d2d0de;
+  white-space: nowrap;
+}
+.inspection-count b {
+  color: #fff;
+  font: 600 1.5em/1 'Space Grotesk';
+}
+.inspection ul {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #fff;
+}
+.inspection li {
+  --dot: var(--ok);
+}
+.inspection li[data-kind='known'] {
+  --dot: #fff;
+}
+.inspection li[data-kind='defect'] {
+  --dot: var(--flag);
+}
+.inspection li::before {
+  content: '';
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-right: 0.48em;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.inspection-dot {
+  fill: var(--ok);
+  transition:
+    translate 0.9s var(--slide),
+    fill 0.4s,
+    opacity 0.4s;
+}
+.inspection-dot[data-defect='true'] {
+  fill: var(--flag);
+}
+
+/* 1. The board, the machine's record, then the part that it points at. */
+.inspection-view {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.inspection-shot {
+  position: absolute;
+  inset: 0;
+  background: url('/work/inspection-photo.webp') 0 / 100% 100%;
+  transition: transform 0.9s var(--slide);
+}
+.inspection-hit {
+  position: absolute;
+  left: 8.1em;
+  top: 7.32em;
+  width: 8.4em;
+  height: 4.56em;
+  border: 0.17em solid var(--flag);
+  border-radius: 0.4em;
+  box-shadow: 0 0 0 30em #0a0a1499;
+  transition:
+    transform 0.9s var(--slide),
+    opacity 0.4s,
+    box-shadow 0.5s;
+}
+.inspection-record[data-step='0'] .inspection-hit {
+  opacity: 0;
+  box-shadow: 0 0 0 30em #0a0a1400;
+}
+.inspection-record[data-step='2'] :is(.inspection-shot, .inspection-hit) {
+  transform: scale(2.75);
+}
+.inspection-record[data-step='2'] .inspection-hit {
+  border-width: 0.07em;
+  border-radius: 0.16em;
+  box-shadow: 0 0 0 30em #0a0a1400;
+}
+.inspection-record dl {
+  position: absolute;
+  inset: auto 1.1em 1.1em;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 0;
+  padding: 0.85em 1.2em 0.95em;
+  border: 1px solid #e8e6f52b;
+  border-radius: 0.7em;
+  background: #12121aee;
+  transition:
+    opacity 0.35s,
+    translate 0.5s;
+}
+.inspection-record:not([data-step='1']) dl {
+  opacity: 0;
+  translate: 0 0.8em;
+}
+.inspection-record dt {
+  color: #aeabc0;
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+.inspection-record dd {
+  margin: 0;
+  color: #fff;
+  font: 500 1em/1.35 'Space Grotesk';
+  white-space: nowrap;
+}
+.inspection-record div:nth-child(2) > dd {
+  color: var(--flag);
+}
+
+/* 2. One part, and where each light stands. */
+.inspection-lights > img {
+  object-fit: cover;
+}
+.inspection-lights > img[data-on] {
+  transition-duration: 0.55s;
+}
+.inspection-rig {
+  position: absolute;
+  left: 1em;
+  bottom: 1em;
+  width: 8.2em;
+  padding: 0.5em 0.6em 0.3em;
+  border: 1px solid #e8e6f52b;
+  border-radius: 0.7em;
+  background: var(--panel);
+}
+.inspection-dome {
+  stroke: #ffffff38;
+  stroke-width: 1.2;
+}
+.inspection-floor {
+  stroke: #ffffff80;
+  stroke-width: 1.4;
+}
+.inspection-rig rect {
+  fill: #c9c6d6;
+}
+.inspection-rig g path {
+  stroke: var(--lamp);
+  stroke-width: 1.8;
+  stroke-dasharray: 3 3;
+}
+.inspection-rig g circle {
+  fill: var(--lamp);
+}
+.inspection-rig g[data-on='false'] {
+  opacity: 0.16;
+}
+
+/* 3. A map where parts that look alike sit together. */
+.inspection-map {
+  --here: var(--ok);
+}
+.inspection-map[data-step='1'] {
+  --here: var(--flag);
+}
+.inspection-map > img[data-on] {
+  transition-duration: 0.6s;
+}
+.inspection-map circle {
+  fill: #d9fff0cc;
+}
+.inspection-map path {
+  stroke: #ffffff8c;
+  stroke-width: 0.9;
+}
+.inspection-map .inspection-gap {
+  stroke: var(--here);
+  stroke-width: 1.8;
+  stroke-dasharray: 3.4 2.6;
+  stroke-linecap: butt;
+}
+.inspection-map small {
+  position: absolute;
+  top: 19.9em;
+  translate: -50%;
+  color: #fff;
+  font-size: 0.84em;
+  line-height: 1;
+  text-shadow: 0 0 0.5em #0a0a14;
+}
+.inspection-map > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.15em;
+  height: 1.15em;
+  margin: -0.575em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.14em var(--ink);
+  transition:
+    translate 0.8s var(--slide),
+    background 0.4s;
+}
+.inspection-map > .inspection-here {
+  background: var(--here);
+  box-shadow:
+    0 0 0 0.14em var(--ink),
+    0 0 0 0.5em color-mix(in srgb, var(--here) 32%, #0000),
+    0 0 1.6em 0.3em var(--here);
+}
+.inspection-map figure {
+  position: absolute;
+  left: 0.8em;
+  top: 0.8em;
+  width: 7em;
+  height: 5.3em;
+  margin: 0;
+  border-radius: 0.6em;
+  box-shadow:
+    0 0.6em 1.6em #08081299,
+    0 0 0 0.11em #fff;
+}
+.inspection-map .inspection-mine {
+  left: auto;
+  right: 0.8em;
+  box-shadow:
+    0 0.6em 1.6em #08081299,
+    0 0 0 0.14em var(--here);
+  transition: box-shadow 0.4s;
+}
+.inspection figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.inspection figcaption {
+  position: absolute;
+  border-radius: 1em;
+  background: var(--panel);
+  color: #fff;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.inspection-map figcaption {
+  left: 0.45em;
+  bottom: 0.45em;
+  padding: 0.12em 0.6em 0.18em;
+  font-size: 0.76em;
+}
+.inspection-map strong {
+  position: absolute;
+  inset: 1.35em 0 auto;
+  color: var(--here);
+  font: 600 1.1em/1.3 'Space Grotesk';
+  text-align: center;
+  text-shadow: 0 0 0.6em #0a0a14;
+}
+
+/* 4. A long part, whole and cut up. The bridge between two pins is in the fourth piece. */
+.inspection-long small {
+  margin-bottom: 0.45em;
+  color: #d2d0de;
+  font-size: 0.92em;
+  line-height: 1.3;
+}
+.inspection-strip {
+  position: relative;
+  height: 4.35em;
+  margin-bottom: 0.95em;
+}
+.inspection-strip div {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * 4.92em);
+  width: 4.92em;
+  height: 100%;
+  background-size: 500% 100%;
+  transition:
+    left 0.6s var(--slide),
+    width 0.6s var(--slide),
+    border-radius 0.5s,
+    box-shadow 0.3s 0.3s;
+}
+.inspection-strip div:first-child {
+  border-radius: 0.6em 0 0 0.6em;
+}
+.inspection-strip div:last-child {
+  border-radius: 0 0.6em 0.6em 0;
+}
+.inspection-long[data-step='1'] .inspection-strip div {
+  left: calc(var(--i) * 5em);
+  width: 4.6em;
+  border-radius: 0.45em;
+  box-shadow: 0 0 0 1px #e8e6f533;
+}
+.inspection-long[data-step='1'] .inspection-strip div[data-odd='true'] {
+  box-shadow: 0 0 0 0.17em var(--flag);
+}
+.inspection-close {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4em;
+  height: 5.3em;
+  color: #fff;
+}
+.inspection-close img {
+  width: 5.3em;
+  height: 5.3em;
+  border-radius: 0.6em;
+  box-shadow: 0 0 0 0.13em #8a8cff;
+}
+.inspection-close div {
+  width: 11em;
+  height: 5.3em;
+  border-radius: 0.6em;
+  background: url('/work/inspection-strip.webp') -45.35em -7.7em / 73.8em 13.05em;
+  box-shadow: 0 0 0 0.17em var(--flag);
+}
+
+/* 5. Every part, then one training batch. */
+.inspection-tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 0.18em;
+}
+.inspection-tiles[data-on] {
+  transition:
+    opacity 0.45s,
+    transform 0.6s var(--slide);
+}
+.inspection-tiles[data-on='false'] {
+  transform: scale(1.3);
+}
+.inspection-tiles + .inspection-tiles {
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.32em;
+}
+.inspection-tiles + .inspection-tiles[data-on='false'] {
+  transform: scale(0.86);
+}
+.inspection-tiles i,
+.inspection-queue i {
+  background: url('/work/inspection-tiles.webp') 0 0 / 500% 300%;
+}
+.inspection-tiles i {
+  border-radius: 0.25em;
+  filter: saturate(0.75) brightness(0.8);
+}
+.inspection-tiles + .inspection-tiles i {
+  border-radius: 0.4em;
+  filter: none;
+}
+.inspection-tiles i[data-odd='true'] {
+  z-index: 1;
+  filter: none;
+  box-shadow:
+    0 0 0 0.17em var(--flag),
+    0 0 1.2em 0.2em #ff8d7880;
+}
+
+/* 6. Held-out parts as the training goes on. */
+.inspection-learn {
+  background: var(--panel);
+}
+.inspection-near {
+  fill: #8ff0ae14;
+  stroke: var(--ok);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 3;
+}
+.inspection-learn .inspection-dot {
+  fill-opacity: 0.85;
+}
+.inspection-now {
+  fill: var(--ink);
+  stroke: #fff;
+  stroke-width: 1.8;
+  transition: translate 0.9s var(--slide);
+}
+.inspection-learn ul {
+  left: 1.15em;
+  top: 1em;
+  font-size: 0.88em;
+  line-height: 1.6;
+}
+.inspection-learn small {
+  position: absolute;
+  left: 1.3em;
+  top: 17.2em;
+  color: #d2d0de;
+  font-size: 0.9em;
+  line-height: 1.35;
+}
+
+/* 7. Scores, the two that are out of place, what is done about them, and the next round. */
+.inspection-scores {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9.2em;
+  border-radius: 0.8em;
+  background: var(--panel);
+  box-shadow:
+    0 1em 2.4em #08081280,
+    0 0 0 1px #e8e6f526;
+  transition: top 0.6s var(--slide);
+}
+.inspection-improve:is([data-step='0'], [data-step='3']) .inspection-scores {
+  top: 2.9em;
+}
+.inspection-scores svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.inspection-improve:is([data-step='1'], [data-step='2']) .inspection-dot {
+  opacity: 0.28;
+}
+.inspection-improve:is([data-step='1'], [data-step='2']) .inspection-dot[data-odd] {
+  opacity: 1;
+  stroke: #fff;
+  stroke-width: 1.7;
+}
+path.inspection-cutoff {
+  stroke: #fff;
+  stroke-width: 1.3;
+  stroke-dasharray: 3 3;
+}
+.inspection-cutoff {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.inspection-improve[data-step='3'] .inspection-cutoff {
+  opacity: 1;
+  transition-delay: 0.5s;
+}
+.inspection-scores > span {
+  position: absolute;
+  left: 1.6em;
+  bottom: 0.8em;
+  color: #aeabc0;
+  font-size: 0.86em;
+  line-height: 1;
+}
+.inspection-scores > span.inspection-cutoff {
+  left: 50%;
+  translate: -50%;
+  color: #fff;
+}
+.inspection-scores > span:last-of-type {
+  left: auto;
+  right: 1.6em;
+}
+.inspection-scores ul {
+  right: 1.3em;
+  top: 0.75em;
+  display: flex;
+  gap: 1em;
+  font-size: 0.86em;
+  line-height: 1.3;
+}
+.inspection-scores .inspection-count {
+  top: calc(100% + 1.6em);
+  translate: -50%;
+  transition: opacity 0.3s;
+}
+.inspection-improve:is([data-step='1'], [data-step='2']) .inspection-count {
+  opacity: 0;
+}
+.inspection-improve figure {
+  position: absolute;
+  left: 0;
+  top: 10em;
+  width: 12em;
+  height: 9.2em;
+  margin: 0;
+  border-radius: 0.8em;
+  transition:
+    opacity 0.4s,
+    translate 0.5s;
+}
+.inspection-improve figure:last-child {
+  left: 12.6em;
+}
+.inspection-improve:is([data-step='0'], [data-step='3']) figure {
+  opacity: 0;
+  translate: 0 1em;
+}
+.inspection-improve figure img {
+  box-shadow: 0 0 0 1px #e8e6f540;
+}
+.inspection-improve figure img[data-on] {
+  transition:
+    translate 0.5s,
+    scale 0.5s,
+    opacity 0.3s;
+}
+.inspection-improve[data-step='2'] figure img[data-on] {
+  scale: 0.84;
+}
+.inspection-improve[data-step='2'] img[data-on]:nth-child(1) {
+  translate: 0.75em -0.72em;
+}
+.inspection-improve[data-step='2'] img[data-on]:nth-child(3) {
+  translate: -0.75em 0.72em;
+}
+.inspection-improve figcaption {
+  left: 0.8em;
+  bottom: 0.8em;
+  padding: 0.22em 0.7em 0.27em;
+  font-size: 0.86em;
+  font-weight: 500;
+}
+.inspection-improve figcaption[data-kind] {
+  background: var(--ok);
+  color: var(--ink);
+}
+.inspection-improve figcaption[data-kind='defect'] {
+  background: var(--flag);
+}
+
+/* 8. What the machine flags, and what is left. */
+.inspection-queue {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(5, 1fr);
+  gap: 0.45em;
+}
+.inspection-queue > div:not(.inspection-count) {
+  position: relative;
+  border-radius: 0.55em;
+  box-shadow: 0 0 0 0.13em var(--flag);
+  transition: box-shadow 0.4s var(--wait);
+}
+.inspection-queue i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: filter 0.4s var(--wait);
+}
+.inspection-queue svg {
+  position: absolute;
+  right: 0.35em;
+  bottom: 0.35em;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--ok);
+  stroke: var(--ink);
+  stroke-width: 3;
+  opacity: 0;
+  transition: opacity 0.3s var(--wait);
+}
+.inspection-queue > div[data-cleared='true'] {
+  box-shadow: 0 0 0 1px #e8e6f526;
+}
+.inspection-queue [data-cleared='true'] i {
+  filter: saturate(0.4) brightness(0.5);
+}
+.inspection-queue [data-cleared='true'] svg {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  /* Clear of the close button. */
+  .inspection .proof-scene {
+    margin-top: 36px;
+  }
+  /* Clear of the tabs. */
+  :is(.inspection-rare, .inspection-queue) > .inspection-count {
+    top: auto;
+    bottom: 0.5em;
+    translate: -50%;
+  }
+}

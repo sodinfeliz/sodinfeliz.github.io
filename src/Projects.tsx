@@ -3,6 +3,7 @@ import { Icon } from './Icon'
 import { ClassificationCover, ClassificationStories } from './ClassificationVisual'
 import { DraftingCover, DraftingStories } from './DraftingVisual'
 import { EvidenceCover, EvidenceStories } from './EvidenceVisual'
+import { InspectionCover, InspectionStories } from './InspectionVisual'
 import { StrataCover, StrataStories } from './StrataVisual'
 import { PalmsCover, PalmsStories } from './PalmsVisual'
 import { PrecheckCover, PrecheckStories } from './PrecheckVisual'
@@ -140,9 +141,12 @@ const all: Project[] = [
     client: 'Innodisk',
     headline: 'A second look at flagged circuit boards.',
     story:
-      'I built an API that pairs machine inspection records with component images. We trained models to recheck suspected solder defects, then tested thresholds to reduce false alarms while keeping real defects visible to inspectors.',
-    tools: ['FastAPI', 'PostgreSQL', 'NVIDIA TAO', 'DINOv2'],
-    alt: 'Circuit board components under inspection',
+      'Inspection machines play it safe, so most of the solder joints they flag turn out to be fine, and someone still has to check each one. iVIT AOI takes a second look first. I built the API and database that turn the machines’ records and photos into training data, then trained models that judge each part against a good one, fixing labels and filling gaps in the data between rounds.',
+    tools: ['FastAPI', 'PostgreSQL', 'NVIDIA TAO', 'Siamese network', 'DINOv2'],
+    facts: [
+      ['Role', 'Contributor'],
+      ['Period', 'Nov 2023 – Jul 2025'],
+    ],
   },
   {
     id: 'ember',
@@ -209,40 +213,29 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.id === 'classification') return full ? <ClassificationStories /> : <ClassificationCover />
   if (p.id === 'palms') return full ? <PalmsStories /> : <PalmsCover />
   if (p.id === 'tracking') return full ? <TrackingStories /> : <TrackingCover />
+  if (p.id === 'inspection') return full ? <InspectionStories /> : <InspectionCover />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataCover />
   if (p.id === 'unfurl') return full ? <UnfurlStories /> : <UnfurlCover />
-  if (p.screens)
-    return (
-      <div className={'cover devices ' + p.id}>
-        <div className="orbits" />
-        <img
-          loading="lazy"
-          className="second"
-          src={base + p.screens.second}
-          width={p.screens.width}
-          height={p.screens.height}
-          alt=""
-        />
-        <img
-          loading={full ? 'eager' : 'lazy'}
-          className="first"
-          src={base + p.screens.first}
-          width={p.screens.width}
-          height={p.screens.height}
-          alt={p.alt}
-        />
-      </div>
-    )
+  if (!p.screens) return null
   return (
-    <div className={'cover ' + p.id}>
-      <img loading={full ? 'eager' : 'lazy'} src={base + 'work/' + p.id + '.webp'} alt={p.alt} />
-      {p.id === 'inspection' && (
-        <div className="targets" aria-hidden="true">
-          {[1, 2, 3, 4].map((i) => (
-            <span key={i}>0{i}</span>
-          ))}
-        </div>
-      )}
+    <div className={'cover devices ' + p.id}>
+      <div className="orbits" />
+      <img
+        loading="lazy"
+        className="second"
+        src={base + p.screens.second}
+        width={p.screens.width}
+        height={p.screens.height}
+        alt=""
+      />
+      <img
+        loading={full ? 'eager' : 'lazy'}
+        className="first"
+        src={base + p.screens.first}
+        width={p.screens.width}
+        height={p.screens.height}
+        alt={p.alt}
+      />
     </div>
   )
 }
