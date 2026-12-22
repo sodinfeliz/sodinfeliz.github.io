@@ -1,0 +1,617 @@
+/* Unfurl */
+
+/* The cover is 25em wide. One flag has its colors, and the rest get theirs on hover. */
+.unfurl-wall {
+  position: absolute;
+  left: 50%;
+  /* Up a little, so the named flag stays whole on the lower phone card. */
+  top: calc(50% - 1.5em);
+  font-size: 4cqw;
+  rotate: -6deg;
+}
+.unfurl-tile {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 1.15em;
+  background: url('/work/unfurl-wall-off.webp') var(--place) 0 / auto 100%;
+  box-shadow: 0 0.55em 1.3em #04161f8c;
+}
+.unfurl-tile::before,
+.unfurl-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.unfurl-tile::before {
+  background: url('/work/unfurl-wall-on.webp') var(--place) 0 / auto 100%;
+  opacity: 0;
+  transition: opacity 0.45s var(--delay);
+}
+.gallery a:is(:hover, :focus-visible) .unfurl-tile::before {
+  opacity: 1;
+}
+.unfurl-tile::after {
+  box-shadow:
+    inset 0 0 0 1px #d2effa2e,
+    inset 0 1px 0 #e8fbff59;
+}
+.unfurl-tile[data-named='true'] {
+  z-index: 1;
+  background: url('/work/unfurl-lit.webp') top / 100% auto no-repeat;
+  box-shadow: 0 0.9em 2.4em #031119d9;
+}
+.unfurl-tile[data-named='true']::before {
+  content: none;
+}
+.unfurl-tile[data-named='true']::after {
+  border: 0.15em solid #ffbe98;
+  box-shadow: none;
+}
+.unfurl-name {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2.75em;
+  padding: 0 0.75em 0 0.95em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #ffbe9833;
+  background: #0b2430;
+  color: #fff;
+  font: 600 1em/1 'Space Grotesk';
+  letter-spacing: -0.02em;
+}
+.unfurl-name::after {
+  content: '';
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  background: #ffbe98
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2430' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12.5 3.5 3.5 7-8'/%3E%3C/svg%3E")
+    center / 90%;
+}
+
+/* The slides. The colors of paper, right and gold are the app's own. */
+.unfurl.evidence-stories {
+  --right: #2f7d5b;
+  --wrong: #c8483c;
+  --gold: #e2b33c;
+  --paper: #f6f3ec;
+  --shade: #b9c3c8;
+  background: radial-gradient(ellipse at 22% 4%, #3a8a9c, #17495c 46%, #0e2937 92%);
+}
+.unfurl .proof-note span {
+  color: #c3dbe3;
+}
+.unfurl-flag {
+  display: block;
+  width: 4.6em;
+  height: 4.6em;
+  border: 0.24em solid #fff;
+  border-radius: 1.05em;
+  background: #fff no-repeat;
+  background-origin: border-box;
+  box-shadow:
+    0 0.28em 0 var(--shade),
+    0 0.8em 1.6em #04161f59;
+}
+.unfurl-week {
+  background-image: url('/work/unfurl-week.webp');
+  background-size: 500% 700%;
+}
+.unfurl-pair {
+  background-image: url('/work/unfurl-pair.webp');
+  background-size: 400% 100%;
+}
+.unfurl-near {
+  background-image: url('/work/unfurl-near.webp');
+  background-size: 400% 100%;
+}
+/* A tick or a cross on the corner of an answer. */
+.unfurl-mark {
+  --mark: 1.8em;
+  position: relative;
+}
+.unfurl-mark::after {
+  content: '';
+  position: absolute;
+  right: calc(var(--mark) * -0.29);
+  bottom: calc(var(--mark) * -0.29);
+  width: var(--mark);
+  height: var(--mark);
+  border: 0.2em solid #fff;
+  border-radius: 50%;
+  background: center / 90%;
+  scale: 0;
+  transition: scale 0.35s var(--ease);
+}
+.unfurl-mark[data-mark]::after {
+  scale: 1;
+}
+.unfurl-mark[data-mark='right']::after {
+  background-color: var(--right);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12.5 3.5 3.5 7-8'/%3E%3C/svg%3E");
+}
+.unfurl-mark[data-mark='wrong']::after {
+  background-color: var(--wrong);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m8 8 8 8m0-8-8 8'/%3E%3C/svg%3E");
+}
+.unfurl .proof-scene button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+/* 1. The days pass behind a window, which is wider than the scene for the shadows. */
+.unfurl-days {
+  width: 27em;
+  margin-inline: -1.2em;
+  overflow: hidden;
+  mask: linear-gradient(#0000, #000 20% 82%, #0000);
+}
+.unfurl-day {
+  position: absolute;
+  left: 1.2em;
+  top: 8.6em;
+  display: flex;
+  gap: 0.4em;
+  opacity: 0.38;
+  transform: translateY(var(--y)) scale(0.82);
+  transition:
+    transform 0.75s var(--ease),
+    opacity 0.5s;
+}
+.unfurl-day[data-on='true'] {
+  opacity: 1;
+  transform: none;
+}
+.unfurl-date {
+  position: absolute;
+  inset: auto 0 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.6em;
+  padding: 0 0.3em;
+  font: 600 1.35em/1 'Space Grotesk';
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.unfurl-date span {
+  color: #cfe6ee;
+  font: 500 0.72em/1 'DM Sans';
+  letter-spacing: 0;
+}
+.unfurl-day[data-on='true'] .unfurl-date {
+  opacity: 1;
+  transition-delay: 0.35s;
+}
+.unfurl-day[data-on='true'] .unfurl-flag {
+  animation: unfurl-deal 0.55s var(--ease) var(--delay, 0.12s) backwards;
+}
+.unfurl-day .unfurl-flag:nth-last-child(4) {
+  --delay: 0.175s;
+}
+.unfurl-day .unfurl-flag:nth-last-child(3) {
+  --delay: 0.23s;
+}
+.unfurl-day .unfurl-flag:nth-last-child(2) {
+  --delay: 0.285s;
+}
+.unfurl-day .unfurl-flag:last-child {
+  --delay: 0.34s;
+}
+@keyframes unfurl-deal {
+  45% {
+    transform: translateY(-0.7em) rotate(-3deg);
+  }
+}
+
+/* 2. The question, then the flag alone or beside the one it was taken for. */
+.unfurl-slab {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 9.4em;
+  margin-left: -4.7em;
+  text-align: center;
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.35s;
+}
+.unfurl-slab .unfurl-flag,
+.unfurl-slab u {
+  width: 9.4em;
+  height: 9.4em;
+  border: 0.42em solid #fff;
+  border-radius: 2.1em;
+}
+.unfurl-slab .unfurl-flag {
+  box-shadow:
+    0 0.5em 0 var(--shade),
+    0 1.5em 2.8em #04161f73;
+}
+.unfurl-slab .unfurl-mark {
+  --mark: 2.4em;
+}
+.unfurl-slab u {
+  position: absolute;
+  inset: 0 auto auto 0;
+  background: #fff;
+  opacity: 0.32;
+  rotate: -5deg;
+  transition: opacity 0.3s;
+}
+.unfurl-slab u + u {
+  rotate: 4deg;
+}
+.unfurl-slab b {
+  display: inline-block;
+  margin-top: 1.05em;
+  font-size: 1.08em;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.unfurl-slab[data-kind='wrong'] {
+  opacity: 0;
+  transform: scale(0.8);
+}
+.unfurl-names {
+  position: absolute;
+  inset: 11.9em 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em;
+  transition:
+    opacity 0.3s,
+    transform 0.4s var(--ease),
+    visibility 0s;
+}
+.unfurl-names button {
+  height: 3.1em;
+  border-radius: 1em;
+  background: var(--paper);
+  color: #1c212d;
+  font-size: 1em;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 0.2em 0 var(--shade);
+  transition:
+    translate 0.15s,
+    background 0.2s;
+}
+@media (hover: hover) {
+  .unfurl-names button:hover {
+    background: #fff;
+    translate: 0 -0.12em;
+  }
+}
+.unfurl-names button:active {
+  translate: 0 0.15em;
+}
+.unfurl-say {
+  position: absolute;
+  inset: 13.7em 0.9em auto;
+  padding: 0.95em 1.2em 1em;
+  border-radius: 1em;
+  background: var(--paper);
+  color: #1c212d;
+  line-height: 1.42;
+  text-align: center;
+  text-wrap: balance;
+  transition:
+    opacity 0.3s 0.25s,
+    transform 0.45s var(--ease) 0.25s;
+}
+.unfurl-say[aria-hidden='true'],
+.unfurl-guess:not([data-step='0']) .unfurl-names {
+  opacity: 0;
+  transform: translateY(0.8em);
+  transition-delay: 0s;
+  pointer-events: none;
+}
+.unfurl-guess:not([data-step='0']) u {
+  opacity: 0;
+}
+.unfurl-guess:not([data-step='0']) b {
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+.unfurl-guess .unfurl-mark[data-mark]::after {
+  transition-delay: 0.35s;
+}
+.unfurl-guess[data-step='1'] .unfurl-slab {
+  opacity: 1;
+  transform: translateX(-6em);
+}
+.unfurl-guess[data-step='1'] .unfurl-slab[data-kind='right'] {
+  transform: translateX(6em);
+}
+
+/* 3. The globe fills over forty days. */
+.unfurl-world canvas {
+  position: absolute;
+  left: 3.3em;
+  top: 0;
+  width: 18em;
+  height: 18em;
+  filter: drop-shadow(0 1.2em 1.6em #04161f80);
+}
+.unfurl-tally {
+  position: absolute;
+  left: 50%;
+  top: 16.3em;
+  translate: -50%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.5em 1.15em 0.55em;
+  border: 1px solid #d2effa38;
+  border-radius: 0.8em;
+  background: #0c2430;
+  box-shadow: 0 0.6em 1.6em #04161f99;
+  color: #cfe6ee;
+  white-space: nowrap;
+}
+.unfurl-tally b {
+  color: #fff;
+  font: 600 1.75em/1 'Space Grotesk';
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.unfurl-tally span {
+  margin-left: 0.35em;
+  padding-left: 0.95em;
+  border-left: 1px solid #d2effa38;
+  color: #f6dc9a;
+}
+.unfurl-tally span b {
+  margin-right: 0.12em;
+  color: var(--gold);
+}
+
+/* 4. The longer the wait, the higher the step. */
+.unfurl-step {
+  position: absolute;
+  left: calc(var(--at) * 4.13em);
+  bottom: 0;
+  width: 3.95em;
+  height: calc(4.1em + var(--at) * 1.72em);
+  padding-top: 0.8em;
+  border-radius: 0.8em;
+  background: linear-gradient(#ffffff2e, #ffffff0d);
+  box-shadow:
+    inset 0 1px #ffffff40,
+    inset 0 0 0 1px #ffffff12;
+  color: #bfdbe4;
+  line-height: 1.25;
+  text-align: center;
+}
+.unfurl-step b {
+  display: block;
+  color: #fff;
+  font: 600 1.6em/1 'Space Grotesk';
+  letter-spacing: -0.03em;
+}
+.unfurl-step[data-gold='true'] {
+  background: linear-gradient(#e2b33c8c, #e2b33c1f);
+  box-shadow:
+    inset 0 1px #ffe3a0a6,
+    inset 0 0 0 1px #e2b33c40;
+  color: #f6e3b4;
+}
+/* Across at an even pace, up with a bounce. */
+.unfurl-hop {
+  position: absolute;
+  left: 0;
+  bottom: 4.1em;
+  transform: translateX(calc(var(--at) * 4.13em));
+  transition: transform 0.7s cubic-bezier(0.45, 0, 0.4, 1);
+}
+.unfurl-hop > div {
+  transform: translateY(calc(var(--at) * -1.72em - 0.45em));
+  transition: transform 0.7s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+.unfurl-hop .unfurl-flag {
+  width: 3.95em;
+  height: 3.95em;
+  border-radius: 0.95em;
+  transition:
+    border-color 0.4s 0.4s,
+    box-shadow 0.4s 0.4s;
+}
+.unfurl-hop[data-gold='true'] .unfurl-flag {
+  border-color: var(--gold);
+  box-shadow:
+    0 0.28em 0 #a87e1c,
+    0 0 2.2em #e2b33c99;
+}
+
+/* 5. Four modes, one at a time. */
+.unfurl-mode {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 0.3s 0.12s,
+    translate 0.45s var(--ease) 0.12s;
+}
+.unfurl-mode[data-shown='false'] {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 0.8em;
+  transition:
+    opacity 0.3s,
+    translate 0.45s var(--ease),
+    visibility 0s 0.3s;
+}
+.unfurl-round {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5em 0.4em;
+  align-content: center;
+  justify-items: center;
+}
+.unfurl-round > div {
+  color: #cfe6ee;
+  font-size: 0.95em;
+  font-weight: 560;
+  line-height: 1.2;
+  text-align: center;
+}
+.unfurl-round .unfurl-flag {
+  margin-bottom: 0.8em;
+}
+.unfurl-round [data-wait='Missed'] {
+  color: #ffb3a3;
+}
+.unfurl-round [data-wait='New'] {
+  color: var(--mint);
+}
+.unfurl-map {
+  height: 12.4em;
+  margin-bottom: 1.35em;
+  overflow: hidden;
+  border: 0.24em solid #fff;
+  border-radius: 1.2em;
+  background: #a9d9f1;
+  box-shadow:
+    0 0.28em 0 var(--shade),
+    0 1.2em 2.4em #04161f73;
+}
+.unfurl-map canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.unfurl-choices {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+}
+.unfurl-choices button {
+  padding: 0;
+  border-radius: 1.05em;
+  font-size: 1em;
+  transition:
+    translate 0.15s,
+    opacity 0.3s;
+}
+.unfurl-choices[data-done='true'] button {
+  cursor: default;
+}
+.unfurl-choices[data-done='true'] button:not([data-mark]) {
+  opacity: 0.4;
+}
+@media (hover: hover) {
+  .unfurl-choices[data-done='false'] button:hover {
+    translate: 0 -0.2em;
+  }
+}
+.unfurl-country {
+  margin-bottom: 0.8em;
+  font: 600 1.35em/1.1 'Space Grotesk';
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.unfurl-gap {
+  position: relative;
+  width: 10.4em;
+  height: 10.4em;
+  margin: 0 auto 1.7em;
+  overflow: hidden;
+  border: 0.42em solid #fff;
+  border-radius: 2.3em;
+  background: url('/work/unfurl-gap.webp') 0 / 100%;
+  box-shadow:
+    0 0.5em 0 var(--shade),
+    0 1.5em 2.8em #04161f73;
+}
+.unfurl-gap u {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, #aeb5c3 0 0.55em, #9aa2b2 0.55em 1.1em);
+  mask: url('/work/unfurl-gap-mask.webp') 0 / 100%;
+}
+.unfurl-gap[data-result='wrong'] {
+  animation: unfurl-shake 0.42s;
+}
+.unfurl-gap[data-result='right'] {
+  animation: unfurl-lift 0.5s var(--ease);
+}
+@keyframes unfurl-shake {
+  20% {
+    translate: -0.5em;
+  }
+  45% {
+    translate: 0.42em;
+  }
+  70% {
+    translate: -0.25em;
+  }
+}
+@keyframes unfurl-lift {
+  35% {
+    scale: 1.045;
+  }
+}
+.unfurl-choices .unfurl-swatch {
+  width: 3.7em;
+  height: 3.7em;
+  border: 0.24em solid #fff;
+  border-radius: 1em;
+  box-shadow:
+    0 0.28em 0 var(--shade),
+    0 0.8em 1.6em #04161f59;
+}
+.unfurl-wardrobe canvas {
+  display: block;
+  width: 13.6em;
+  height: 13.6em;
+  margin: 0 auto 1.1em;
+  filter: drop-shadow(0 1.1em 1.5em #04161f80);
+}
+.unfurl-looks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.unfurl-looks button {
+  padding: 0.3em 0;
+  border-radius: 0.8em;
+  color: #a9c8d3;
+  font-size: 0.82em;
+  line-height: 1.35;
+  text-align: center;
+}
+.unfurl-looks button::before {
+  content: '';
+  display: block;
+  width: 2.3em;
+  height: 2.3em;
+  margin: 0 auto 0.5em;
+  border: 0.18em solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sea) 50%, var(--land) 0);
+  outline: 0.16em solid transparent;
+  outline-offset: 0.16em;
+  transition: outline-color 0.2s;
+}
+.unfurl-looks b {
+  display: block;
+  color: #e2f1f5;
+  font-weight: 600;
+}
+.unfurl-looks [aria-pressed='true']::before {
+  outline-color: var(--mint);
+}
+.unfurl-looks [aria-pressed='true'] b {
+  color: var(--mint);
+}
+
+@media (max-width: 760px) {
+  /* Clear of the close button. */
+  .unfurl .proof-scene {
+    margin-top: 20px;
+  }
+}

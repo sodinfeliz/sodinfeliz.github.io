@@ -23,6 +23,9 @@
 .palms {
   background: radial-gradient(ellipse at 80% 6%, #5d7040, #1f2917 78%);
 }
+.unfurl {
+  background: radial-gradient(ellipse at 22% 4%, #2f7688, #123f50 55%, #0b222d);
+}
 .sample-options {
   display: flex;
   background: #07121899;

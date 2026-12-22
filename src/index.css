@@ -873,10 +873,6 @@ small,
     background: #181714;
   }
 }
-.unfurl {
-  --accent: #619c9b;
-  background: #c1e3d9;
-}
 .ember {
   --accent: #e86e3c;
   background: linear-gradient(135deg, #562e34, #251b22);

@@ -8,6 +8,7 @@ import { PalmsCover, PalmsStories } from './PalmsVisual'
 import { PrecheckCover, PrecheckStories } from './PrecheckVisual'
 import { QualityCover, QualityStories } from './QualityVisual'
 import { TaoCover, TaoStories } from './TaoVisual'
+import { UnfurlCover, UnfurlStories } from './UnfurlVisual'
 
 const base = import.meta.env.BASE_URL
 type Project = {
@@ -72,15 +73,12 @@ const all: Project[] = [
     client: 'Independent · iOS',
     headline: 'Five flags a day, one globe to fill.',
     story:
-      'Everyone gets the same five flags each day. Each flag you recognize unlocks a place on your globe. I built Unfurl to connect the colors on a flag with the shape and location of its country.',
-    tools: ['iOS', 'Geography', '3D globe'],
-    screens: {
-      first: 'unfurl/images/en-hero.jpg',
-      second: 'work/unfurl-quiz.webp',
-      width: 644,
-      height: 1400,
-    },
-    alt: 'Daily flag game in Unfurl',
+      'Everyone gets the same five flags each day, and each one you recognize lights up its country on your globe. I built Unfurl to connect the colors on a flag with the shape and location of its country. There is no account and no server: the date decides the puzzle, and progress stays on the phone and in iCloud.',
+    tools: ['SwiftUI', 'Canvas', 'StoreKit', 'iCloud'],
+    facts: [
+      ['Role', 'Sole developer'],
+      ['Period', 'Nov 2026 – present'],
+    ],
   },
   {
     id: 'drafting',
@@ -206,6 +204,7 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.id === 'classification') return full ? <ClassificationStories /> : <ClassificationCover />
   if (p.id === 'palms') return full ? <PalmsStories /> : <PalmsCover />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataCover />
+  if (p.id === 'unfurl') return full ? <UnfurlStories /> : <UnfurlCover />
   if (p.screens)
     return (
       <div className={'cover devices ' + p.id}>
