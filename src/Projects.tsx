@@ -8,6 +8,7 @@ import { PalmsCover, PalmsStories } from './PalmsVisual'
 import { PrecheckCover, PrecheckStories } from './PrecheckVisual'
 import { QualityCover, QualityStories } from './QualityVisual'
 import { TaoCover, TaoStories } from './TaoVisual'
+import { TrackingCover, TrackingStories } from './TrackingVisual'
 import { UnfurlCover, UnfurlStories } from './UnfurlVisual'
 
 const base = import.meta.env.BASE_URL
@@ -112,8 +113,12 @@ const all: Project[] = [
     client: 'GEOSAT',
     headline: 'Following vehicles across video frames.',
     story:
-      'I built a pipeline that detects vehicles in aerial footage and links them into tracks with SORT. Each track doubles as a set of candidate annotations that reviewers can correct and export for training.',
-    tools: ['RetinaNet', 'EfficientDet', 'SORT', 'Pascal VOC'],
+      'Following traffic in drone footage takes two answers for every frame: where the vehicles are, and which one is which. I built a pipeline that finds them with RetinaNet or EfficientDet and links them into tracks with SORT. It can also save its boxes as draft labels, so reviewers correct them instead of drawing every one, and the corrected set can train the next model.',
+    tools: ['TensorFlow', 'RetinaNet', 'EfficientDet', 'SORT', 'OpenCV'],
+    facts: [
+      ['Role', 'Sole developer'],
+      ['Period', 'Aug – Sep 2020'],
+    ],
   },
   {
     id: 'precheck',
@@ -203,6 +208,7 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.id === 'quality') return full ? <QualityStories /> : <QualityCover />
   if (p.id === 'classification') return full ? <ClassificationStories /> : <ClassificationCover />
   if (p.id === 'palms') return full ? <PalmsStories /> : <PalmsCover />
+  if (p.id === 'tracking') return full ? <TrackingStories /> : <TrackingCover />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataCover />
   if (p.id === 'unfurl') return full ? <UnfurlStories /> : <UnfurlCover />
   if (p.screens)
@@ -224,21 +230,6 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
           width={p.screens.width}
           height={p.screens.height}
           alt={p.alt}
-        />
-      </div>
-    )
-  if (p.id === 'tracking')
-    return (
-      <div className="cover tracking">
-        <video
-          src={base + (full ? 'work/tracking.mp4' : 'work/tracking-preview.mp4') + '#t=0.1'}
-          preload="metadata"
-          muted
-          loop
-          playsInline
-          controls={full}
-          autoPlay={full && !matchMedia('(prefers-reduced-motion: reduce)').matches}
-          aria-label="Aerial vehicle tracking demonstration"
         />
       </div>
     )

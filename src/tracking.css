@@ -1,0 +1,380 @@
+/* Vehicle tracking */
+.tracking {
+  --lime: #c8f560;
+  --ink: #14181c;
+}
+
+/* The cover is 25em wide. One car is numbered, and on hover the traffic moves on and the rest are too. */
+.demo.tracking::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 52% 40%, #0000 45%, #0f131799 110%);
+}
+.tracking-road {
+  position: absolute;
+  left: 50%;
+  /* From the top, so the number stays whole on the lower phone card. */
+  top: 10.06em;
+  font-size: 4cqw;
+  line-height: 1;
+  rotate: -9deg;
+}
+.tracking-road::before {
+  content: '';
+  position: absolute;
+  left: -17.71em;
+  top: -16.15em;
+  width: 35.42em;
+  height: 32.29em;
+  background: url('/work/tracking-road.webp') 0 / 100% 100%;
+}
+.tracking-car {
+  --drive: 1.3s cubic-bezier(0.3, 0.1, 0.3, 1);
+  position: absolute;
+  transition: translate var(--drive);
+}
+.gallery a:is(:hover, :focus-visible) .tracking-car {
+  translate: var(--move);
+}
+.tracking-photo,
+.tracking-found {
+  position: absolute;
+  translate: -50% -50%;
+}
+.tracking-photo {
+  background: url('/work/tracking-cars.webp') 0 0 / 7.92em auto no-repeat;
+  filter: drop-shadow(0 0.22em 0.25em #0b0f1399);
+}
+.tracking-found {
+  width: var(--width);
+  height: var(--height);
+  border: 0.13em solid var(--lime);
+  border-radius: 0.45em;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.tracking-found b {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.4em);
+  translate: -50%;
+  padding: 0.24em 0.5em 0.26em;
+  border-radius: 0.4em;
+  background: var(--lime);
+  color: var(--ink);
+  font: 600 1.08em/1 'Space Grotesk';
+}
+/* Another car passes right above this one. */
+.tracking-car[data-beside='true'] b {
+  left: calc(100% + 0.4em);
+  top: 50%;
+  bottom: auto;
+  translate: 0 -50%;
+}
+.tracking-car[data-named='true'] .tracking-found {
+  border-width: 0.17em;
+}
+.tracking-car[data-named='true'] b {
+  font-size: 1.5em;
+}
+/* The way it came. */
+.tracking-car u {
+  position: absolute;
+  right: calc(var(--width) / 2 + 0.05em);
+  top: -0.12em;
+  width: 12.3em;
+  height: 0.24em;
+  border-radius: 1em;
+  background: linear-gradient(90deg, #c8f56000, var(--lime));
+  transform-origin: 100%;
+  opacity: 0;
+  scale: 0.2 1;
+  transition:
+    opacity 0.4s,
+    scale var(--drive);
+}
+.tracking-car[data-heading='left'] u {
+  right: auto;
+  left: calc(var(--width) / 2 + 0.05em);
+  background: linear-gradient(-90deg, #c8f56000, var(--lime));
+  transform-origin: 0;
+}
+.gallery a:is(:hover, :focus-visible) .tracking-car u {
+  opacity: 0.85;
+  scale: 1;
+}
+.tracking-car[data-named='true'] :is(u, .tracking-found),
+.gallery a:is(:hover, :focus-visible) .tracking-found {
+  opacity: 1;
+}
+.tracking-car[data-named='true'] u {
+  scale: 1;
+}
+
+/* The slides. */
+.tracking .proof-note span {
+  color: #cdd5dc;
+}
+.tracking-plate,
+.tracking-view,
+.tracking-truck {
+  border-radius: 0.9em;
+  box-shadow:
+    0 1em 3em #0b0f1380,
+    0 0 0 1px #e6eef526;
+}
+.tracking-plate svg,
+.tracking-plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.tracking-plate img {
+  object-fit: cover;
+  background: #3a3f45;
+}
+.tracking-plate picture {
+  border-radius: inherit;
+}
+.tracking-count {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: -50% -50%;
+  padding: 0.5em 1.1em 0.55em;
+  border: 1px solid #e6eef540;
+  border-radius: 0.7em;
+  background: var(--ink);
+  box-shadow: 0 0.6em 1.6em #0b0f1399;
+  white-space: nowrap;
+}
+.tracking-count b {
+  margin-right: 0.15em;
+  color: var(--lime);
+  font: 600 1.55em/1 'Space Grotesk';
+  letter-spacing: -0.03em;
+}
+
+/* 1. The whole frame, then the part that the model reads. */
+.tracking-view {
+  position: absolute;
+  inset: 2.2em 0 auto;
+  height: 13.84em;
+  overflow: hidden;
+}
+.tracking-frame {
+  position: absolute;
+  inset: 0;
+  background: url('/work/tracking-frame.webp') 0 / 100% 100%;
+  transform-origin: 0 0;
+  transition: transform 1s cubic-bezier(0.45, 0, 0.15, 1);
+}
+.tracking-region[data-step='1'] .tracking-frame {
+  transform: scale(1.98) translate(-12.23em, -0.4em);
+}
+.tracking-window {
+  position: absolute;
+  left: 12.3em;
+  top: 0.64em;
+  width: 12.3em;
+  height: 6.56em;
+  border: 0.16em solid var(--lime);
+  border-radius: 0.35em;
+  box-shadow: 0 0 0 30em #0b0f1373;
+}
+.tracking-region .tracking-count {
+  top: 16.04em;
+}
+
+/* 2. Every guess, the strongest of each, then the sure ones. */
+.tracking-detect {
+  background: url('/work/tracking-close.webp') 0 / 100% 100%;
+}
+.tracking-detect rect {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.7;
+}
+.tracking-detect .tracking-best rect {
+  stroke: var(--lime);
+  stroke-width: 1.5;
+  transition: opacity 0.4s;
+}
+.tracking-detect .tracking-best rect[data-sure='false'] {
+  stroke: #ff9a7a;
+}
+.tracking-detect g {
+  transition: opacity 0.4s;
+}
+.tracking-detect[data-step='0'] .tracking-best,
+.tracking-detect:not([data-step='0']) .tracking-guesses,
+.tracking-detect[data-step='2'] rect[data-sure='false'] {
+  opacity: 0;
+}
+.tracking-score,
+.tracking-box span {
+  border-radius: 0.4em;
+  background: var(--lime);
+  color: var(--ink);
+  font: 600 0.82em/1.35 'Space Grotesk';
+}
+.tracking-score {
+  position: absolute;
+  translate: -50% calc(-100% - 0.35em);
+  padding: 0.12em 0.5em;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.tracking-detect[data-step='2'] .tracking-score {
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+
+/* 5. The box stretches over the cab, and the file follows. */
+.tracking-truck {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9.6em;
+  background: url('/work/tracking-truck.webp') 0 / 100% 100%;
+}
+.tracking-box {
+  position: absolute;
+  border: 0.17em solid var(--lime);
+  border-radius: 0.3em;
+  transition:
+    left 0.5s var(--ease),
+    top 0.5s var(--ease),
+    width 0.5s var(--ease),
+    height 0.5s var(--ease),
+    border-color 0.3s;
+}
+.tracking-box span {
+  position: absolute;
+  left: -0.18em;
+  bottom: calc(100% + 0.4em);
+  padding: 0.1em 0.55em;
+  font-size: 0.92em;
+  transition: background 0.3s;
+}
+.tracking-label[data-step='1'] .tracking-box {
+  border-color: #fff;
+}
+.tracking-label[data-step='1'] .tracking-box span {
+  background: #fff;
+}
+.tracking-box i {
+  position: absolute;
+  width: 0.6em;
+  height: 0.6em;
+  margin: -0.38em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.1em var(--ink);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tracking-box i:nth-of-type(even) {
+  left: 100%;
+}
+.tracking-box i:nth-of-type(n + 3) {
+  top: 100%;
+}
+.tracking-box i:nth-of-type(odd) {
+  left: 0;
+}
+.tracking-box i:nth-of-type(-n + 2) {
+  top: 0;
+}
+.tracking-label[data-step='1'] .tracking-box i {
+  opacity: 1;
+}
+.tracking-box button {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 3em;
+  height: 3em;
+  margin: -1.5em;
+  font-size: 1em;
+  cursor: ew-resize;
+}
+.tracking-box button::after {
+  content: '';
+  position: absolute;
+  inset: 0.95em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.1em var(--ink);
+  animation: tracking-grip 1.6s infinite;
+}
+.tracking-box button:disabled {
+  visibility: hidden;
+}
+@keyframes tracking-grip {
+  50% {
+    box-shadow:
+      0 0 0 0.1em var(--ink),
+      0 0 0 0.55em #ffffff4d;
+  }
+}
+.tracking-file {
+  position: absolute;
+  inset: auto 0 0;
+  height: 9.05em;
+  padding: 0.95em 1.25em;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  border: 1px solid #e6eef526;
+  border-radius: 0.9em;
+  background: #14181cf2;
+  color: #8794a0;
+  font:
+    500 0.95em/1.6 ui-monospace,
+    Menlo,
+    monospace;
+}
+.tracking-file small {
+  grid-column: 1 / -1;
+  margin-bottom: 0.35em;
+  color: #97a3ad;
+  font: 500 0.92em/1.4 'DM Sans';
+}
+.tracking-file div:first-of-type {
+  grid-column: 1 / -1;
+}
+.tracking-file b {
+  color: #fff;
+  font-weight: 600;
+}
+.tracking-file b[data-new='false'] {
+  color: var(--lime);
+}
+.tracking-file b[data-new='true'] {
+  padding: 0 0.3em;
+  border-radius: 0.25em;
+  background: #fff;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  /* Clear of the close button. */
+  .tracking .proof-scene {
+    margin-top: 36px;
+  }
+  /* Clear of the tabs. */
+  .tracking-plate .tracking-count {
+    top: auto;
+    bottom: 0.7em;
+    translate: -50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tracking-box button::after {
+    animation: none;
+  }
+}

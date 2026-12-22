@@ -23,6 +23,9 @@
 .palms {
   background: radial-gradient(ellipse at 80% 6%, #5d7040, #1f2917 78%);
 }
+.tracking {
+  background: radial-gradient(ellipse at 22% 6%, #59636d, #20262c 76%);
+}
 .unfurl {
   background: radial-gradient(ellipse at 22% 4%, #2f7688, #123f50 55%, #0b222d);
 }
