@@ -6,13 +6,10 @@ const rad = Math.PI / 180
 const start = { lng: 143, lat: -9 }
 const atlasUrl = import.meta.env.BASE_URL + 'work/earth.webp'
 
-// The atlas is only requested when someone approaches the globe control.
-export function preloadGlobe() {
+async function readAtlas() {
   const image = new Image()
   image.src = atlasUrl
-}
-
-function readAtlas(image: HTMLImageElement) {
+  await image.decode()
   const sheet = document.createElement('canvas')
   sheet.width = image.naturalWidth
   sheet.height = image.naturalHeight
@@ -23,11 +20,35 @@ function readAtlas(image: HTMLImageElement) {
   return atlas
 }
 
+// The worker reads the atlas once and keeps it. Reading it here on each visit would stall the switch.
+let worker: Worker | undefined
+let loading: Promise<ImageData | undefined> | undefined
+
+// Resolves with the atlas only if workers are blocked and the globe has to be drawn on this thread.
+function prepare() {
+  loading ??= new Promise<undefined>((resolve, reject) => {
+    worker = new Worker(new URL('./globe.worker.ts', import.meta.url), { type: 'module' })
+    worker.onmessage = ({ data }) => (data ? resolve(undefined) : reject())
+    worker.onerror = reject
+    worker.postMessage(new URL(atlasUrl, location.href).href)
+  })
+    .catch(() => {
+      worker?.terminate()
+      worker = undefined
+      return readAtlas()
+    })
+    .catch((error) => {
+      loading = undefined
+      throw error
+    })
+  return loading
+}
+
 function renderer(
   canvas: HTMLCanvasElement,
   marker: HTMLDivElement,
-  atlas: ImageData,
-  worker?: Worker,
+  atlas: ImageData | undefined,
+  shown: () => void,
 ) {
   const target = canvas.getContext('2d')!
   let frame: ImageData
@@ -48,6 +69,7 @@ function renderer(
     marker.style.left = 50 + 50 * east + '%'
     marker.style.top = 50 - 50 * (north * cos - front * sin) + '%'
     marker.hidden = north * sin + front * cos < 0.01
+    shown()
   }
 
   // Keep only the newest camera position while the worker owns the pixel buffer.
@@ -56,23 +78,21 @@ function renderer(
     const { view, size } = latest
     latest = undefined
     if (frame?.width !== size) frame = target.createImageData(size, size)
-    if (worker) {
-      busy = true
-      worker.postMessage({ view, frame }, [frame.data.buffer])
-    } else {
+    if (atlas) {
       project(atlas, frame, view)
       display(view, frame)
+    } else {
+      busy = true
+      worker!.postMessage({ view, frame }, [frame.data.buffer])
     }
   }
 
-  if (worker) {
+  if (worker)
     worker.onmessage = ({ data }: MessageEvent<{ view: View; frame: ImageData }>) => {
       busy = false
       display(data.view, data.frame)
       draw()
     }
-    worker.postMessage(atlas, [atlas.data.buffer])
-  }
 
   return (view: View, moving = false) => {
     const size = moving
@@ -83,6 +103,7 @@ function renderer(
   }
 }
 
+// Mounted when someone approaches the globe control, which is when the atlas is requested.
 export function Globe() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const marker = useRef<HTMLDivElement>(null)
@@ -91,6 +112,7 @@ export function Globe() {
   const drag = useRef<{ x: number; y: number; from: View } | null>(null)
   const [reset, setReset] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [shown, setShown] = useState(false)
   function rotate(lng: number, lat: number) {
     camera.current = { lng: lng % 360, lat: Math.max(-75, Math.min(75, lat)) }
     setReset(
@@ -102,8 +124,6 @@ export function Globe() {
   useEffect(() => {
     const node = canvas.current!,
       pin = marker.current!
-    const image = new Image()
-    let worker: Worker | undefined
     let paint: ReturnType<typeof renderer> | undefined
     let frame = 0
     let timer = 0
@@ -119,26 +139,12 @@ export function Globe() {
         timer = window.setTimeout(full, 110)
       })
     }
-    function startRendering() {
-      if (closed) return
-      paint = renderer(node, pin, readAtlas(image), worker)
-      full()
-    }
-    // Load the worker alongside the map. Rebuild locally if workers are blocked.
-    image.src = atlasUrl
-    try {
-      worker = new Worker(new URL('./globe.worker.ts', import.meta.url), { type: 'module' })
-      worker.onerror = () => {
-        worker?.terminate()
-        worker = undefined
-        if (paint) startRendering()
-      }
-    } catch {
-      worker = undefined
-    }
-    image
-      .decode()
-      .then(startRendering)
+    prepare()
+      .then((atlas) => {
+        if (closed) return
+        paint = renderer(node, pin, atlas, () => setShown(true))
+        full()
+      })
       .catch(() => {
         if (!closed) setFailed(true)
       })
@@ -148,13 +154,13 @@ export function Globe() {
       window.removeEventListener('resize', redraw.current)
       window.clearTimeout(timer)
       cancelAnimationFrame(frame)
-      worker?.terminate()
+      if (worker && paint) worker.onmessage = null
     }
   }, [])
   return (
     <div className="globe-stage">
       <div className="scope">
-        <div className="planet" hidden={failed}>
+        <div className={shown ? 'planet shown' : 'planet'} hidden={failed}>
           <canvas
             ref={canvas}
             width={800}

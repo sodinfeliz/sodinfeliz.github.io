@@ -176,8 +176,11 @@ async function createRenderer() {
     canvas,
     resize(w: number, h: number) {
       const ratio = Math.min(devicePixelRatio, 1.75)
-      canvas.width = w * ratio
-      canvas.height = h * ratio
+      const width = Math.floor(w * ratio),
+        height = Math.floor(h * ratio)
+      // Allocating the drawing buffer waits on the GPU, so keep it when the size is the same.
+      if (canvas.width !== width) canvas.width = width
+      if (canvas.height !== height) canvas.height = height
       gl.viewport(0, 0, canvas.width, canvas.height)
       const { s, left, offset, framing: factor } = cameraFit(w, h)
       gl.uniform1f(shift, offset)
@@ -194,11 +197,6 @@ async function createRenderer() {
       gl.bindTexture(gl.TEXTURE_2D, textures[1])
       gl.uniform1f(subject, 1)
       for (let i = 0; i < sections.length - 1; i++) gl.drawArrays(gl.TRIANGLE_STRIP, 4 + i * 98, 98)
-    },
-    detach() {
-      canvas.remove()
-      // Keep the program and textures, but release the full-size drawing buffer.
-      canvas.width = canvas.height = 1
     },
   }
 }
@@ -242,9 +240,19 @@ window.addEventListener('pointermove', (e) => {
 window.addEventListener('blur', rest)
 document.documentElement.addEventListener('pointerleave', rest)
 
-export function Scene({ motion }: { motion: boolean }) {
+export function Scene({ motion, covered }: { motion: boolean; covered: boolean }) {
   const baseView = useRef<HTMLDivElement>(null)
   const weather = useRef<HTMLCanvasElement>(null)
+  const idle = useRef(false)
+  // Rain on until the globe has faded in, then stop drawing behind it.
+  useEffect(() => {
+    if (!covered) {
+      idle.current = false
+      return
+    }
+    const timer = setTimeout(() => (idle.current = true), 450)
+    return () => clearTimeout(timer)
+  }, [covered])
   useEffect(() => {
     const rain = weather.current!
     const fallback = baseView.current!
@@ -311,6 +319,16 @@ export function Scene({ motion }: { motion: boolean }) {
     })
     function tick(time: number) {
       frame = requestAnimationFrame(tick)
+      if (idle.current) {
+        prev = 0
+        return
+      }
+      // Coming back, the camera opens where the pointer is instead of swinging to it.
+      if (!prev) {
+        x = pointer.x
+        y = pointer.y
+        paint()
+      }
       const d = Math.min((time - prev) / 1000, 0.05)
       if (d < 1 / 65) return
       prev = time
@@ -356,7 +374,7 @@ export function Scene({ motion }: { motion: boolean }) {
       closed = true
       cancelAnimationFrame(frame)
       obs.disconnect()
-      view?.detach()
+      view?.canvas.remove()
       fallback.style.visibility = ''
       ctx.clearRect(0, 0, w, h)
     }

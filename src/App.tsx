@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Globe, preloadGlobe } from './Globe'
+import { Globe } from './Globe'
 import { Scene, prepareScene } from './Scene'
 import { Icon } from './Icon'
 import { Monogram, Wordmark } from './Wordmark'
@@ -111,12 +111,15 @@ function Clock() {
   )
 }
 function Home() {
-  const [view, setView] = useState<'globe' | 'city'>()
-  const globe = view === 'globe'
+  const [globe, setGlobe] = useState(false)
+  // Both scenes stay in place once the globe is needed, so switching only fades between them.
+  const [near, setNear] = useState(false)
   const [motion, setMotion] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const approach = () => setNear(true)
   return (
-    <section id="home" aria-label="Introduction" className={globe ? 'cosmos' : view ? 'taipei switched' : 'taipei'}>
-      {!globe && <Scene motion={motion} />}
+    <section id="home" aria-label="Introduction" className={globe ? 'cosmos' : 'taipei'}>
+      <Scene motion={motion} covered={globe} />
+      {near && <div className="space" />}
       <div className="frame hero">
         <div className="intro">
           <p className="eyebrow">Senior AI Engineer</p>
@@ -129,7 +132,7 @@ function Home() {
             Explore my work <Icon name="arrow" />
           </a>
         </div>
-        {globe && <Globe />}
+        {near && <Globe />}
       </div>
       <div className="below">
         <div className="social-bar">
@@ -152,9 +155,12 @@ function Home() {
           <button
             className="switch"
             aria-label={globe ? 'Show Taipei' : 'Show globe'}
-            onPointerEnter={globe ? undefined : preloadGlobe}
-            onFocus={globe ? undefined : preloadGlobe}
-            onClick={() => setView(globe ? 'city' : 'globe')}
+            onPointerEnter={approach}
+            onFocus={approach}
+            onClick={() => {
+              approach()
+              setGlobe(!globe)
+            }}
           >
             <Icon name={globe ? 'city' : 'globe'} />
             {globe ? 'Taipei' : 'Globe'}

@@ -437,7 +437,7 @@ body:has(:focus-visible) nav a span::after {
 .navigated :is(.intro > *, .below) {
   animation: enter 0.32s var(--ease) backwards;
 }
-.navigated .taipei:not(.switched) .scene {
+.navigated .scene {
   animation: none;
 }
 .chapter {

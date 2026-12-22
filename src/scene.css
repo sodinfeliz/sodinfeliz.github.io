@@ -38,22 +38,61 @@
 .still svg + svg {
   transform-origin: 78.2% 100%;
 }
-.cosmos {
-  background: radial-gradient(ellipse at 75% 46%, #1b343b, transparent 55%), #060d11;
-}
-.cosmos:before,
-.cosmos:after {
+/* The night sky covers the Taipei scene. Switching only changes opacity, which needs no repaint.
+   The planet also waits for its first frame, so it never fades in empty. */
+.space,
+.space:before,
+#home:after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-.cosmos:before {
+.space {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 75% 46%, #1b343b, transparent 55%), #060d11;
+}
+.space,
+.planet,
+.rotate,
+.reset,
+.fallback,
+.scope:after,
+#home:after {
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity;
+  transition:
+    opacity 0.4s ease-out,
+    visibility 0s 0.4s;
+}
+.cosmos .space,
+.cosmos .planet.shown,
+.cosmos :is(.rotate, .reset, .fallback),
+.cosmos .scope:after,
+#home.cosmos:after {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+/* A tap can add the globe and show it in the same frame. */
+@starting-style {
+  .cosmos .space,
+  .cosmos :is(.rotate, .fallback),
+  .cosmos .scope:after {
+    opacity: 0;
+  }
+}
+.cosmos .scene {
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+}
+.space:before {
   background: url('/work/stars.webp') center/cover;
   mix-blend-mode: screen;
   mask-image: linear-gradient(100deg, #0004, #0002 33%, #000c 64%);
 }
-.cosmos:after {
+#home:after {
   background: linear-gradient(90deg, #060d11cf, transparent 64%),
     linear-gradient(transparent 71%, #040a0fd9);
 }
@@ -67,7 +106,7 @@
   align-items: center;
   pointer-events: none;
 }
-.cosmos .below {
+.below {
   z-index: 2;
 }
 .scope {
@@ -82,13 +121,6 @@
   aspect-ratio: 1;
   left: 1%;
   top: 3%;
-  animation: planet-in 1.4s var(--ease) backwards;
-}
-@keyframes planet-in {
-  from {
-    transform: scale(0.92) rotate(-5deg);
-    opacity: 0;
-  }
 }
 .planet:before {
   content: '';
@@ -218,13 +250,13 @@
     container-type: size;
     align-items: end;
   }
-  .cosmos {
+  .space {
     background: linear-gradient(#101e27, #060d11 50%);
   }
-  .cosmos:before {
+  .space:before {
     mask-image: linear-gradient(black, transparent 48%);
   }
-  .cosmos:after {
+  #home:after {
     display: none;
   }
   .scope {
@@ -271,7 +303,7 @@
   .scene {
     --fade: linear-gradient(transparent 53%, var(--bg) 93%);
   }
-  .cosmos {
+  .space {
     background: linear-gradient(#101e27, #060d11 30%);
   }
 }
