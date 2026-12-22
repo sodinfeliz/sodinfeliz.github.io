@@ -96,6 +96,8 @@ const vertex = `
   }`
 const fragment = `
   precision mediump float;
+  // hue-rotate(13deg) saturate(.87). A CSS filter would run over the whole scene on every rain frame.
+  const mat3 grade=mat3(.838,.060,-.122,-.031,.984,.249,.193,-.044,.873);
   uniform sampler2D tex;
   uniform vec2 gaze;
   uniform float subject;
@@ -110,7 +112,7 @@ const fragment = `
     rgb+=subject*light*vec3(.15,.34,.2)*gaze.x;
     float glint=1.-smoothstep(.0,.16,abs(uv.x-.78-gaze.x*.12));
     rgb+=subject*glint*vec3(.12,.22,.23)*c.b;
-    gl_FragColor=vec4(rgb,1.);
+    gl_FragColor=vec4(grade*clamp(rgb,0.,1.),1.);
   }`
 
 function createRenderer(canvas: HTMLCanvasElement, images: HTMLImageElement[]) {
@@ -237,12 +239,12 @@ export function Scene({ motion }: { motion: boolean }) {
       y = 0,
       tx = 0,
       ty = 0
-    const drops = Array.from({ length: 620 }, () => ({
-      u: Math.random(),
-      v: Math.random(),
-      z: Math.random() ** 2,
-      s: Math.random(),
-    }))
+    const drops = Array.from({ length: 620 }, () => {
+      const z = Math.random() ** 2
+      const s = Math.random()
+      // Drops of a similar depth and brightness share one stroke.
+      return { u: Math.random(), v: Math.random(), z, s, group: Math.floor(z * 5) * 4 + Math.floor(s * 4) }
+    })
     function resize() {
       w = layer.clientWidth
       h = layer.clientHeight
@@ -291,8 +293,9 @@ export function Scene({ motion }: { motion: boolean }) {
       }
       ctx.clearRect(0, 0, w, h)
       const wind = -0.12 + x * 0.14
-      ctx.strokeStyle = '#c5f2ef'
+      ctx.strokeStyle = '#cceff5'
       const count = Math.min(drops.length, Math.floor((w * h) / 1750))
+      const strokes = Array.from({ length: 20 }, () => new Path2D())
       for (let i = 0; i < count; i++) {
         const a = drops[i]
         const v = (320 + 700 * a.z) * (1 + 0.35 * a.s)
@@ -301,13 +304,16 @@ export function Scene({ motion }: { motion: boolean }) {
         const px = a.u * (w + 80) - 40,
           py = a.v * (h + 50) - 25
         const len = v * 0.019
-        ctx.globalAlpha = (0.05 + 0.18 * a.s) * (0.4 + 0.6 * a.z)
-        ctx.lineWidth = 0.55 + a.z * 0.85
-        ctx.beginPath()
-        ctx.moveTo(px, py)
-        ctx.lineTo(px + wind * len, py + len)
-        ctx.stroke()
+        strokes[a.group].moveTo(px, py)
+        strokes[a.group].lineTo(px + wind * len, py + len)
       }
+      strokes.forEach((path, i) => {
+        const z = (Math.floor(i / 4) + 0.5) / 5,
+          s = ((i % 4) + 0.5) / 4
+        ctx.globalAlpha = (0.05 + 0.18 * s) * (0.4 + 0.6 * z)
+        ctx.lineWidth = 0.55 + z * 0.85
+        ctx.stroke(path)
+      })
     }
     const move = (e: PointerEvent) => {
       tx = (e.clientX / innerWidth) * 2 - 1

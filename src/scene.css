@@ -10,21 +10,23 @@
   pointer-events: none;
 }
 .scene {
+  /* Fade into the page with a gradient on top. A mask would be recomposited on every rain frame. */
+  --fade: linear-gradient(transparent 78%, var(--bg));
   height: min(78vw, 100%);
   overflow: hidden;
   isolation: isolate;
-  filter: hue-rotate(13deg) saturate(0.87);
   animation: settle 1.6s var(--ease) backwards;
-  mask-image: linear-gradient(black 78%, transparent);
 }
 .scene:after {
   content: '';
-  background: linear-gradient(#03080bd4, transparent 20%, transparent 66%, #060f1399),
-    linear-gradient(90deg, #040a0ed4, #0512167a 34%, transparent 55%);
+  background: var(--fade), linear-gradient(#04080bd4, transparent 20%, transparent 66%, #080e1499),
+    linear-gradient(90deg, #06090ed4, #0811177a 34%, transparent 55%);
 }
 /* The fallback enters the scene once the camera has positioned it. */
 .still {
   visibility: hidden;
+  /* The same grade as the WebGL shader. */
+  filter: hue-rotate(13deg) saturate(0.87);
 }
 .still svg {
   width: 100%;
@@ -208,11 +210,11 @@
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .scene {
+    --fade: linear-gradient(transparent 60%, var(--bg) 99%);
     height: min(119vw, 59svh);
-    mask-image: linear-gradient(black 60%, transparent 99%);
   }
   .scene:after {
-    background: linear-gradient(#03090cde, transparent 23%, transparent 56%, #07101580);
+    background: var(--fade), linear-gradient(#05090cde, transparent 23%, transparent 56%, #090f1580);
   }
   .globe-stage {
     grid-area: 1 / 1 / 2 / 2;
@@ -270,7 +272,7 @@
 }
 @media (max-width: 760px) and (max-height: 640px) {
   .scene {
-    mask-image: linear-gradient(black 53%, transparent 93%);
+    --fade: linear-gradient(transparent 53%, var(--bg) 93%);
   }
   .cosmos {
     background: linear-gradient(#101e27, #060d11 30%);
