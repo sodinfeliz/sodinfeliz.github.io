@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Tobiwa: Jump the Rings</title>
+  <meta name="description" content="A black and white reflex arcade for iPhone. Rings keep growing toward you. Tap to jump across them, and don’t let them touch you.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://elliotsu.com/tobiwa/">
+  <link rel="alternate" hreflang="en" href="https://elliotsu.com/tobiwa/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://elliotsu.com/tobiwa/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://elliotsu.com/tobiwa/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://elliotsu.com/tobiwa/">
+  <meta property="og:title" content="Tobiwa: jump before the ring touches you">
+  <meta property="og:description" content="Play a few rings right on the page. Coming soon to iPhone.">
+  <meta property="og:image" content="https://elliotsu.com/tobiwa/images/link.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/app-icon.png">
+  <link rel="apple-touch-icon" href="images/app-icon.png">
+  <link rel="stylesheet" href="tobiwa.css">
+  <script defer src="tobiwa.js"></script>
+</head>
+<body class="game">
+<canvas aria-hidden="true"></canvas>
+<h1 aria-label="Tobiwa">
+<svg class="wide" viewBox="0 0 1270 325" aria-hidden="true"><path d="M15 0H175M95 0V325"/><circle class="o" cx="320" cy="225" r="100"/><path d="M475 0V325"/><circle class="b" cx="575" cy="225" r="100"/><path d="M740 125V325"/><circle class="dot" cx="740" cy="33" r="15"/><path d="M795 125L855 325L915 125L975 325L1035 125"/><circle class="a" cx="1170" cy="225" r="100"/><path d="M1270 125V325"/></svg>
+<svg class="tall" viewBox="0 0 740 760" aria-hidden="true"><path d="M15 0H175M95 0V325"/><circle class="o" cx="320" cy="225" r="100"/><path d="M475 0V325"/><circle class="b" cx="575" cy="225" r="100"/><path d="M740 125V325"/><circle class="dot" cx="740" cy="33" r="15"/><path d="M265 560L325 760L385 560L445 760L505 560"/><circle class="a" cx="640" cy="660" r="100"/><path d="M740 560V760"/></svg>
+<span class="mean" id="leap" aria-hidden="true">jump</span><span class="mean" id="ring" aria-hidden="true">ring</span></h1>
+<p id="line"><span>Jump across the rings. Don’t let them touch you.</span></p>
+<footer>
+  <nav><a href="privacy/">Privacy</a><a href="support/">Support</a></nav>
+  <p><span>iPhone game, coming soon on the App Store</span></p>
+  <div><button id="sound" type="button" hidden></button><a href="zh/" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文</a></div>
+</footer>
+</body>
+</html>

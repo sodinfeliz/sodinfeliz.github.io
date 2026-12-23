@@ -87,4 +87,40 @@
   <url>
     <loc>https://elliotsu.com/strata/terms/</loc>
   </url>
+  <url>
+    <loc>https://elliotsu.com/tobiwa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elliotsu.com/tobiwa/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://elliotsu.com/tobiwa/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elliotsu.com/tobiwa/"/>
+  </url>
+  <url>
+    <loc>https://elliotsu.com/tobiwa/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elliotsu.com/tobiwa/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://elliotsu.com/tobiwa/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elliotsu.com/tobiwa/"/>
+  </url>
+  <url>
+    <loc>https://elliotsu.com/tobiwa/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elliotsu.com/tobiwa/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://elliotsu.com/tobiwa/zh/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elliotsu.com/tobiwa/support/"/>
+  </url>
+  <url>
+    <loc>https://elliotsu.com/tobiwa/zh/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elliotsu.com/tobiwa/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://elliotsu.com/tobiwa/zh/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elliotsu.com/tobiwa/support/"/>
+  </url>
+  <url>
+    <loc>https://elliotsu.com/tobiwa/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elliotsu.com/tobiwa/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://elliotsu.com/tobiwa/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elliotsu.com/tobiwa/privacy/"/>
+  </url>
+  <url>
+    <loc>https://elliotsu.com/tobiwa/zh/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elliotsu.com/tobiwa/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://elliotsu.com/tobiwa/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elliotsu.com/tobiwa/privacy/"/>
+  </url>
 </urlset>

@@ -25,6 +25,7 @@ Each app owns its static HTML, styles and assets. Preserve its visual identity, 
 | `public/unfurl/` | English and Traditional Chinese under `zh/` for home, roadmap, changelog, privacy and terms. Shared navigation lives in `nav.css` and `nav.js`. |
 | `public/strata/` | Traditional Chinese only. Home, privacy and terms live directly under `/strata/`. Use 選舉板塊 in public copy. |
 | `public/ember/` | Home in English and Traditional Chinese (`zh/`). Privacy and terms are in English. |
+| `public/tobiwa/` | English and Traditional Chinese under `zh/` for home, support and privacy. Home is one page that never scrolls, with a small game in `tobiwa.js`. The App Store links to support and privacy, so their addresses stay. |
 
 Unfurl’s support and privacy URLs are registered in App Store Connect. Coordinate any move of `/unfurl/`, `/unfurl/zh/` or either privacy page there first.
 
