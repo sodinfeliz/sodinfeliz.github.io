@@ -5,14 +5,8 @@
 .evidence {
   background: radial-gradient(ellipse at 24% 12%, #517f78, #1f4947 64%, #102c30);
 }
-.drafting {
-  background: radial-gradient(ellipse at 80% 72%, #335584, #192d4e 78%);
-}
 .classification {
   background: radial-gradient(ellipse at 82% 14%, #6f5a34, #38301f 72%);
-}
-.precheck {
-  background: linear-gradient(134deg, #6b4456, #46293a 70%);
 }
 .quality {
   background: radial-gradient(ellipse at 30% 0%, #4a8198, #25505f 45%, #142b37 100%);

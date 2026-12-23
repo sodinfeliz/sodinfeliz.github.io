@@ -24,6 +24,9 @@
 }
 
 /* The entry: two columns of answers, one of them lit. Sizes are in em of the card, 25 wide. */
+.demo.precheck {
+  background: radial-gradient(ellipse at 74% 0%, #5a2f44, #210f1a 80%);
+}
 .answer-wall {
   position: absolute;
   inset: 0;
@@ -36,35 +39,38 @@
 }
 .answer-wall > div {
   position: absolute;
-  left: 0.7em;
-  top: -7em;
-  width: 12em;
+  left: 1.2em;
+  top: -7.5em;
+  width: 11.8em;
   display: grid;
-  gap: 0.6em;
+  gap: 0.8em;
   transition: translate var(--glide);
 }
 .answer-wall > div + div {
-  left: 13.3em;
-  top: -9.6em;
+  left: 13.8em;
+  top: -10.1em;
 }
 .answer-wall > div > div {
   position: relative;
   height: 6.1em;
   padding: 0.95em 1.15em;
   color: #e9d3dc;
-  background: linear-gradient(168deg, #6d4759, #51303f);
-  border-radius: 0.6em;
-  box-shadow: inset 0 0 0 1px #ffd9e81f;
+  background: linear-gradient(168deg, #71475b, #482838);
+  border-radius: 1.1em;
+  box-shadow:
+    inset 0 0 0 1px #ffd9e821,
+    inset 0 1px 0 #ffe8f04d,
+    0 0.55em 1.3em #12060d8c;
 }
 /* Laid over a tile whose answer a document contradicts. */
 .answer-wall [data-flagged='true']::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: #2c1823;
+  background: #210f19;
   border: 0.16em solid #ff9dbd;
   border-radius: inherit;
-  box-shadow: 0 0.8em 2em #1a0a1380;
+  box-shadow: 0 0.9em 2.4em #0e0409d9;
 }
 .answer-wall :is(small, b, span) {
   position: relative;
@@ -104,10 +110,10 @@
   transition-delay: 0.25s;
 }
 .gallery a:is(:hover, :focus-visible) .answer-wall > div:first-child {
-  translate: 0 -2.6em;
+  translate: -1.7em -2.6em;
 }
 .gallery a:is(:hover, :focus-visible) .answer-wall > div + div {
-  translate: 0 -0.6em;
+  translate: -1.7em -0.6em;
 }
 
 /* The questionnaire, one card a section */

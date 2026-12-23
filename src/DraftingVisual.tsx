@@ -30,7 +30,12 @@ export function DraftingCover() {
           <div className="mail-strip">Hi! I have a few questions.</div>
         </div>
         {questions.map(({ text, by, seat, draft }, i) => (
-          <div key={text} data-by={by} style={{ '--n': i + 1, '--seat': seat } as CSSProperties}>
+          <div
+            key={text}
+            data-by={by}
+            data-seat={seat}
+            style={{ '--n': i + 1, '--seat': seat } as CSSProperties}
+          >
             <div className="mail-strip">
               <i>{i + 1}</i>
               <span>{text}</span>
@@ -48,7 +53,7 @@ export function DraftingCover() {
           </div>
         ))}
         <div style={{ '--n': 5 } as CSSProperties}>
-          <div className="mail-strip" />
+          <div className="mail-strip">Thank you so much!</div>
         </div>
       </div>
     </div>

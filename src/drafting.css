@@ -26,34 +26,37 @@
   box-shadow: 0 0.9em 2.4em #08193466;
 }
 
-/* The entry, 25em wide. */
+/* The entry, 25em wide. One question is lit, and on hover the AI's two turn over to their drafts. */
+.demo.drafting {
+  background: radial-gradient(ellipse at 74% 0%, #24457a, #0e1c35 80%);
+}
 .mail-strips {
+  --lit: #a9cbff;
   position: absolute;
   inset: 0;
   font-size: 4cqw;
-  color: var(--ink);
-  rotate: -3deg;
-  scale: 1.04;
+  rotate: -5deg;
 }
 .gallery a:is(:hover, :focus-visible) .mail-strips {
-  scale: 1.04;
+  scale: none;
 }
 .mail-strips > div {
   position: absolute;
-  left: 2.5em;
-  top: calc(-0.55em + var(--n, 0) * 3.72em);
-  width: 21.2em;
-  height: 3.6em;
+  left: 1.6em;
+  top: calc(50% - 12.4em + var(--n, 0) * 4.55em);
+  width: 20em;
+  height: 3.95em;
 }
 .mail-strips > [data-by='ai'] {
-  left: 0.4em;
+  left: 0.8em;
+  width: 21.4em;
   transform-style: preserve-3d;
   transform: perspective(40em) rotateX(0deg);
   transition: transform 0.7s calc(var(--seat) * 0.14s) cubic-bezier(0.45, 0, 0.15, 1);
 }
 .mail-strips > [data-by='staff'] {
-  left: 3em;
-  width: 23em;
+  left: 2.6em;
+  width: 24em;
   transition: opacity 0.4s;
 }
 .mail-strip {
@@ -62,50 +65,50 @@
   display: flex;
   align-items: center;
   gap: 0.7em;
-  padding: 0 0.8em;
-  font-weight: 480;
+  padding: 0 0.95em;
+  font-weight: 560;
   white-space: nowrap;
-  color: #6c82a5;
-  background: var(--paper);
+  color: #b9cdec;
+  background: linear-gradient(168deg, #34568d, #213c69);
+  border-radius: 1.1em;
   backface-visibility: hidden;
-  box-shadow: 0 0.4em 1.2em #08193466;
+  box-shadow:
+    inset 0 0 0 1px #cfe1ff24,
+    inset 0 1px 0 #e6f0ff4d,
+    0 0.55em 1.3em #040c1c8c;
 }
 .mail-strip span {
   font-size: 0.93em;
-  font-weight: 560;
-  color: var(--ink);
 }
 .mail-strip i {
-  flex: 0 0 1.75em;
-  height: 1.75em;
+  flex: 0 0 2em;
+  height: 2em;
   display: grid;
   place-items: center;
   font:
-    600 0.8em 'Space Grotesk',
+    600 0.84em 'Space Grotesk',
     sans-serif;
-  color: #fff;
-  background: #2d64b4;
+  color: #dbe8ff;
+  background: #0f2243;
   border-radius: 50%;
 }
-[data-by='staff'] > .mail-strip {
-  background: #38588a;
+.mail-strips > [data-seat='1'][data-by='ai'] .mail-strip,
+.mail-strips .mail-back {
+  color: #fff;
+  background: #0c1a34;
+  box-shadow:
+    inset 0 0 0 0.15em var(--lit),
+    0 0.9em 2.4em #030914d9;
 }
-[data-by='staff'] > .mail-strip span {
-  color: var(--paper);
-}
-[data-by='staff'] > .mail-strip i {
-  color: #10264a;
-  background: #a9cbff;
-}
-.mail-back {
-  background: #a4f0cb;
-  transform: rotateX(180deg);
-}
-.mail-back span {
-  color: #07312a;
-}
+.mail-strips > [data-seat='1'][data-by='ai'] i,
 .mail-back i {
-  background: #0f5a45;
+  color: #0c1a34;
+  background: var(--lit);
+}
+.mail-strips > [data-seat][data-by='ai'] .mail-back {
+  --lit: var(--mint);
+  background: #0b2226;
+  transform: rotateX(180deg);
 }
 .mail-back svg {
   width: 1.2em;

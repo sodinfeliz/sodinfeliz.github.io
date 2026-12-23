@@ -26,97 +26,120 @@
 }
 
 /* The entry, 25em wide. */
+.demo.classification {
+  background: radial-gradient(ellipse at 74% 0%, #57431f, #1d160a 80%);
+}
 .binder {
+  --edge: inset 0 0 0 1px #ffedc821, inset 0 1px 0 #fff3d64d;
+  --slide: 0.6s cubic-bezier(0.45, 0, 0.15, 1);
   position: absolute;
   inset: 0;
   font-size: 4cqw;
+  rotate: -5deg;
 }
 .gallery a:is(:hover, :focus-visible) .binder {
   scale: none;
 }
 .binder .place-page {
-  width: 4.25em;
+  width: 5em;
+  stroke: #c9b483;
+  border-radius: 0.55em;
+  background: linear-gradient(168deg, #5b4a2a, #3a2e18);
+  box-shadow:
+    var(--edge),
+    0 0.55em 1.3em #0c08028c;
+}
+.binder [fill] {
+  fill: #ffdf9a3d;
 }
 .binder > .place-page {
   position: absolute;
-  left: 1.4em;
-  top: 1.75em;
-  rotate: -9deg;
-  filter: brightness(0.82);
+  left: 1.3em;
+  top: -0.6em;
+  rotate: -7deg;
 }
 .binder > .place-page[data-page='policy'] {
-  left: -1.1em;
-  top: 12.2em;
-  rotate: -14deg;
-  filter: brightness(0.7);
+  left: -2em;
+  top: 14em;
+  rotate: -9deg;
 }
 .binder > .place-page[data-page='report'] {
-  left: 4.4em;
-  top: 13em;
-  rotate: 8deg;
+  left: 3.9em;
+  top: 14.8em;
+  rotate: 6deg;
 }
 .binder-sheet {
   position: absolute;
   z-index: calc(5 - var(--n));
-  left: 9em;
-  top: calc(2.7em + var(--n) * 0.19em);
-  bottom: 0;
-  width: calc(9.75em + var(--n) * 0.25em);
-  background: color-mix(in srgb, #fdf6e6, #b8a981 calc(var(--n) * 16%));
-  box-shadow: 0.1em 0 0.5em #1a130540;
+  left: 8.2em;
+  top: calc(1.6em + var(--n) * 0.22em);
+  bottom: -4em;
+  width: calc(9.9em + var(--n) * 0.28em);
+  border-radius: 0.8em;
+  background: color-mix(in srgb, #4d3e22, #221a0b calc(var(--n) * 18%));
+  box-shadow:
+    inset -1px 0 0 #ffedc833,
+    0.1em 0 0.5em #0c080273;
 }
 .binder-sheet span {
   position: absolute;
   z-index: -1;
-  left: calc(100% - 0.5em);
-  top: calc(1.3em + var(--n) * 3.45em);
-  width: 6.4em;
-  padding-left: 1.1em;
-  font-size: 0.78em;
+  left: calc(100% - 0.8em - var(--n) * 0.3em);
+  top: calc(1em + var(--n) * 3.5em);
+  width: 7em;
+  padding-left: calc(1.45em + var(--n) * 0.24em);
+  font-size: 0.94em;
   font-weight: 600;
-  line-height: 3.1em;
-  color: #2c220d;
-  background: color-mix(in srgb, #e3c98f, #96773a calc(var(--n) * 22%));
-  border-radius: 0 0.6em 0.6em 0;
-  box-shadow: 0 0.2em 0.6em #1a130566;
+  line-height: 3em;
+  color: #eadbb5;
+  background: linear-gradient(168deg, #6a5630, #453719);
+  border-radius: 0 0.8em 0.8em 0;
+  box-shadow:
+    var(--edge),
+    0 0.4em 1em #0c080280;
 }
 .binder-sheet:nth-of-type(4) span {
-  background: #ffd98f;
+  color: #2a1f08;
+  background: var(--amber);
 }
 .binder-loose {
   position: absolute;
   z-index: 6;
-  left: 2.5em;
-  top: 7em;
-  rotate: -7deg;
+  left: 0.95em;
+  top: 6.7em;
+  rotate: -3deg;
 }
 .binder-loose .place-page {
+  stroke: #ffe6b3;
+  background: #1f1709;
   box-shadow:
     0 0 0 0.16em var(--amber),
-    0 0.35em 1em #1a130566;
+    0 0.9em 2.4em #080500d9;
 }
 .binder-front {
   position: absolute;
   z-index: 7;
-  left: 7.25em;
-  top: 2.5em;
-  width: 10.75em;
-  stroke: #a79a7c;
+  left: 6.9em;
+  top: 1.4em;
+  width: 11.4em;
+  stroke: #c9b483;
   stroke-width: 1.1;
   stroke-linecap: round;
   fill: none;
-  border-radius: 0.14em;
-  background: #fdf6e6;
-  box-shadow: 0 0.35em 1.2em #1a130580;
+  border-radius: 0.8em;
+  background: linear-gradient(168deg, #5f4d2c, #382c16);
+  box-shadow:
+    var(--edge),
+    0 0.7em 1.8em #0c0802a6;
 }
 .binder-loose,
 .binder-sheet span {
   transition:
-    translate 0.6s cubic-bezier(0.45, 0, 0.15, 1),
-    rotate 0.6s cubic-bezier(0.45, 0, 0.15, 1);
+    translate var(--slide),
+    rotate var(--slide);
 }
 .gallery a:is(:hover, :focus-visible) .binder-loose {
-  translate: 5.6em 0;
+  translate: 7em 0;
   rotate: 0deg;
 }
 .gallery a:is(:hover, :focus-visible) .binder-sheet:nth-of-type(4) span {
