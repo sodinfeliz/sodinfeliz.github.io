@@ -323,7 +323,6 @@ export function Projects() {
     return () => window.removeEventListener('hashchange', change)
   }, [])
   const featured = items === all ? all[0] : undefined
-  const isLarge = (p: Project) => items === all && (p.id === 'strata' || p.id === 'palms')
   const upcoming = items[active ? (items.indexOf(active) + 1) % items.length : 0]
   function selectCategory(category: string) {
     history.replaceState({ ...history.state, category }, '')
@@ -355,11 +354,11 @@ export function Projects() {
           ))}
         </div>
       </div>
-      <div className={featured ? 'gallery overview' : 'gallery'} key={filter}>
+      <div className="gallery" key={filter}>
         {items.map((p) => (
           <a
             key={p.id}
-            className={p === featured ? 'featured' : isLarge(p) ? 'large' : undefined}
+            className={p === featured ? 'featured' : undefined}
             href={'#projects/' + p.id}
             aria-haspopup="dialog"
             onClick={(e) => {
@@ -383,7 +382,6 @@ export function Projects() {
               <div className="caption">
                 <div>
                   <h2 lang={p.lang}>{p.title}</h2>
-                  {isLarge(p) && <p>{p.headline}</p>}
                   <span>{p.client}</span>
                 </div>
                 <Icon name="plus" />

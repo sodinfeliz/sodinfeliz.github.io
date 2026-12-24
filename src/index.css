@@ -555,18 +555,6 @@ small,
   gap: clamp(34px, 3vw, 52px) clamp(18px, 2vw, 34px);
   animation: enter 0.45s var(--ease);
 }
-/* Below the lead project, the first row holds two and the others three. */
-@media (min-width: 1121px) {
-  .overview {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .overview > a:not(.featured) {
-    grid-column: span 2;
-  }
-  .overview > a.large {
-    grid-column: span 3;
-  }
-}
 .featured {
   grid-column: 1 / -1;
   display: grid;
@@ -661,16 +649,6 @@ small,
 }
 .gallery a:is(:hover, :focus-visible) .caption .icon {
   transform: rotate(90deg);
-}
-.large .cover {
-  aspect-ratio: 1.6;
-}
-.large .caption {
-  --project-size: clamp(22px, 2vw, 34px);
-  align-items: start;
-}
-.large .caption p {
-  margin-bottom: 6px;
 }
 .strata {
   --paper: url('/strata/images/paper.svg');
