@@ -2,7 +2,7 @@
 const $=q=>document.querySelector(q),B=document.body,ZH=document.documentElement.lang!=='en',TAU=Math.PI*2,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cv=$('canvas'),x=cv.getContext('2d'),line=$('#line span'),root=document.currentScript.src.replace(/[^/]*$/,'');
 const say=s=>{if(line.textContent!==s)line.textContent=s},T=(en,zh)=>ZH?zh:en;
-const RULE=T('Tap to jump across the rings. Don’t let them touch you.','點哪裡就跳到哪裡，別讓圈碰到你。'); // the page itself keeps the rule without the tap, for whoever cannot tap here
+const RULE=T('Tap to jump across the rings. Don’t let them touch you.','點哪裡就跳到哪裡，別被圈碰到。'); // the page itself keeps the rule without the tap, for whoever cannot tap here
 
 // MARK: where things are. The name is drawn in the page, and U is the radius of its rings.
 let W,H,U,R,home,letters,P=null,upright,spot; // spot: where the picture of a run is drawn, the i's dot, or upright the middle of the name, so that no ring is cut
