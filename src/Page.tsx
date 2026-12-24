@@ -74,24 +74,21 @@ export function About() {
           <h1>I look closely at</h1>
         </div>
         <p>
-          I’m Elliot, an AI engineer in Taipei. I build tools that let people check a model’s work, and
-          iPhone apps about what I’m curious about.
+          I’m Elliot, an AI engineer in Taipei with a background in applied mathematics. I like turning
+          complicated things into something people can see and check for themselves, both at work and in
+          the iPhone apps I design, build and ship on my own in my spare time.
         </p>
       </div>
       <div className="looks">
         {looks.map(({ id, year, end, text, Cover }, i) => (
-          <a
+          <button
             key={id}
+            type="button"
             className={i === open ? 'open' : undefined}
-            href={base + 'work/#projects/' + id}
+            aria-expanded={i === open}
             onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(i)}
-            onFocus={(e) => e.currentTarget.matches(':focus-visible') && setOpen(i)}
-            onClick={(e) => {
-              // A first tap opens the row, a second goes to its project.
-              if (i === open) return
-              e.preventDefault()
-              setOpen(i)
-            }}
+            onFocus={() => setOpen(i)}
+            onClick={() => setOpen(i)}
           >
             <span className="look-art" aria-hidden="true">
               <Cover />
@@ -99,7 +96,7 @@ export function About() {
             <b>{end}</b>
             <small>{year}</small>
             <span className="look-text">{text}</span>
-          </a>
+          </button>
         ))}
       </div>
     </section>
