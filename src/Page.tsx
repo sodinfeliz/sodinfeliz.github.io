@@ -1,56 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Icon, Brand } from './Icon'
 import { SkillDiagram } from './SkillDiagram'
+import { EvidenceCover } from './EvidenceVisual'
+import { InspectionCover } from './InspectionVisual'
+import { PalmsCover } from './PalmsVisual'
+import { StrataCover } from './StrataVisual'
+import { UnfurlCover } from './UnfurlVisual'
 
 const base = import.meta.env.BASE_URL
 const github = 'https://github.com/sodinfeliz'
 const email = 'elliotsu.dev@gmail.com'
-type Day = { date: string; count: number; level: number }
-function Activity() {
-  const [days, setDays] = useState<Day[]>()
-  useEffect(() => {
-    const request = new AbortController()
-    const timer = setTimeout(() => request.abort(), 6500)
-    fetch('https://github-contributions-api.jogruber.de/v4/sodinfeliz?y=last', {
-      signal: request.signal,
-      referrerPolicy: 'no-referrer',
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (!Array.isArray(data.contributions)) throw Error()
-        setDays(data.contributions.slice(-364))
-      })
-      .catch(() => setDays([]))
-      .finally(() => clearTimeout(timer))
-    return () => {
-      clearTimeout(timer)
-      request.abort()
-    }
-  }, [])
-  return (
-    <div className="activity">
-      <a className="inline" href={github} target="_blank" rel="noreferrer">
-        <Brand name="GitHub" /> GitHub activity <Icon name="external" />
-      </a>
-      {days?.length ? (
-        <>
-          <div className="heatmap" aria-hidden="true">
-            {days.map((d) => (
-              <i key={d.date} data-level={d.level} title={d.date + ' · ' + d.count + ' contributions'} />
-            ))}
-          </div>
-          <p>
-            {days.reduce((n, d) => n + d.count, 0).toLocaleString('en-US')} contributions over{' '}
-            {days.length} days
-          </p>
-        </>
-      ) : (
-        <p>{days ? 'View my latest contributions on GitHub.' : 'Loading contributions…'}</p>
-      )}
-    </div>
-  )
-}
-
 export function Socials() {
   return (
     <div className="socials">
@@ -68,43 +27,80 @@ export function Socials() {
     </div>
   )
 }
+const looks = [
+  {
+    id: 'palms',
+    year: '2019',
+    end: 'trees from the air.',
+    text: 'My first models counted oil palms in drone imagery, for a master’s in applied mathematics.',
+    Cover: PalmsCover,
+  },
+  {
+    id: 'inspection',
+    year: '2023',
+    end: 'solder joints.',
+    text: 'When a machine flagged a circuit board, my tools gave it a second look.',
+    Cover: InspectionCover,
+  },
+  {
+    id: 'evidence',
+    year: '2025',
+    end: 'lines on a page.',
+    text: 'For legal teams, I linked every answer to the place it came from.',
+    Cover: EvidenceCover,
+  },
+  {
+    id: 'unfurl',
+    year: '2026',
+    end: 'every flag there is.',
+    text: 'Unfurl teaches the flags of the world, five a day.',
+    Cover: UnfurlCover,
+  },
+  {
+    id: 'strata',
+    year: '2026',
+    end: 'how my home votes.',
+    text: 'Strata draws Taiwan’s elections, village by village.',
+    Cover: StrataCover,
+  },
+]
 export function About() {
+  const [open, setOpen] = useState(0)
   return (
-    <section id="about" className="chapter">
-      <div className="about-banner">
-        <img src={base + 'work/palms.webp'} alt="Aerial survey of an oil palm plantation" />
-        <div className="frame">
+    <section id="about" className="chapter frame">
+      <div className="about-head">
+        <div>
           <p className="eyebrow">About me</p>
-          <h1>
-            My first models
-            <br />
-            counted trees.
-          </h1>
-          <a className="inline" href={base + 'work/#projects/palms'}>
-            Explore the project <Icon name="arrow" />
-          </a>
+          <h1>I look closely at</h1>
         </div>
-        <span className="legend">
-          <i />
-          Each dot marks one oil palm
-        </span>
+        <p>
+          I’m Elliot, an AI engineer in Taipei. I build tools that let people check a model’s work, and
+          iPhone apps about what I’m curious about.
+        </p>
       </div>
-      <div className="frame about">
-        <div className="bio">
-          <p>
-            I’m Elliot, an AI engineer based in Taipei. For my master’s in applied mathematics, I used
-            drone imagery to count oil palms and look for signs of disease.
-          </p>
-          <p>
-            Since then, I’ve worked with factory inspectors and legal teams. I like building tools that
-            let people check a model’s work, right down to a solder joint or a line on a scanned page.
-          </p>
-          <p>
-            Outside work, I make iPhone apps. Two of them grew out of my fascination with maps, from the
-            flags of the world to the way Taiwan votes.
-          </p>
-        </div>
-        <Activity />
+      <div className="looks">
+        {looks.map(({ id, year, end, text, Cover }, i) => (
+          <a
+            key={id}
+            className={i === open ? 'open' : undefined}
+            href={base + 'work/#projects/' + id}
+            onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(i)}
+            onFocus={(e) => e.currentTarget.matches(':focus-visible') && setOpen(i)}
+            onClick={(e) => {
+              // A first tap opens the row, a second goes to its project.
+              if (i === open) return
+              e.preventDefault()
+              setOpen(i)
+            }}
+          >
+            <span className="look-art" aria-hidden="true">
+              <Cover />
+            </span>
+            <b>{end}</b>
+            <small>{year}</small>
+            <span className="look-text">{text}</span>
+          </a>
+        ))}
       </div>
     </section>
   )

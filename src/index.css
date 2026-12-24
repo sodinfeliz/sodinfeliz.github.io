@@ -972,61 +972,11 @@ article small {
   color: var(--mint);
 }
 
-/* Personal story */
-.about,
+/* Expertise */
 .split {
   display: grid;
   grid-template-columns: 50% 42%;
   justify-content: space-between;
-}
-.chapter .bio p:first-child {
-  color: var(--ink);
-  font-size: clamp(19px, 1.52vw, 26px);
-  line-height: 1.5;
-}
-.bio p + p {
-  margin-top: 1.1em;
-}
-.activity {
-  border-top: 1px solid var(--line);
-  border-image: var(--divider) 1;
-  padding-top: 20px;
-  margin-top: 30px;
-}
-.activity .inline {
-  color: var(--ink);
-}
-.activity .inline:hover {
-  color: var(--mint);
-}
-.activity p:not(.eyebrow, .availability) {
-  font-size: 13px;
-  margin-top: 10px;
-  color: var(--sub);
-}
-.heatmap {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(7, 1fr);
-  gap: 3px;
-  margin-top: 12px;
-}
-.heatmap i {
-  aspect-ratio: 1;
-  border-radius: 2px;
-  background: #ffffff0d;
-}
-.heatmap [data-level='1'] {
-  background: #235448;
-}
-.heatmap [data-level='2'] {
-  background: #3e9775;
-}
-.heatmap [data-level='3'] {
-  background: #56ce98;
-}
-.heatmap [data-level='4'] {
-  background: var(--mint);
 }
 .split {
   grid-template-columns: 35% 58%;
@@ -1213,9 +1163,6 @@ footer .icon {
   .split {
     grid-template-columns: 34% 60%;
   }
-  .about {
-    grid-template-columns: 44% 50%;
-  }
 }
 @media (max-width: 940px) {
   nav {
@@ -1238,17 +1185,12 @@ footer .icon {
   .case {
     grid-template-columns: 41% 59%;
   }
-  .split,
-  .about {
+  .split {
     grid-template-columns: 1fr;
     gap: 42px;
   }
   .split > div:first-child {
     position: static;
-  }
-
-  .bio p {
-    max-width: 68ch;
   }
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
@@ -1595,12 +1537,6 @@ footer .icon {
   .cover {
     aspect-ratio: 1.35;
   }
-  .heatmap {
-    gap: 2px;
-  }
-  .heatmap i {
-    border-radius: 1px;
-  }
   footer .socials svg {
     width: 17px;
     height: 17px;
@@ -1634,20 +1570,6 @@ footer .icon {
 main:has(.chapter) {
   background: radial-gradient(ellipse at 0 20%, #12302d6b, transparent 54%);
 }
-#about {
-  padding-top: 0;
-}
-.about-banner {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: clamp(430px, 57svh, 690px);
-  padding: calc(var(--mast) + 35px) 0 68px;
-  margin-bottom: clamp(40px, 6vh, 72px);
-}
-.about-banner > img,
-.about-banner:after,
 .horizon,
 .horizon:before,
 .horizon:after {
@@ -1656,48 +1578,6 @@ main:has(.chapter) {
   width: 100%;
   height: 100%;
   z-index: -1;
-}
-.about-banner > img {
-  object-fit: cover;
-  object-position: center;
-  filter: saturate(0.95) brightness(1.16);
-}
-.about-banner:after {
-  content: '';
-  background: linear-gradient(90deg, #041011f7 3%, #061013cf 32%, transparent 75%),
-    linear-gradient(#060e11e6, transparent 32%, #060d1020 69%, var(--bg));
-}
-.about-banner h1 {
-  margin-bottom: 23px;
-  font-size: clamp(54px, 5.7vw, 100px);
-}
-.legend {
-  position: absolute;
-  right: var(--side);
-  bottom: 44px;
-  color: #f4f7ee;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.legend i {
-  background: #e7bc48;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-.about .activity {
-  margin: 0;
-  padding: 0;
-  border: none;
-  align-self: start;
-}
-.about .activity .inline {
-  min-height: 28px;
-}
-.about .heatmap {
-  margin-top: 23px;
 }
 .field {
   background: radial-gradient(ellipse closest-side, #1c756824, transparent);
@@ -1805,27 +1685,8 @@ main:has(.chapter) {
     top: auto;
     margin-bottom: 12px;
   }
-  .about .activity {
-    max-width: 560px;
-  }
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  .about-banner {
-    min-height: 410px;
-    padding-bottom: 80px;
-  }
-  .about-banner h1 {
-    font-size: clamp(32px, 10.6vw, 54px);
-  }
-  .about-banner:after {
-    background: linear-gradient(90deg, #041011da, transparent 120%),
-      linear-gradient(#061013bf, transparent 22%, #07101370 76%, var(--bg));
-  }
-  .legend {
-    right: auto;
-    left: var(--side);
-    bottom: 23px;
-  }
   .positions summary:before {
     top: 33px;
   }

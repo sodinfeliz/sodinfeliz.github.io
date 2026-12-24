@@ -1,0 +1,165 @@
+/* About: one headline, finished by five rows. The page fits one screen. */
+#about {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 0;
+  padding-block: calc(var(--mast) + clamp(12px, 4.5vh, 64px)) clamp(20px, 4.5vh, 48px);
+}
+.about-head {
+  display: grid;
+  grid-template-columns: 1fr 37%;
+  gap: 40px;
+  align-items: last baseline;
+}
+.chapter .about-head > p {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.5;
+}
+.looks {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: clamp(12px, 2.5vh, 26px);
+  border-top: 1px solid var(--line);
+}
+.looks > a {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  transition: flex-grow 0.6s var(--ease);
+}
+.looks > .open {
+  flex-grow: 4;
+}
+.looks > a > b {
+  position: absolute;
+  z-index: 1;
+  top: clamp(5px, 1.5vh, 20px);
+  left: 0;
+  color: #7f9294;
+  font:
+    600 clamp(20px, min(3.5vw, 4.9vh), 60px) / 1.15 'Space Grotesk',
+    sans-serif;
+  letter-spacing: -0.045em;
+  transition: color 0.3s;
+}
+.looks > .open > b {
+  color: var(--mint);
+}
+.looks > a > small {
+  position: absolute;
+  top: clamp(12px, 2.6vh, 34px);
+  right: 0;
+  transition: opacity 0.2s;
+}
+.looks > .open > small {
+  opacity: 0;
+}
+.look-text {
+  position: absolute;
+  bottom: clamp(12px, 3vh, 28px);
+  left: 0;
+  max-width: 38ch;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.looks > .open > .look-text {
+  opacity: 1;
+  transition: opacity 0.4s 0.25s;
+}
+.look-art {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 54%;
+  overflow: hidden;
+  opacity: 0;
+  mask: linear-gradient(90deg, transparent, #000 34%);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 34%);
+  transition: opacity 0.35s;
+}
+.looks > .open > .look-art {
+  opacity: 1;
+}
+.look-art > .cover {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 1.24;
+  border-radius: 0;
+  translate: 0 -50%;
+}
+@media (max-width: 940px) {
+  .about-head {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .chapter .about-head > p {
+    max-width: 60ch;
+    margin: 0;
+    font-size: 16px;
+  }
+  .looks > a > small {
+    display: none;
+  }
+  .look-art {
+    top: 6.4vh;
+    bottom: 78px;
+    width: 100%;
+    border-radius: 12px;
+    mask: none;
+    -webkit-mask: none;
+  }
+  .look-text {
+    bottom: 16px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 760px) {
+  #about {
+    padding-block: calc(var(--mast) + 2vh) 20px;
+  }
+  #about h1 {
+    font-size: 8.3vw;
+    white-space: nowrap;
+  }
+  #about .eyebrow {
+    margin-bottom: 8px;
+  }
+  .chapter .about-head > p {
+    font-size: 15px;
+    line-height: 1.42;
+  }
+  .looks > a > b {
+    top: 1.1vh;
+    font-size: clamp(18px, 3.4vh, 30px);
+  }
+  .looks > .open {
+    flex-grow: 5;
+  }
+  .look-text {
+    bottom: 10px;
+    font-size: 14px;
+    line-height: 1.42;
+  }
+  .look-art {
+    top: 5.6vh;
+    bottom: 76px;
+  }
+}
+/* Too short for one screen, as a phone on its side is: let it scroll. */
+@media (max-height: 540px) {
+  #about {
+    height: 620px;
+  }
+}
