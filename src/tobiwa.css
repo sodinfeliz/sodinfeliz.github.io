@@ -1,0 +1,135 @@
+/* The entry card. On hover the dot waits outside as the rings spread, then jumps across all three. */
+.demo.tobiwa svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tobiwa-edge {
+  stroke: #ffffff4a;
+  stroke-width: 0.7;
+}
+.tobiwa-edge[data-lit='true'] {
+  stroke: #fff;
+  stroke-width: 1.7;
+}
+.tobiwa-path line {
+  stroke: #ffffff73;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-dasharray: 1 4;
+}
+.tobiwa-path circle {
+  fill: #ffffff59;
+}
+.tobiwa-jumper {
+  fill: #fff;
+}
+.tobiwa-gain text {
+  fill: #fff;
+  font:
+    600 30px 'Space Grotesk',
+    sans-serif;
+  letter-spacing: -1.2px;
+  text-anchor: middle;
+}
+.tobiwa-gain text + text {
+  fill: #fffc;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+}
+.gallery a:is(:hover, :focus-visible) .tobiwa-step {
+  animation: tobiwa-spread 1.5s cubic-bezier(0.3, 0.3, 0.6, 1) calc(var(--i) * 35ms) both;
+}
+.gallery a:is(:hover, :focus-visible) .tobiwa-jumper {
+  animation: tobiwa-jump 1.5s both;
+}
+.gallery a:is(:hover, :focus-visible) .tobiwa-path {
+  animation: tobiwa-path 1.5s both;
+}
+.gallery a:is(:hover, :focus-visible) .tobiwa-gain {
+  animation: tobiwa-gain 1.5s both;
+}
+@keyframes tobiwa-spread {
+  0% {
+    transform: scale(0.86);
+  }
+  55%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes tobiwa-jump {
+  0%,
+  48% {
+    transform: translate(-104px, 58px);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  72%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes tobiwa-path {
+  0%,
+  48% {
+    opacity: 0;
+  }
+  54%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes tobiwa-gain {
+  0%,
+  54% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  70%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The slides. The ground is the game's own black, and the board runs to the edges of the panel. */
+.tobiwa.evidence-stories {
+  background: #000;
+}
+.tobiwa.evidence-stories > :not(.tobiwa-board) {
+  position: relative;
+}
+.tobiwa > .tobiwa-board {
+  grid-area: auto;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask: linear-gradient(#000 calc(100% - 218px), #0000 calc(100% - 118px));
+}
+.tobiwa-play {
+  cursor: crosshair;
+}
+.tobiwa.evidence-stories > .proof-scene {
+  pointer-events: none;
+}
+.tobiwa.evidence-stories::before {
+  border-color: #ffffff2b;
+}
+.tobiwa .story-controls button {
+  border-color: #ffffff4d;
+}
+.tobiwa .sample-options {
+  background: #0c0f0fd9;
+}
+.tobiwa .proof-note span {
+  min-height: 4.35em;
+  color: #c9cfce;
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  /* As tall as the slides with options, so the arrows stay in place. */
+  .tobiwa-play + .proof-scene {
+    height: calc(19.2em + 46px);
+  }
+}

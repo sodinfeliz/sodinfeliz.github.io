@@ -10,6 +10,7 @@ import { PalmsCover, PalmsStories } from './PalmsVisual'
 import { PrecheckCover, PrecheckStories } from './PrecheckVisual'
 import { QualityCover, QualityStories } from './QualityVisual'
 import { TaoCover, TaoStories } from './TaoVisual'
+import { TobiwaCover, TobiwaStories } from './TobiwaVisual'
 import { TrackingCover, TrackingStories } from './TrackingVisual'
 import { UnfurlCover, UnfurlStories } from './UnfurlVisual'
 
@@ -92,6 +93,20 @@ const all: Project[] = [
     facts: [
       ['Role', 'Main developer'],
       ['Period', 'Apr – Oct 2026'],
+    ],
+  },
+  {
+    id: 'tobiwa',
+    icon: 'tobiwa/images/app-icon.png',
+    title: 'Tobiwa',
+    client: 'Independent · iOS',
+    headline: 'One tap, across the ring before it reaches you.',
+    story:
+      'A one-tap arcade game in black and white. Rings spread across the screen, a tap jumps you anywhere, and waiting a moment longer pays more. I designed and built all of it. The rules run apart from the drawing, so thousands of simulated runs could set the pace, and AI reviewers score each build. It’s coming soon to the App Store.',
+    tools: ['SwiftUI', 'SpriteKit', 'StoreKit 2', 'Game Center', 'iCloud'],
+    facts: [
+      ['Role', 'Sole developer'],
+      ['Period', 'Dec 2026 – present'],
     ],
   },
   {
@@ -205,6 +220,7 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.id === 'inspection') return full ? <InspectionStories /> : <InspectionCover />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataCover />
   if (p.id === 'unfurl') return full ? <UnfurlStories /> : <UnfurlCover />
+  if (p.id === 'tobiwa') return full ? <TobiwaStories /> : <TobiwaCover />
   if (p.id === 'ember') return full ? <EmberStories /> : <EmberCover />
   return null
 }
