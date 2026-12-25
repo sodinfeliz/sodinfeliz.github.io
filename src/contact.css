@@ -1,0 +1,152 @@
+#contact {
+  --look-x: 0;
+  --look-y: 0;
+  overflow: hidden;
+  padding-block: var(--mast) 0;
+  background: radial-gradient(ellipse at 76% 46%, #15463b66, transparent 46%);
+}
+#contact > .frame {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--mast));
+}
+.contact {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.52fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 76px);
+}
+#contact h1 {
+  margin: 18px 0 20px;
+  font-size: clamp(46px, 5.4vw, 98px);
+  white-space: nowrap;
+}
+#contact p {
+  max-width: 40ch;
+  text-wrap: balance;
+}
+.availability {
+  font-size: 15px;
+  gap: 11px;
+  color: var(--mint);
+}
+.availability i {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--mint);
+  box-shadow: 0 0 0 5px #84fbbb14;
+}
+.reach {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+.reach a {
+  color: var(--mint);
+  font-size: clamp(20px, 1.8vw, 32px);
+  letter-spacing: -0.035em;
+}
+.reach a:hover {
+  color: #fff;
+}
+#contact small {
+  display: block;
+  height: 22px;
+  margin-top: 6px;
+}
+.contact .socials {
+  gap: 26px;
+  margin-top: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  border-image: var(--divider) 1;
+  font-size: 15px;
+}
+.contact .socials a {
+  width: auto;
+  gap: 9px;
+}
+
+/* Everything here is a share of the logo, which is 62 by 32 units. */
+.logo-window {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 122svh);
+  aspect-ratio: 62 / 32;
+}
+.logo-window > div {
+  position: absolute;
+  inset: 0;
+  background: #0b2521;
+}
+.logo-window img {
+  position: absolute;
+  left: -60.6%;
+  top: -36.9%;
+  width: 164%;
+  max-width: none;
+  height: auto;
+  filter: hue-rotate(152deg) saturate(0.54) brightness(1.62);
+}
+/* Haze over the city, which also cools its browns. */
+.logo-window > div::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, #14594a4d);
+}
+.logo-window svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+/* The frame's shadow falls on the view, and its edge catches the light. */
+.logo-window polygon:first-child {
+  stroke: #020a0c;
+  stroke-opacity: 0.36;
+  stroke-width: 0.9;
+}
+.logo-window polygon:last-child {
+  stroke: var(--mint);
+  stroke-opacity: 0.62;
+  stroke-width: 0.22;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-window > div {
+    animation: pane-in 0.9s calc(var(--i) * 90ms) var(--ease) backwards;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .logo-window img {
+    transform: translate(calc(var(--look-x) * -2.2%), calc(var(--look-y) * -2.2%));
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+    will-change: transform;
+  }
+}
+@keyframes pane-in {
+  from {
+    opacity: 0;
+    transform: translateX(14%);
+  }
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: clamp(36px, 6svh, 72px);
+    padding-block: 28px 36px;
+  }
+  .logo-window {
+    order: -1;
+    justify-self: start;
+  }
+  #contact h1 {
+    font-size: clamp(46px, 12.6vw, 92px);
+  }
+}

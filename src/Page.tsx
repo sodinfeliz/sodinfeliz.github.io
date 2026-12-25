@@ -10,14 +10,16 @@ import { UnfurlCover } from './UnfurlVisual'
 const base = import.meta.env.BASE_URL
 const github = 'https://github.com/sodinfeliz'
 const email = 'elliotsu.dev@gmail.com'
-export function Socials() {
+export function Socials({ named = false }: { named?: boolean }) {
   return (
     <div className="socials">
       <a aria-label="GitHub" href={github} target="_blank" rel="noreferrer">
         <Brand name="GitHub" />
+        {named && 'GitHub'}
       </a>
       <a aria-label="LinkedIn" href="https://www.linkedin.com/in/elliot-su/" target="_blank" rel="noreferrer">
         <Brand name="LinkedIn" />
+        {named && 'LinkedIn'}
       </a>
     </div>
   )
@@ -439,6 +441,40 @@ export function Experience() {
     </section>
   )
 }
+// The four pieces of the logo, in the units of Monogram.
+const panes = [
+  [10, 2, 36, 2, 29, 9, 8, 9],
+  [6.5, 14, 28, 14, 21, 21, 4.5, 21],
+  [3, 27, 28, 27, 21, 34, 1, 34],
+  [
+    42, 2, 63, 2, 56, 9, 44, 9, 39, 14, 56, 14, 59, 18, 43, 34, 26, 34, 33, 27, 41, 27, 47, 21, 30, 21, 27,
+    17,
+  ],
+].map((flat) => Array.from({ length: flat.length / 2 }, (_, i) => [flat[i * 2] - 1, flat[i * 2 + 1] - 2]))
+/** The logo as a window onto Taipei, with the tower in the E and the moon in the S. */
+function LogoWindow() {
+  return (
+    <div className="logo-window" aria-hidden="true">
+      {panes.map((points, i) => (
+        <div
+          key={i}
+          style={
+            {
+              '--i': i,
+              clipPath: `polygon(${points.map(([x, y]) => `${(x / 62) * 100}% ${(y / 32) * 100}%`)})`,
+            } as CSSProperties
+          }
+        >
+          <img src={base + 'work/dusk.webp'} alt="" />
+          <svg viewBox="0 0 62 32" fill="none">
+            <polygon points={points.join(' ')} />
+            <polygon points={points.join(' ')} />
+          </svg>
+        </div>
+      ))}
+    </div>
+  )
+}
 export function Contact() {
   const [state, set] = useState<'idle' | 'copied' | 'failed'>('idle')
   useEffect(() => {
@@ -455,38 +491,45 @@ export function Contact() {
     }
   }
   return (
-    <section id="contact" className="chapter">
-      <div className="horizon" aria-hidden="true" />
+    <section
+      id="contact"
+      className="chapter"
+      onPointerMove={({ currentTarget, clientX, clientY }) => {
+        // The view shifts a little against its frame, as it does through a real window.
+        currentTarget.style.setProperty('--look-x', String(clientX / innerWidth - 0.5))
+        currentTarget.style.setProperty('--look-y', String(clientY / innerHeight - 0.5))
+      }}
+    >
       <div className="frame">
-        <div>
-          <p className="availability">
-            <i />
-            Open to work
-          </p>
-          <h1>Get in touch</h1>
-          <p>
-            Have a role in mind, a question about my work, or an idea for an app? I’d love to hear from you.
-          </p>
-          <div className="reach">
-            <a href={'mailto:' + email}>
-              {email}
-              <Icon name="mail" />
-            </a>
-            <button className="circle" onClick={copy} title="Copy email" aria-label="Copy email address">
-              <Icon name={state === 'copied' ? 'check' : 'copy'} />
-            </button>
+        <div className="contact">
+          <div>
+            <p className="availability">
+              <i />
+              Open to work
+            </p>
+            <h1>Get in touch</h1>
+            <p>
+              Have a role in mind, a question about my work, or an idea for an app? I’d love to hear from you.
+            </p>
+            <div className="reach">
+              <a href={'mailto:' + email}>{email}</a>
+              <button className="circle" onClick={copy} title="Copy email" aria-label="Copy email address">
+                <Icon name={state === 'copied' ? 'check' : 'copy'} />
+              </button>
+            </div>
+            <small role="status">
+              {state === 'copied'
+                ? 'Copied to clipboard.'
+                : state === 'failed'
+                  ? 'Select the email address to copy it manually.'
+                  : ''}
+            </small>
+            <Socials named />
           </div>
-          <small role="status">
-            {state === 'copied'
-              ? 'Copied to clipboard.'
-              : state === 'failed'
-                ? 'Select the email address to copy it manually.'
-                : ''}
-          </small>
+          <LogoWindow />
         </div>
         <footer>
           <span>© {new Date().getFullYear()} Elliot Su</span>
-          <Socials />
           <a href={base}>
             Home <Icon name="arrow" />
           </a>
