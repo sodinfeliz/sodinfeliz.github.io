@@ -15,6 +15,8 @@ This repository hosts Elliot’s portfolio and the public sites for his apps. Us
 - The active navigation label has two static diagonal mint marks at opposite corners (E6). Keep scrollbars hidden while preserving scrolling, keyboard access and visible focus.
 - Work leads with one project, then rows of three cards, and ends with rows of four smaller ones under More work so that no card is left over. The order of `all` in `src/Projects.tsx` decides where each goes. The iPhone apps tab fills one screen, as About does, with four tall cards of one size, two by two on a phone. Keep the cards from changing size, because that makes the covers’ own animations stutter. Covers keep their full color, dimmed slightly until hover on desktop only.
 - Expertise fills one screen with six names, each backed by a line, its tools and three project covers. Only the shown panel changes, never a size. A phone or an upright tablet lists all six and scrolls. The `skills` array in `src/Page.tsx` holds them.
+- Experience fills one screen with the roles on a line at the left and one panel at the right, where the role’s projects are bars on a calendar. Its dates come from `jobs` in `src/Page.tsx` and match each project’s own period on Work. A phone or an upright tablet lists every role.
+- A project opens over the page it was picked on (`useCaseStudy` in `src/Projects.tsx`), so closing it returns to the same tab, and Next project stays within the group shown there.
 - Home opens on rainy Taipei. The alternate view is a close crop of Earth at night with a subtle mint rim and a warm Taipei marker. Keep the intro and work link stationary when switching scenes. Preserve reduced motion, touch and keyboard controls for the globe.
 
 ## App sites

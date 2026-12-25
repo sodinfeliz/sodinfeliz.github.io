@@ -29,7 +29,7 @@ type Project = {
   icon?: string
 }
 // The last ones are under More work, on smaller cards.
-const all: Project[] = [
+export const all: Project[] = [
   {
     id: 'evidence',
     title: 'Document verification',
@@ -221,7 +221,7 @@ const all: Project[] = [
 const apps = all.filter((p) => p.icon)
 const work = all.filter((p) => !p.icon)
 const categories = ['All', 'iPhone apps', 'AI engineering'] as const
-const readProject = () => all.find((p) => location.hash === '#projects/' + p.id)
+export const readProject = () => all.find((p) => location.hash === '#projects/' + p.id)
 
 export function ProjectCover({ id, full = false }: { id: string; full?: boolean }) {
   if (id === 'tao') return full ? <TaoStories /> : <TaoCover />
@@ -326,28 +326,15 @@ function CaseStudy({
     </dialog>
   )
 }
-export function Projects() {
+/** Opens a project over the page it was picked on, so closing it leaves the visitor where they were. */
+export function useCaseStudy(items: Project[], state?: object) {
   const [active, set] = useState(readProject)
-  const [filter, choose] = useState<string>(() => history.state?.category ?? 'All')
-  const items = filter === categories[1] ? apps : filter === categories[2] ? work : all
   useEffect(() => {
-    function change() {
-      if (history.state?.category) choose(history.state.category)
-      set(readProject())
-    }
+    const change = () => set(readProject())
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
-  const featured = items === all ? all[0] : undefined
-  const others = items.filter((p) => p !== featured)
-  // Rows of three, then as many rows of four as it takes for no card to be left over.
-  const large = others.length - (others.length % 3) * 4
-  const smaller = others.slice(large)
   const upcoming = items[active ? (items.indexOf(active) + 1) % items.length : 0]
-  function selectCategory(category: string) {
-    history.replaceState({ ...history.state, category }, '')
-    choose(category)
-  }
   function next() {
     history.replaceState(history.state, '', '#projects/' + upcoming.id)
     set(upcoming)
@@ -359,18 +346,40 @@ export function Projects() {
       set(undefined)
     }
   }
-  const link = (p: Project) => ({
-    href: '#projects/' + p.id,
+  const link = (id: string) => ({
+    href: '#projects/' + id,
     'aria-haspopup': 'dialog' as const,
     onClick: (e: MouseEvent<HTMLAnchorElement>) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       e.preventDefault()
-      history.pushState({ portfolioCase: true, category: filter }, '', e.currentTarget.hash)
-      set(p)
+      history.pushState({ portfolioCase: true, ...state }, '', e.currentTarget.hash)
+      set(readProject())
     },
   })
+  return { link, study: active && <CaseStudy upcoming={upcoming} p={active} close={close} next={next} /> }
+}
+export function Projects() {
+  const [filter, choose] = useState<string>(() => history.state?.category ?? 'All')
+  const items = filter === categories[1] ? apps : filter === categories[2] ? work : all
+  useEffect(() => {
+    function change() {
+      if (history.state?.category) choose(history.state.category)
+    }
+    window.addEventListener('hashchange', change)
+    return () => window.removeEventListener('hashchange', change)
+  }, [])
+  const featured = items === all ? all[0] : undefined
+  const others = items.filter((p) => p !== featured)
+  // Rows of three, then as many rows of four as it takes for no card to be left over.
+  const large = others.length - (others.length % 3) * 4
+  const smaller = others.slice(large)
+  function selectCategory(category: string) {
+    history.replaceState({ ...history.state, category }, '')
+    choose(category)
+  }
+  const { link, study } = useCaseStudy(items, { category: filter })
   const card = (p: Project) => (
-    <a key={p.id} {...link(p)}>
+    <a key={p.id} {...link(p.id)}>
       <ProjectCover id={p.id} />
       <div className="caption">
         <h2 lang={p.lang}>{p.title}</h2>
@@ -398,7 +407,7 @@ export function Projects() {
         {items === apps ? (
           <div className="apps">
             {apps.map((p) => (
-              <a key={p.id} {...link(p)}>
+              <a key={p.id} {...link(p.id)}>
                 <div className="app-name">
                   <img src={base + p.icon} alt="" />
                   <h2 lang={p.lang}>{p.title}</h2>
@@ -413,7 +422,7 @@ export function Projects() {
         ) : (
           <>
             {featured && (
-              <a className="featured" {...link(featured)}>
+              <a className="featured" {...link(featured.id)}>
                 <ProjectCover id={featured.id} />
                 <div className="feature-copy">
                   <small>{featured.client}</small>
@@ -435,7 +444,7 @@ export function Projects() {
           </>
         )}
       </div>
-      {active && <CaseStudy upcoming={upcoming} p={active} close={close} next={next} />}
+      {study}
     </section>
   )
 }

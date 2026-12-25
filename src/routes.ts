@@ -33,7 +33,7 @@ export const pages = [
     id: 'experience',
     label: 'Experience',
     path: 'experience/',
-    description: 'Elliot Su’s engineering roles and selected projects at Pacston, Innodisk and GEOSAT.',
+    description: 'Elliot Su’s engineering roles at Pacston, Innodisk and GEOSAT, independent iPhone apps and the projects from each.',
   },
   {
     id: 'contact',

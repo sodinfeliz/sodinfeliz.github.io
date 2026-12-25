@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Icon, Brand } from './Icon'
-import { ProjectCover } from './Projects'
+import { ProjectCover, all as projects, readProject, useCaseStudy } from './Projects'
 import { EvidenceCover } from './EvidenceVisual'
 import { InspectionCover } from './InspectionVisual'
 import { PalmsCover } from './PalmsVisual'
@@ -98,6 +98,14 @@ export function About() {
   )
 }
 
+const pick = (ids: string[]) => ids.map((id) => projects.find((p) => p.id === id)!)
+/** A shared or refreshed link to a project opens the group that the project is in. */
+const groupOf = (groups: string[][]) =>
+  Math.max(
+    0,
+    groups.findIndex((ids) => ids.includes(readProject()?.id ?? '')),
+  )
+
 const skills = [
   {
     name: 'iOS & desktop apps',
@@ -160,8 +168,10 @@ const skills = [
     ],
   },
 ]
+const skillProjects = skills.map(({ proof }) => proof.map(([id]) => id))
 export function Skills() {
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(() => groupOf(skillProjects))
+  const { link, study } = useCaseStudy(pick(skillProjects[index]))
   return (
     <section id="skills" className="chapter frame">
       <div className="skills-head">
@@ -191,7 +201,12 @@ export function Skills() {
         </div>
         <div className="skill-stage">
           {skills.map(({ name, text, tools, proof }, i) => (
-            <div key={name} className={i === index ? 'skill open' : 'skill'}>
+            <div
+              key={name}
+              className={i === index ? 'skill open' : 'skill'}
+              // A phone lists every group, so a tap also says which one Next project follows.
+              onClickCapture={() => setIndex(i)}
+            >
               <div className="skill-text">
                 <h2>{name}</h2>
                 <p>{text}</p>
@@ -199,7 +214,7 @@ export function Skills() {
               </div>
               <div className="skill-proof gallery">
                 {proof.map(([id, title]) => (
-                  <a key={id} href={base + 'work/#projects/' + id}>
+                  <a key={id} {...link(id)}>
                     <span className="skill-art" aria-hidden="true">
                       <ProjectCover id={id} />
                     </span>
@@ -211,91 +226,215 @@ export function Skills() {
           ))}
         </div>
       </div>
+      {study}
     </section>
   )
 }
 
-const jobs = [
+type Job = {
+  company: string
+  location: string
+  role: string
+  start: string
+  end?: string
+  text: string
+  projects: { id: string; name: string; start: string; end?: string; color: string }[]
+}
+const jobs: Job[] = [
+  {
+    company: 'Independent',
+    location: 'Taipei',
+    role: 'iOS developer',
+    start: 'Nov 2026',
+    text: 'After Pacston I set aside time to design and build iPhone apps of my own. Unfurl came first, then Strata and Tobiwa, and Ember kept growing alongside them.',
+    projects: [
+      { id: 'ember', name: 'Ember', start: 'Feb 2026', color: '#f08a4b' },
+      { id: 'unfurl', name: 'Unfurl', start: 'Nov 2026', color: '#86e3ee' },
+      { id: 'strata', name: 'Strata', start: 'Dec 2026', color: '#f0ab88' },
+      { id: 'tobiwa', name: 'Tobiwa', start: 'Dec 2026', color: '#eef3f2' },
+    ],
+  },
   {
     company: 'Pacston Technologies',
     location: 'Taipei',
     role: 'Senior AI Engineer',
-    dates: 'Jul 2025 – Oct 2026',
-    summary: 'Built document verification and reply drafting tools for legal teams.',
-    detail:
-      'I linked form fields to their sources in PDFs and added checks for blurry or cropped scans. For replies, I evaluated how well the model handled each type of question.',
-    links: [
-      ['evidence', 'Document verification'],
-      ['drafting', 'Reply drafting'],
-      ['classification', 'Document classification'],
-      ['precheck', 'Questionnaire precheck'],
-      ['quality', 'Scan quality checks'],
+    start: 'Jul 2025',
+    end: 'Oct 2026',
+    text: 'Built document verification and reply drafting tools for legal teams. I linked form fields to their sources in PDFs and added checks for blurry or cropped scans. For replies, I evaluated how well the model handled each type of question.',
+    projects: [
+      {
+        id: 'classification',
+        name: 'Document classification',
+        start: 'Jul 2025',
+        end: 'Oct 2026',
+        color: '#ffd98f',
+      },
+      { id: 'evidence', name: 'Document verification', start: 'Sep 2025', end: 'Dec 2025', color: '#a5f3d6' },
+      {
+        id: 'precheck',
+        name: 'Questionnaire precheck',
+        start: 'Mar 2026',
+        end: 'Apr 2026',
+        color: '#f08fb0',
+      },
+      { id: 'drafting', name: 'Reply drafting', start: 'Apr 2026', end: 'Oct 2026', color: '#a9cbff' },
+      { id: 'quality', name: 'Scan quality checks', start: 'Aug 2026', end: 'Oct 2026', color: '#7cc3df' },
     ],
   },
   {
     company: 'Innodisk Corporation',
     location: 'New Taipei',
     role: 'Senior AI Engineer',
-    dates: 'Nov 2023 – Jul 2025',
-    summary: 'Developed computer vision systems for factory inspection.',
-    detail:
-      'I connected inspection machines to a shared API, tested anomaly detection models for circuit boards and wrote a package for comparing training runs.',
-    links: [
-      ['inspection', 'iVIT AOI'],
-      ['tao', 'TaoAnalyzer'],
+    start: 'Nov 2023',
+    end: 'Jul 2025',
+    text: 'Developed computer vision systems for factory inspection. I connected inspection machines to a shared API, tested anomaly detection models for circuit boards and wrote a package for comparing training runs.',
+    projects: [
+      { id: 'inspection', name: 'iVIT AOI', start: 'Nov 2023', end: 'Jul 2025', color: '#b9b4ff' },
+      { id: 'tao', name: 'TaoAnalyzer', start: 'Mar 2024', end: 'Aug 2024', color: '#c9a8ff' },
     ],
   },
   {
     company: 'GEOSAT Aerospace & Technology',
     location: 'Tainan',
     role: 'AI Engineer',
-    dates: 'Sep 2019 – Feb 2023',
-    summary: 'Turned aerial imagery into maps and training data.',
-    detail:
-      'I worked on palm detection, built a pipeline to track vehicles in aerial video and developed a desktop annotation tool for large raster images.',
-    links: [
-      ['tracking', 'Vehicle tracking'],
-      ['palms', 'Oil palm detection'],
-      ['labelae', 'Labelae Studio'],
+    start: 'Sep 2019',
+    end: 'Feb 2023',
+    text: 'Turned aerial imagery into maps and training data. I worked on palm detection, built a pipeline to track vehicles in aerial video and developed a desktop annotation tool for large raster images.',
+    projects: [
+      { id: 'palms', name: 'Oil palm detection', start: 'Oct 2019', end: 'Apr 2020', color: '#ffd84d' },
+      { id: 'labelae', name: 'Labelae Studio', start: 'Jul 2020', end: 'Oct 2022', color: '#b4b8ff' },
+      { id: 'tracking', name: 'Vehicle tracking', start: 'Aug 2020', end: 'Sep 2020', color: '#c8f560' },
     ],
   },
 ]
-export function Experience() {
+
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const toMonth = (date: string) => Number(date.slice(4)) * 12 + months.indexOf(date.slice(0, 3))
+const thisMonth = new Date().getFullYear() * 12 + new Date().getMonth()
+const period = (start: string, end = 'present') =>
+  (start.slice(4) === end.slice(4) ? start.slice(0, 3) : start) + ' – ' + end
+function duration(start: string, end: string) {
+  const total = toMonth(end) - toMonth(start) + 1
+  const years = Math.floor(total / 12)
+  return [years && years + ' yr', total % 12 && (total % 12) + ' mo'].filter(Boolean).join(' ')
+}
+
+/** The role’s projects as bars on a calendar that runs from its first month to its last. */
+function Calendar({ job, link }: { job: Job; link: ReturnType<typeof useCaseStudy>['link'] }) {
+  const first = toMonth(job.start)
+  const after = (job.end ? toMonth(job.end) : Math.max(thisMonth, first)) + 1
+  const total = after - first
+  const at = (month: number) => (Math.min(Math.max(month - first, 0), total) / total) * 100
+  const step = total <= 3 ? 1 : total <= 18 ? 3 : total <= 24 ? 6 : 12
+  const ticks = Array.from({ length: total }, (_, i) => first + i).filter((month) => month % step === 0)
+  const few = job.projects.length < 4
   return (
-    <section id="experience" className="frame chapter split">
-      <div>
+    <div
+      className={few ? 'job-calendar few' : 'job-calendar'}
+      style={{ '--rows': job.projects.length } as CSSProperties}
+    >
+      <div className="job-months" aria-hidden="true">
+        {ticks.map((month, i) => {
+          const year = Math.floor(month / 12)
+          const name = months[month % 12]
+          return (
+            <i key={month} style={{ left: at(month) + '%' }}>
+              {/* A label this close to the edge would run out of the panel. */}
+              {at(month) < 93 && (
+                <span>{step === 12 ? year : i === 0 || month % 12 === 0 ? name + ' ' + year : name}</span>
+              )}
+            </i>
+          )
+        })}
+      </div>
+      {job.projects.map(({ id, name, start, end, color }) => {
+        const project = projects.find((p) => p.id === id)!
+        const left = at(toMonth(start))
+        const right = end ? at(toMonth(end) + 1) : 100
+        const bar = [
+          'job-bar',
+          !end && 'ongoing',
+          toMonth(start) < first && 'earlier',
+          end && left > 62 && 'late',
+        ]
+        return (
+          <a
+            key={id}
+            className="job-project"
+            {...link(id)}
+            style={{ '--color': color, '--left': left + '%', '--right': 100 - right + '%' } as CSSProperties}
+          >
+            {project.icon ? (
+              <img className="job-art app-icon" src={base + project.icon} alt="" />
+            ) : (
+              <span className="job-art" aria-hidden="true">
+                <ProjectCover id={id} />
+              </span>
+            )}
+            <span className="job-name">
+              <b>{name}</b>
+              {few && <small>{project.headline}</small>}
+            </span>
+            <span className={bar.filter(Boolean).join(' ')}>
+              <i />
+              <small>{end ? period(start, end) : 'Since ' + start}</small>
+            </span>
+          </a>
+        )
+      })}
+    </div>
+  )
+}
+const jobProjects = jobs.map((job) => job.projects.map(({ id }) => id))
+export function Experience() {
+  const [index, setIndex] = useState(() => groupOf(jobProjects))
+  const { link, study } = useCaseStudy(pick(jobProjects[index]))
+  return (
+    <section id="experience" className="chapter frame">
+      <div className="jobs-side">
         <p className="eyebrow">Experience</p>
         <h1>Where I’ve worked</h1>
+        <div className="job-list">
+          {jobs.map(({ company, role, start, end }, i) => (
+            <button
+              key={company}
+              type="button"
+              aria-pressed={i === index}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setIndex(i)}
+              onClick={() => setIndex(i)}
+            >
+              <small>{period(start, end)}</small>
+              <b>{company}</b>
+              <span>{role}</span>
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="positions">
+      <div className="jobs">
         {jobs.map((job, i) => (
-          <details key={job.company} open={i === 0}>
-            <summary>
+          <div
+            key={job.company}
+            className={i === index ? 'job open' : 'job'}
+            onClickCapture={() => setIndex(i)}
+          >
+            <div className="job-head">
               <div>
-                <small>{job.dates}</small>
                 <h2>{job.company}</h2>
                 <p>
                   <strong>{job.role}</strong> <span>{job.location}, Taiwan</span>
                 </p>
               </div>
-              <Icon name="plus" />
-            </summary>
-            <div className="more">
-              <p>
-                {job.summary} {job.detail}
-              </p>
-              <div>
-                {job.links.map(([id, name]) => (
-                  <a key={id} href={base + 'work/#projects/' + id} className="inline">
-                    {name}
-                    <Icon name="arrow" />
-                  </a>
-                ))}
-              </div>
+              <small>
+                {period(job.start, job.end)}
+                {job.end && <span>{duration(job.start, job.end)}</span>}
+              </small>
             </div>
-          </details>
+            <p className="job-text">{job.text}</p>
+            <Calendar job={job} link={link} />
+          </div>
         ))}
       </div>
+      {study}
     </section>
   )
 }

@@ -1,6 +1,5 @@
 const paths = {
   menu: 'M3 8h18M3 16h18',
-  plus: 'M4 12h16M12 4v16',
   globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM16 12a4 10 0 1 1-8 0 4 10 0 1 1 8 0ZM2 12h20',
   city: 'M2 21h20M4 21V9h5v12M9 21V5h7v16M12.5 5V2M16 11h4v10',
   pause: 'M9 6v12M15 6v12',
