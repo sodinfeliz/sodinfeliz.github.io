@@ -20,6 +20,9 @@
 .tracking {
   background: radial-gradient(ellipse at 22% 6%, #59636d, #20262c 76%);
 }
+.labelae {
+  background: radial-gradient(ellipse at 24% 6%, #5459ad, #1f2152 62%, #111330);
+}
 .tobiwa {
   background: radial-gradient(ellipse at 24% 4%, #5b6064, #2b2e31 52%, #121416);
 }

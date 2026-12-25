@@ -1,0 +1,456 @@
+/* Labelae Studio */
+.labelae {
+  --lavender: #b4b8ff;
+  --ink: #14163a;
+  --pick: #ffb3e6;
+}
+.labelae .proof-note span {
+  color: #d3d5f5;
+}
+
+/* The cover is 25em wide. The palms spell the logo, and on hover the rest of them are marked. */
+.labelae-orchard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 33em;
+  height: 26em;
+  margin: -13em -16.5em;
+  font-size: 4cqw;
+  rotate: -5deg;
+  background: url('/work/labelae-orchard.svg') 0 / 100% 100%;
+}
+.labelae-orchard svg,
+.labelae-land > svg:first-child,
+.labelae-view svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.labelae-ring {
+  fill: #ffb3e61f;
+  stroke: var(--pick);
+  stroke-width: 2.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 0;
+  opacity: 0;
+  transition:
+    scale 0.4s var(--ease) var(--delay, 0s),
+    opacity 0.2s var(--delay, 0s);
+}
+.labelae-orchard .labelae-ring {
+  stroke-width: 1.3;
+}
+.labelae-view .labelae-ring {
+  stroke-width: 1.5;
+}
+.labelae-ring[data-on='true'],
+.gallery a:is(:hover, :focus-visible) .labelae-ring,
+[data-playing='true'] .labelae-ring {
+  scale: 1;
+  opacity: 1;
+}
+
+/* One scene for each mode. The picked one shows, then plays. */
+.labelae-plate {
+  position: absolute;
+  inset: 0.85em 0 auto;
+  height: 17.5em;
+  border-radius: 0.9em;
+  overflow: hidden;
+  background: #20235a;
+  box-shadow: 0 1em 3em #07081f80;
+}
+.labelae-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #dfe1ff33;
+}
+.labelae-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.labelae-scene[data-on='true'] {
+  opacity: 1;
+}
+.labelae-land {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 33em;
+  height: 26em;
+  margin: -13em -16.5em;
+  background-size: 100% 100%;
+}
+.labelae-tools {
+  position: absolute;
+  left: 1em;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  gap: 0.4em;
+  padding: 0.5em;
+  border-radius: 1.2em;
+  font-size: 0.84em;
+  background: #20235af2;
+  box-shadow:
+    0 0.9em 2.4em #05061acc,
+    0 0 0 1px #c9ccff40;
+}
+.labelae-tools::before {
+  content: '';
+  position: absolute;
+  left: 0.5em;
+  top: 0.5em;
+  width: 3.4em;
+  height: 3.4em;
+  border-radius: 0.85em;
+  background: #4a50ad;
+  translate: 0 calc(var(--from) * 3.8em);
+  transition: translate 0.5s var(--ease);
+}
+[data-playing='true'] .labelae-tools::before {
+  translate: 0 calc(var(--to) * 3.8em);
+}
+:is(.labelae-tools, .labelae-side) svg {
+  fill: none;
+  stroke: #a4a8e6;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.labelae-tools svg {
+  position: relative;
+  width: 3.4em;
+  height: 3.4em;
+  padding: 0.75em;
+}
+.labelae-cursor {
+  position: absolute;
+  width: 1.7em;
+  height: 1.7em;
+  overflow: visible;
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+/* Palm: the cursor marks three more, one after another. */
+[data-playing='true'] .labelae-walk {
+  translate: var(--third);
+  animation: labelae-walk 2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s backwards;
+}
+@keyframes labelae-walk {
+  0% {
+    translate: 0 0;
+  }
+  18%,
+  26% {
+    translate: var(--first);
+  }
+  46%,
+  54% {
+    translate: var(--second);
+  }
+  76%,
+  100% {
+    translate: var(--third);
+  }
+}
+
+/* Vehicle: a box is drawn around the truck. */
+.labelae-box {
+  position: absolute;
+  width: 5em;
+  height: 2.9em;
+  border: 0.17em solid var(--pick);
+  border-radius: 0.3em;
+  background: #ffb3e61f;
+}
+.labelae-box b {
+  position: absolute;
+  left: -0.17em;
+  bottom: 100%;
+  margin-bottom: 0.25em;
+  padding: 0.05em 0.55em 0.1em;
+  border-radius: 0.4em;
+  background: var(--pick);
+  color: #3a1230;
+  font-size: 0.82em;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.labelae-truck {
+  left: 15.35em;
+  top: 10.9em;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition:
+    width 0.7s var(--ease) 0.35s,
+    height 0.7s var(--ease) 0.35s,
+    opacity 0.1s 0.35s;
+}
+.labelae-truck b {
+  font-size: 1em;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+[data-playing='true'] .labelae-truck {
+  width: 9.6em;
+  height: 4.1em;
+  opacity: 1;
+}
+[data-playing='true'] .labelae-truck b {
+  opacity: 1;
+  transition-delay: 0.95s;
+}
+.labelae-truck i,
+.labelae-corner {
+  position: absolute;
+  width: 0.62em;
+  height: 0.62em;
+  margin: -0.31em;
+  border: 0.14em solid var(--pick);
+  border-radius: 50%;
+  background: #fff;
+}
+.labelae-truck i:nth-of-type(odd) {
+  left: 0;
+}
+.labelae-truck i:nth-of-type(even) {
+  left: 100%;
+}
+.labelae-truck i:nth-of-type(-n + 2) {
+  top: 0;
+}
+.labelae-truck i:nth-of-type(n + 3) {
+  top: 100%;
+}
+.labelae-draw {
+  transition: translate 0.7s var(--ease) 0.35s;
+}
+[data-playing='true'] .labelae-draw {
+  translate: 9.7em 4.2em;
+}
+
+/* Banana: a rock was marked as a plant, and the eraser takes it off. */
+.labelae-wrong {
+  transition:
+    scale 0.35s var(--ease),
+    opacity 0.25s;
+}
+[data-playing='true'] .labelae-wrong {
+  scale: 0.3;
+  opacity: 0;
+  transition-delay: 1.05s;
+}
+.labelae-erase {
+  transition: translate 0.75s var(--ease) 0.3s;
+}
+[data-playing='true'] .labelae-erase {
+  translate: var(--to);
+}
+
+/* Parcel: one corner is pulled out to the edge of the field. The outline is a ring cut from a square,
+   its outer corners first, because Safari can't animate the path of an SVG. */
+.labelae-field,
+.labelae-outline {
+  position: absolute;
+  inset: 0;
+  background: #ffb3e626;
+  clip-path: polygon(12.8em 7.8em, 20.6em 10em, 25.8em 16.8em, 13.8em 18.2em);
+  transition: clip-path 0.8s var(--ease) 0.35s;
+}
+.labelae-outline {
+  background: var(--pick);
+  clip-path: polygon(
+    12.65em 7.62em,
+    20.68em 9.89em,
+    26.04em 16.9em,
+    13.68em 18.34em,
+    12.65em 7.62em,
+    12.95em 7.98em,
+    13.92em 18.06em,
+    25.56em 16.7em,
+    20.52em 10.11em,
+    12.95em 7.98em
+  );
+}
+[data-playing='true'] .labelae-field {
+  clip-path: polygon(12.8em 7.8em, 24.6em 6.4em, 25.8em 16.8em, 13.8em 18.2em);
+}
+[data-playing='true'] .labelae-outline {
+  clip-path: polygon(
+    12.66em 7.69em,
+    24.71em 6.26em,
+    25.94em 16.91em,
+    13.68em 18.34em,
+    12.66em 7.69em,
+    12.94em 7.91em,
+    13.92em 18.06em,
+    25.66em 16.69em,
+    24.49em 6.54em,
+    12.94em 7.91em
+  );
+}
+.labelae-corner {
+  width: 1em;
+  height: 1em;
+  margin: -0.5em;
+  border-width: 0.2em;
+}
+.labelae-pull {
+  transition: translate 0.8s var(--ease) 0.35s;
+}
+[data-playing='true'] .labelae-pull {
+  translate: 4em -3.6em;
+}
+
+/* The app's window */
+.labelae-window {
+  position: absolute;
+  inset: 0.9em 0 auto;
+  height: 15.9em;
+  display: grid;
+  grid-template: 2.5em 1fr / 2.5em 1fr;
+  border-radius: 0.9em;
+  overflow: hidden;
+  background: #20235a;
+  box-shadow:
+    0 1em 2.8em #05061acc,
+    0 0 0 1px #c9ccff40;
+}
+.labelae-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0 0.8em;
+  background: #2a2e70;
+  border-bottom: 1px solid #c9ccff26;
+}
+.labelae-bar b {
+  width: 1.3em;
+  font: 700 1.25em/1 'Space Grotesk';
+  color: var(--lavender);
+}
+.labelae-bar i {
+  width: 1em;
+  height: 0.8em;
+  border: 0.13em solid #a4a8e6;
+  border-radius: 0.2em;
+}
+.labelae-bar span {
+  margin-left: auto;
+  padding: 0.15em 0.8em;
+  border-radius: 1em;
+  background: var(--ink);
+  color: #e6e7ff;
+  font-weight: 560;
+}
+.labelae-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55em;
+  padding-top: 0.6em;
+  background: #25285f;
+}
+.labelae-side svg {
+  width: 1.75em;
+  height: 1.75em;
+  padding: 0.3em;
+  border-radius: 0.45em;
+  transition: background 0.3s;
+}
+.labelae-side svg[data-on='true'] {
+  background: #4a50ad;
+  stroke: #fff;
+}
+.labelae-view {
+  position: relative;
+  overflow: hidden;
+}
+/* The part marked by hand is cut down the middle first, then across. Going back, both lines withdraw. */
+.labelae-part {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 50%;
+  border: 0.12em dashed #fff;
+  border-radius: 0.3em;
+  transition: opacity 0.4s;
+}
+.labelae-part::before,
+.labelae-part::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  transition: scale 0.3s var(--ease);
+}
+.labelae-part::before {
+  left: calc(50% - 0.05em);
+  top: 0;
+  width: 0.1em;
+  height: 100%;
+  scale: 1 0;
+  transform-origin: 50% 0;
+}
+.labelae-part::after {
+  left: 0;
+  top: calc(50% - 0.05em);
+  width: 100%;
+  height: 0.1em;
+  scale: 0 1;
+  transform-origin: 0 50%;
+}
+[data-step='1'] .labelae-part::before,
+[data-step='1'] .labelae-part::after {
+  scale: 1;
+  transition: scale 0.4s cubic-bezier(0.45, 0, 0.2, 1);
+}
+[data-step='1'] .labelae-part::after {
+  transition-delay: 0.35s;
+}
+/* The cut fades away whole, then resets out of sight. */
+[data-step='2'] .labelae-part {
+  opacity: 0;
+}
+[data-step='2'] .labelae-part::before,
+[data-step='2'] .labelae-part::after {
+  transition: scale 0s 0.4s;
+}
+.labelae-count {
+  position: absolute;
+  left: 50%;
+  top: 16.9em;
+  translate: -50% -50%;
+  padding: 0.5em 1.1em 0.55em;
+  border: 1px solid #dfe1ff40;
+  border-radius: 0.7em;
+  background: var(--ink);
+  box-shadow: 0 0.6em 1.6em #05061a99;
+  white-space: nowrap;
+}
+.labelae-count b {
+  margin-right: 0.15em;
+  color: var(--lavender);
+  font: 600 1.55em/1 'Space Grotesk';
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 760px) {
+  /* Clear of the close button. */
+  .labelae .proof-scene {
+    margin-top: 36px;
+  }
+}

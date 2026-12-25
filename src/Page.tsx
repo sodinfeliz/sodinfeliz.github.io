@@ -203,6 +203,7 @@ const jobs = [
     links: [
       ['tracking', 'Vehicle tracking'],
       ['palms', 'Oil palm detection'],
+      ['labelae', 'Labelae Studio'],
     ],
   },
 ]

@@ -5,6 +5,7 @@ import { DraftingCover, DraftingStories } from './DraftingVisual'
 import { EmberCover, EmberStories } from './EmberVisual'
 import { EvidenceCover, EvidenceStories } from './EvidenceVisual'
 import { InspectionCover, InspectionStories } from './InspectionVisual'
+import { LabelaeCover, LabelaeStories } from './LabelaeVisual'
 import { StrataCover, StrataStories } from './StrataVisual'
 import { PalmsCover, PalmsStories } from './PalmsVisual'
 import { PrecheckCover, PrecheckStories } from './PrecheckVisual'
@@ -93,6 +94,19 @@ const all: Project[] = [
     facts: [
       ['Role', 'Main developer'],
       ['Period', 'Apr – Oct 2026'],
+    ],
+  },
+  {
+    id: 'labelae',
+    title: 'Labelae Studio',
+    client: 'GEOSAT',
+    headline: 'One desktop app to label a whole survey.',
+    story:
+      'Generic labeling tools couldn’t open a survey image billions of pixels across, or keep a label tied to its place on the map. I designed and built a desktop app that does both, with a mode for palms, bananas, vehicles and field parcels. It cuts each image into training tiles, and in the tree modes it trains a model and finds the trees itself. It was the tool behind the oil palm work.',
+    tools: ['PySide6', 'GDAL', 'OpenCV', 'Shapely', 'PyTorch'],
+    facts: [
+      ['Role', 'Sole developer'],
+      ['Period', 'Jul 2020 – Oct 2022'],
     ],
   },
   {
@@ -217,6 +231,7 @@ function Visual({ p, full = false }: { p: Project; full?: boolean }) {
   if (p.id === 'classification') return full ? <ClassificationStories /> : <ClassificationCover />
   if (p.id === 'palms') return full ? <PalmsStories /> : <PalmsCover />
   if (p.id === 'tracking') return full ? <TrackingStories /> : <TrackingCover />
+  if (p.id === 'labelae') return full ? <LabelaeStories /> : <LabelaeCover />
   if (p.id === 'inspection') return full ? <InspectionStories /> : <InspectionCover />
   if (p.id === 'strata') return full ? <StrataStories /> : <StrataCover />
   if (p.id === 'unfurl') return full ? <UnfurlStories /> : <UnfurlCover />
