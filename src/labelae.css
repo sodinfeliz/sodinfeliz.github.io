@@ -407,7 +407,299 @@
 .labelae-view {
   position: relative;
   overflow: hidden;
+  background: #171943;
 }
+
+/* A whole survey on the canvas. It opens far too large and shrinks to fit, then comes close, then
+   moves aside. */
+.labelae-survey {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16.75em;
+  height: 13.4em;
+  transform-origin: 0 0;
+  transform: translate(5em, 1.35em) scale(0.78);
+  transition: transform 1s cubic-bezier(0.45, 0, 0.15, 1);
+}
+[data-step='0'] .labelae-survey {
+  animation: labelae-open 1.7s cubic-bezier(0.6, 0, 0.15, 1) backwards;
+}
+@keyframes labelae-open {
+  0%,
+  18% {
+    transform: translate(-14em, -15em) scale(4.2);
+  }
+}
+[data-step='1'] .labelae-survey {
+  transform: var(--close);
+}
+[data-step='2'] .labelae-survey {
+  transform: var(--aside);
+}
+.labelae-survey img,
+.labelae-lens img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* What the canvas has to show up close, once the image has been shrunk */
+.labelae-survey img + img {
+  image-rendering: pixelated;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+[data-step='1'] .labelae-survey img + img {
+  opacity: 1;
+  transition: opacity 0.4s 0.5s;
+}
+.labelae-survey .labelae-ring {
+  stroke-width: 0.8;
+}
+.labelae-survey .labelae-saved {
+  stroke-width: 0.9;
+}
+[data-step='1'] .labelae-pin,
+[data-step='2'] .labelae-saved {
+  scale: 1;
+  opacity: 1;
+}
+.proof-scene:not([data-step='1']) .labelae-pin,
+.proof-scene:not([data-step='2']) .labelae-saved {
+  transition-delay: 0s;
+}
+.labelae-graticule {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.7;
+  stroke-opacity: 0;
+  stroke-dasharray: 2 2;
+  transition: stroke-opacity 0.4s;
+}
+[data-step='2'] .labelae-graticule {
+  stroke-opacity: 0.45;
+  transition-delay: 0.7s;
+}
+.labelae-ruler {
+  position: absolute;
+  left: 5em;
+  top: 0.15em;
+  width: 13.07em;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: #c9ccff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+  line-height: 1;
+}
+.labelae-ruler::before,
+.labelae-ruler::after {
+  content: '';
+  flex: 1;
+  height: 0.6em;
+  border: solid #8f94dd;
+  border-width: 0 0 0 0.1em;
+  background: linear-gradient(#8f94dd, #8f94dd) 0 / 100% 0.1em no-repeat;
+}
+.labelae-ruler::after {
+  border-width: 0 0.1em 0 0;
+}
+.labelae-ruler + .labelae-ruler {
+  width: 10.45em;
+  left: 3.45em;
+  top: 11.8em;
+  transform-origin: 0 0;
+  rotate: -90deg;
+}
+[data-step='0'] .labelae-ruler {
+  opacity: 1;
+  transition: opacity 0.4s 1.6s;
+}
+
+/* The magnifier follows the cursor. Its drawing slides the other way, so both stay on the same spot. */
+.labelae-lens {
+  position: absolute;
+  left: -3.3em;
+  top: -3.3em;
+  width: 6.6em;
+  height: 6.6em;
+  translate: var(--at2);
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    opacity 0.15s,
+    scale 0.15s;
+  filter: drop-shadow(0 0.7em 1.1em #05061acc);
+}
+[data-step='1'] .labelae-lens {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 0.25s 0.75s,
+    scale 0.35s var(--ease) 0.75s;
+  animation: labelae-lens 2.6s cubic-bezier(0.45, 0, 0.2, 1) 0.75s backwards;
+}
+.labelae-lens > div {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.9em;
+  overflow: hidden;
+  background: #363b83;
+  border: 0.16em solid #fff;
+}
+.labelae-lens > div > div {
+  position: absolute;
+  left: -0.16em;
+  top: -0.16em;
+  translate: var(--in2);
+}
+[data-step='1'] .labelae-lens > div > div {
+  animation: labelae-inside 2.6s cubic-bezier(0.45, 0, 0.2, 1) 0.75s backwards;
+}
+.labelae-view .labelae-lens .labelae-ring {
+  stroke-width: 0.7;
+}
+.labelae-lens > b {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -50%;
+  padding: 0.1em 0.7em 0.18em;
+  border-radius: 0.5em;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.82em;
+  font-weight: 650;
+}
+.labelae-view .labelae-pointer {
+  inset: auto;
+  width: 1.5em;
+  height: 1.5em;
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  overflow: visible;
+}
+@keyframes labelae-lens {
+  0%,
+  14% {
+    translate: var(--at0);
+  }
+  36%,
+  47% {
+    translate: var(--at1);
+  }
+  70%,
+  100% {
+    translate: var(--at2);
+  }
+}
+@keyframes labelae-inside {
+  0%,
+  14% {
+    translate: var(--in0);
+  }
+  36%,
+  47% {
+    translate: var(--in1);
+  }
+  70%,
+  100% {
+    translate: var(--in2);
+  }
+}
+
+/* Each mark leaves the map and becomes a row of the file. */
+.labelae-table {
+  position: absolute;
+  right: 0.55em;
+  top: 0.4em;
+  width: 7.85em;
+  padding: 0.65em 0.7em 0.6em;
+  border-radius: 0.7em;
+  background: #191b47f5;
+  box-shadow:
+    0 0.8em 2em #05061a99,
+    0 0 0 1px #c9ccff33;
+  opacity: 0;
+  translate: 0.8em 0;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+[data-step='2'] .labelae-table {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.35s 0.3s,
+    translate 0.5s var(--ease) 0.3s;
+}
+.labelae-table small {
+  display: block;
+  font-size: 0.76em;
+  line-height: 1.3;
+  color: #a4a8e6;
+}
+.labelae-table > div {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 1.55em;
+  align-items: center;
+  font-size: 1em;
+  border-bottom: 1px solid #c9ccff1f;
+}
+.labelae-table > small:first-child {
+  margin-bottom: 0.35em;
+}
+.labelae-table > small:last-child {
+  margin-top: 0.6em;
+}
+.labelae-table span {
+  font-size: 0.7em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+[data-step='2'] .labelae-table span {
+  opacity: 1;
+  transition: opacity 0.3s calc(var(--delay) + 0.55s);
+}
+.labelae-table i {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.7em;
+  height: 0.7em;
+  margin: -0.35em;
+  border-radius: 50%;
+  background: var(--pick);
+  opacity: 0;
+}
+[data-step='2'] .labelae-table i {
+  animation: labelae-row 0.75s cubic-bezier(0.45, 0, 0.2, 1) var(--delay) backwards;
+}
+@keyframes labelae-row {
+  0% {
+    translate: var(--from);
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 0;
+    opacity: 0;
+  }
+}
+
 /* Step by step, the map is labeled, cut and searched, with a panel over it for training and models. */
 .labelae-view .labelae-map {
   transform-origin: 0 0;

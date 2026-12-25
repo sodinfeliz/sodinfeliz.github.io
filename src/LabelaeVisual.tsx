@@ -1,10 +1,21 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Note, Options, Stories } from './EvidenceVisual'
-import { grove, marked, marking, orchard, plants, rock, scores, type Point } from './labelaeSurvey'
+import {
+  grove,
+  marked,
+  marking,
+  orchard,
+  plants,
+  rock,
+  scores,
+  survey,
+  type Point,
+} from './labelaeSurvey'
 
 // Everything here is drawn for the page: the surveys, the app's window and the marks. No imagery from
-// GEOSAT is used, and the counts are of what is drawn. The steps of training follow the app's code, but
-// the scores, the input size and the list of models are made up.
+// GEOSAT is used, and the counts are of what is drawn. The second and third slides follow the
+// app's code, but the size of the survey, its coordinates, the scores, the input size and the list of
+// models are made up.
 const work = import.meta.env.BASE_URL + 'work/'
 
 // Drawings are 330 by 260, shown at 33em by 26em.
@@ -233,6 +244,187 @@ function Modes() {
   )
 }
 
+const delay = (seconds: number) => ({ '--delay': seconds.toFixed(2) + 's' }) as CSSProperties
+
+// The app's window, with one view played step by step.
+type Step = {
+  name: string
+  status: string
+  tool: Tool
+  count: ReactNode
+  label: string
+  note: string
+}
+function Walkthrough({
+  title,
+  label,
+  steps,
+  children,
+}: {
+  title: string
+  label: string
+  steps: Step[]
+  children: (index: number) => ReactNode
+}) {
+  const [index, select] = useState(0)
+  const step = steps[index]
+  return (
+    <>
+      <div className="proof-scene" data-step={index} aria-hidden="true">
+        <div className="labelae-window">
+          <div className="labelae-bar">
+            <b>æ</b>
+            <i />
+            <i />
+            <i />
+            <span>{step.status}</span>
+          </div>
+          <div className="labelae-side">
+            {(['aim', 'auto', 'crop', 'erase'] as const).map((name) => (
+              <ToolIcon key={name} name={name} on={name === step.tool} />
+            ))}
+          </div>
+          <div className="labelae-view">{children(index)}</div>
+        </div>
+        <div className="labelae-count">
+          <b>{step.count}</b> {step.label}
+        </div>
+      </div>
+      <Options
+        label={label}
+        options={steps.map(({ name }) => name)}
+        index={index}
+        select={select}
+      />
+      <Note title={title}>{step.note}</Note>
+    </>
+  )
+}
+
+// The survey is drawn 290 units wide and laid out at 16.75em, and stands for 60,000 pixels of 5 cm.
+const unit = 16.75 / 290
+const pixels = 60000 / 290
+const close = { scale: 3, x: -1.95, y: -4.5 }
+const aside = { scale: 0.77, x: 0.55, y: 1.1 }
+const placed = (view: typeof close) => `translate(${view.x}em, ${view.y}em) scale(${view.scale})`
+const pair = (x: number, y: number) => x.toFixed(2) + 'em ' + y.toFixed(2) + 'em'
+// The magnifier stops at the first three. All five leave for the table.
+const rows = [73, 93, 104, 30, 136].map((i) => survey[i])
+const stops = rows.slice(0, 3)
+// The lens is 6.6em wide, centered on the cursor, and shows 1.9 times what the canvas does.
+const inLens = close.scale * unit * 1.9
+const lens = Object.fromEntries(
+  stops.flatMap(([x, y], i) => [
+    ['--at' + i, pair(close.x + x * unit * close.scale, close.y + y * unit * close.scale)],
+    ['--in' + i, pair(3.3 - x * inLens, 3.3 - y * inLens)],
+  ]),
+) as CSSProperties
+// As the app does it: from the corner of the image, each pixel times its size.
+const place = ([x, y]: Point) =>
+  [412000 + x * pixels * 0.05, 158400 - y * pixels * 0.05].map((value) =>
+    value.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  )
+const surveying: Step[] = [
+  {
+    name: 'Open',
+    status: 'image loaded',
+    tool: 'aim',
+    count: '2.9 billion',
+    label: 'pixels in one image',
+    note: 'A survey this big opens shrunk to 20,000 pixels on its long side.',
+  },
+  {
+    name: 'Zoom',
+    status: 'palm',
+    tool: 'aim',
+    count: '3×',
+    label: 'the detail on screen',
+    note: 'Hold the right button, and a magnifier reads that spot from the original file.',
+  },
+  {
+    name: 'Save',
+    status: 'save done',
+    tool: 'aim',
+    count: survey.length,
+    label: 'palms with coordinates',
+    note: 'Each mark is saved with its place on the map, not just its place in the image.',
+  },
+]
+const Pins = () =>
+  stops.map(([cx, cy], i) => (
+    <circle
+      key={i}
+      className="labelae-ring labelae-pin"
+      {...{ cx, cy }}
+      r="3.4"
+      style={delay(0.95 + i * 0.85)}
+    />
+  ))
+const Survey = () => (
+  <Walkthrough title="Pinned to the map" label="Survey step" steps={surveying}>
+    {() => (
+      <>
+        <div
+          className="labelae-survey"
+          style={{ '--close': placed(close), '--aside': placed(aside) } as CSSProperties}
+        >
+          <img src={work + 'labelae-survey.svg'} alt="" />
+          <img src={work + 'labelae-survey-small.png'} alt="" />
+          <svg viewBox="0 0 290 232">
+            <path
+              className="labelae-graticule"
+              d="M58 0V232M116 0V232M174 0V232M232 0V232M0 58H290M0 116H290M0 174H290"
+            />
+            {survey.map(([cx, cy], i) => (
+              <circle
+                key={i}
+                className="labelae-ring labelae-saved"
+                {...{ cx, cy }}
+                r="3.2"
+                style={delay(0.45 + Math.hypot(cx, cy) / 420)}
+              />
+            ))}
+            <Pins />
+          </svg>
+        </div>
+        <div className="labelae-ruler">60,000 px</div>
+        <div className="labelae-ruler">48,000 px</div>
+        <div className="labelae-lens" style={lens}>
+          <div>
+            <div style={{ width: 290 * inLens + 'em', height: 232 * inLens + 'em' }}>
+              <img src={work + 'labelae-survey.svg'} alt="" />
+              <svg viewBox="0 0 290 232">
+                <Pins />
+              </svg>
+            </div>
+          </div>
+          <b>original</b>
+          <Cursor className="labelae-pointer" start={[30, 32.5]} />
+        </div>
+        <div className="labelae-table">
+          <small>palm_gis_pos.csv</small>
+          {rows.map(([x, y], i) => {
+            // From the palm on the map to where this row begins.
+            const from = pair(
+              aside.x + x * unit * aside.scale - 13.75,
+              aside.y + y * unit * aside.scale - (2.5 + i * 1.55),
+            )
+            return (
+              <div key={i} style={delay(0.75 + i * 0.22)}>
+                <i style={{ '--from': from } as CSSProperties} />
+                {place([x, y]).map((value) => (
+                  <span key={value}>{value}</span>
+                ))}
+              </div>
+            )
+          })}
+          <small>{survey.length - rows.length} more rows</small>
+        </div>
+      </>
+    )}
+  </Walkthrough>
+)
+
 // The corner of the grove that a person marks. The training window around it is 110 by 66.
 const byHand = ([x, y]: Point) => x < 110 && y < 67
 const hands = grove.filter(byHand)
@@ -244,9 +436,8 @@ const bests = scores.filter(([, y], i) => scores.slice(0, i).every(([, before]) 
 const best = bests[bests.length - 1]
 // Each run is kept in a folder named for the time it was trained.
 const runs = ['22-10-4-16-20', '22-9-27-11-5', '22-9-14-9-42']
-const delay = (seconds: number) => ({ '--delay': seconds.toFixed(2) + 's' }) as CSSProperties
 
-const steps = [
+const training: Step[] = [
   {
     name: 'Label',
     status: 'palm',
@@ -336,92 +527,64 @@ const Runs = () => (
     ))}
   </div>
 )
-function Train() {
-  const [index, select] = useState(0)
-  const { status, tool, count, label, note } = steps[index]
-  return (
-    <>
-      <div className="proof-scene" data-step={index} aria-hidden="true">
-        <div className="labelae-window">
-          <div className="labelae-bar">
-            <b>æ</b>
-            <i />
-            <i />
-            <i />
-            <span>{status}</span>
-          </div>
-          <div className="labelae-side">
-            {(['aim', 'auto', 'crop', 'erase'] as const).map((name) => (
-              <ToolIcon key={name} name={name} on={name === tool} />
-            ))}
-          </div>
-          <div className="labelae-view">
-            <svg className="labelae-map" viewBox="0 0 220 134" preserveAspectRatio="xMinYMin slice">
-              <radialGradient id="labelae-heat">
-                <stop stopColor="#fff" />
-                <stop offset=".45" stopColor="#ffd9f2" stopOpacity=".85" />
-                <stop offset="1" stopColor="#ffb3e6" stopOpacity="0" />
-              </radialGradient>
+const Train = () => (
+  <Walkthrough title="Trained inside the app" label="Training step" steps={training}>
+    {(index) => (
+      <>
+        <svg className="labelae-map" viewBox="0 0 220 134" preserveAspectRatio="xMinYMin slice">
+          <radialGradient id="labelae-heat">
+            <stop stopColor="#fff" />
+            <stop offset=".45" stopColor="#ffd9f2" stopOpacity=".85" />
+            <stop offset="1" stopColor="#ffb3e6" stopOpacity="0" />
+          </radialGradient>
+          <Grove />
+          {grove.map(([cx, cy], i) => (
+            <g key={i}>
+              {!byHand([cx, cy]) && (
+                <circle
+                  className="labelae-heat"
+                  {...{ cx, cy }}
+                  r="13"
+                  style={delay(0.5 + Math.hypot(cx, cy) / 400)}
+                />
+              )}
+              <circle
+                className="labelae-ring"
+                data-on={index === 4 || byHand([cx, cy])}
+                {...{ cx, cy }}
+                r="10"
+                style={delay(1.5 + Math.hypot(cx, cy) / 320)}
+              />
+            </g>
+          ))}
+        </svg>
+        <div className="labelae-part">
+          <div className="labelae-tile" />
+        </div>
+        <div className="labelae-tray">
+          {tiles.map(([x, y], i) => (
+            <svg
+              key={i}
+              viewBox={`${x} ${y} 44 44`}
+              data-check={checks.includes(i)}
+              style={delay(0.55 + i * 0.28)}
+            >
               <Grove />
-              {grove.map(([cx, cy], i) => (
-                <g key={i}>
-                  {!byHand([cx, cy]) && (
-                    <circle
-                      className="labelae-heat"
-                      {...{ cx, cy }}
-                      r="13"
-                      style={delay(0.5 + Math.hypot(cx, cy) / 400)}
-                    />
-                  )}
-                  <circle
-                    className="labelae-ring"
-                    data-on={index === 4 || byHand([cx, cy])}
-                    {...{ cx, cy }}
-                    r="10"
-                    style={delay(1.5 + Math.hypot(cx, cy) / 320)}
-                  />
-                </g>
+              {hands.map(([cx, cy]) => (
+                <circle key={cx} {...{ cx, cy }} r="4.5" />
               ))}
             </svg>
-            <div className="labelae-part">
-              <div className="labelae-tile" />
-            </div>
-            <div className="labelae-tray">
-              {tiles.map(([x, y], i) => (
-                <svg
-                  key={i}
-                  viewBox={`${x} ${y} 44 44`}
-                  data-check={checks.includes(i)}
-                  style={delay(0.55 + i * 0.28)}
-                >
-                  <Grove />
-                  {hands.map(([cx, cy]) => (
-                    <circle key={cx} {...{ cx, cy }} r="4.5" />
-                  ))}
-                </svg>
-              ))}
-            </div>
-            <Training />
-            <Runs />
-            <div className="labelae-region" />
-          </div>
+          ))}
         </div>
-        <div className="labelae-count">
-          <b>{count}</b> {label}
-        </div>
-      </div>
-      <Options
-        label="Training step"
-        options={steps.map(({ name }) => name)}
-        index={index}
-        select={select}
-      />
-      <Note title="Trained inside the app">{note}</Note>
-    </>
-  )
-}
+        <Training />
+        <Runs />
+        <div className="labelae-region" />
+      </>
+    )}
+  </Walkthrough>
+)
 
-const slides = [Modes, Train]
+const slides = [Modes, Survey, Train]
 export function LabelaeStories() {
   return <Stories id="labelae" label="How Labelae Studio works" slides={slides} />
 }
