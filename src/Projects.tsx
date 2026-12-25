@@ -223,21 +223,21 @@ const work = all.filter((p) => !p.icon)
 const categories = ['All', 'iPhone apps', 'AI engineering'] as const
 const readProject = () => all.find((p) => location.hash === '#projects/' + p.id)
 
-function Visual({ p, full = false }: { p: Project; full?: boolean }) {
-  if (p.id === 'tao') return full ? <TaoStories /> : <TaoCover />
-  if (p.id === 'evidence') return full ? <EvidenceStories /> : <EvidenceCover />
-  if (p.id === 'drafting') return full ? <DraftingStories /> : <DraftingCover />
-  if (p.id === 'precheck') return full ? <PrecheckStories /> : <PrecheckCover />
-  if (p.id === 'quality') return full ? <QualityStories /> : <QualityCover />
-  if (p.id === 'classification') return full ? <ClassificationStories /> : <ClassificationCover />
-  if (p.id === 'palms') return full ? <PalmsStories /> : <PalmsCover />
-  if (p.id === 'tracking') return full ? <TrackingStories /> : <TrackingCover />
-  if (p.id === 'labelae') return full ? <LabelaeStories /> : <LabelaeCover />
-  if (p.id === 'inspection') return full ? <InspectionStories /> : <InspectionCover />
-  if (p.id === 'strata') return full ? <StrataStories /> : <StrataCover />
-  if (p.id === 'unfurl') return full ? <UnfurlStories /> : <UnfurlCover />
-  if (p.id === 'tobiwa') return full ? <TobiwaStories /> : <TobiwaCover />
-  if (p.id === 'ember') return full ? <EmberStories /> : <EmberCover />
+export function ProjectCover({ id, full = false }: { id: string; full?: boolean }) {
+  if (id === 'tao') return full ? <TaoStories /> : <TaoCover />
+  if (id === 'evidence') return full ? <EvidenceStories /> : <EvidenceCover />
+  if (id === 'drafting') return full ? <DraftingStories /> : <DraftingCover />
+  if (id === 'precheck') return full ? <PrecheckStories /> : <PrecheckCover />
+  if (id === 'quality') return full ? <QualityStories /> : <QualityCover />
+  if (id === 'classification') return full ? <ClassificationStories /> : <ClassificationCover />
+  if (id === 'palms') return full ? <PalmsStories /> : <PalmsCover />
+  if (id === 'tracking') return full ? <TrackingStories /> : <TrackingCover />
+  if (id === 'labelae') return full ? <LabelaeStories /> : <LabelaeCover />
+  if (id === 'inspection') return full ? <InspectionStories /> : <InspectionCover />
+  if (id === 'strata') return full ? <StrataStories /> : <StrataCover />
+  if (id === 'unfurl') return full ? <UnfurlStories /> : <UnfurlCover />
+  if (id === 'tobiwa') return full ? <TobiwaStories /> : <TobiwaCover />
+  if (id === 'ember') return full ? <EmberStories /> : <EmberCover />
   return null
 }
 function CaseStudy({
@@ -278,7 +278,7 @@ function CaseStudy({
         <button className="circle dismiss" aria-label="Close project" onClick={close}>
           <Icon name="close" />
         </button>
-        <Visual key={p.id} p={p} full />
+        <ProjectCover key={p.id} id={p.id} full />
         <article>
           <div className="client">
             {p.icon && <img width="38" height="38" src={base + p.icon} alt="" />}
@@ -371,7 +371,7 @@ export function Projects() {
   })
   const card = (p: Project) => (
     <a key={p.id} {...link(p)}>
-      <Visual p={p} />
+      <ProjectCover id={p.id} />
       <div className="caption">
         <h2 lang={p.lang}>{p.title}</h2>
         <span>{p.client}</span>
@@ -404,7 +404,7 @@ export function Projects() {
                   <h2 lang={p.lang}>{p.title}</h2>
                 </div>
                 <div className="app-cover">
-                  <Visual p={p} />
+                  <ProjectCover id={p.id} />
                 </div>
                 <p>{p.headline}</p>
               </a>
@@ -414,7 +414,7 @@ export function Projects() {
           <>
             {featured && (
               <a className="featured" {...link(featured)}>
-                <Visual p={featured} />
+                <ProjectCover id={featured.id} />
                 <div className="feature-copy">
                   <small>{featured.client}</small>
                   <h2>{featured.title}</h2>

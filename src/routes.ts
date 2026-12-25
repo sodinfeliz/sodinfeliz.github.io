@@ -27,7 +27,7 @@ export const pages = [
     label: 'Expertise',
     path: 'expertise/',
     description:
-      'Explore Elliot Su’s work in computer vision, document AI, backend engineering and iOS development.',
+      'Explore Elliot Su’s work in iOS and desktop apps, LLM applications, document AI, model evaluation, computer vision and backend engineering.',
   },
   {
     id: 'experience',
