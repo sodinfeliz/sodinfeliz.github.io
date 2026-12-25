@@ -5,7 +5,7 @@
   flex-direction: column;
   height: 100svh;
   min-height: 0;
-  padding-block: calc(var(--mast) + clamp(12px, 4.5vh, 64px)) clamp(20px, 4.5vh, 48px);
+  padding-bottom: clamp(20px, 4.5vh, 48px);
 }
 .about-head {
   --intro: clamp(16px, 1.2vw, 20px);
@@ -131,7 +131,7 @@
 }
 @media (max-width: 760px) {
   #about {
-    padding-block: calc(var(--mast) + 2vh) 20px;
+    padding-bottom: 20px;
   }
   #about h1 {
     font-size: 8.3vw;

@@ -443,6 +443,14 @@ body:has(:focus-visible) nav a span::after {
   min-height: 100svh;
   padding-block: calc(var(--mast) + clamp(44px, 7vh, 110px)) clamp(54px, 7vh, 104px);
 }
+/* Every page but Home and Contact starts at the same height. */
+#projects,
+#about,
+#skills,
+#experience {
+  --head: calc(var(--mast) + clamp(20px, 2.7vh, 40px));
+  padding-top: var(--head);
+}
 .chapter h1,
 .chapter h2,
 article h3 {
@@ -502,11 +510,6 @@ small,
 }
 
 /* Work */
-@media (min-width: 941px) {
-  #projects {
-    padding-top: calc(var(--mast) + clamp(28px, 4.5vh, 68px));
-  }
-}
 .work-head {
   display: flex;
   justify-content: space-between;
@@ -1181,7 +1184,7 @@ article small {
 .split > div:first-child {
   align-self: start;
   position: sticky;
-  top: 120px;
+  top: var(--head);
 }
 .specialties a,
 summary {
