@@ -128,7 +128,7 @@ const all: Project[] = [
     icon: 'tobiwa/images/app-icon.png',
     title: 'Tobiwa',
     client: 'Independent · iOS',
-    headline: 'One tap, across the ring before it reaches you.',
+    headline: 'Tap to jump each ring in time.',
     story:
       'A one-tap arcade game in black and white. Rings spread across the screen, a tap jumps you anywhere, and waiting a moment longer pays more. I designed and built all of it. The rules run apart from the drawing, so thousands of simulated runs could set the pace, and AI reviewers score each build. It’s coming soon to the App Store.',
     tools: ['SwiftUI', 'SpriteKit', 'StoreKit 2', 'Game Center', 'iCloud'],
@@ -396,14 +396,14 @@ export function Projects() {
       </div>
       <div className="gallery" key={filter}>
         {items === apps ? (
-          <div className="switcher">
+          <div className="apps">
             {apps.map((p) => (
               <a key={p.id} {...link(p)}>
-                <div className="switcher-name">
+                <div className="app-name">
                   <img src={base + p.icon} alt="" />
                   <h2 lang={p.lang}>{p.title}</h2>
                 </div>
-                <div className="switcher-app">
+                <div className="app-cover">
                   <Visual p={p} />
                 </div>
                 <p>{p.headline}</p>

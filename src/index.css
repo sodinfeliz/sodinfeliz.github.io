@@ -687,158 +687,103 @@ small,
   color: var(--mint);
 }
 
-/* The iPhone apps stand as they do in the App Switcher, each over the one before it. */
-.switcher {
-  grid-column: 1 / -1;
+/* The iPhone apps take one screen, as About does, on four cards as tall as phones.
+   The cards never change size, so only the covers move. */
+#projects:has(.apps) {
+  box-sizing: border-box;
   display: flex;
-  padding-top: 6px;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 0;
+  padding-bottom: clamp(20px, 4.5vh, 48px);
 }
-.switcher a {
-  --depth: 0;
-  flex: none;
-  width: 28.7%;
-  scale: calc(1 - var(--depth) * 0.03);
-  transform-origin: 0 50%;
-  transition:
-    translate 0.5s var(--ease),
-    scale 0.5s var(--ease);
+#projects:has(.apps) .work-head {
+  margin-bottom: clamp(16px, 2.8vh, 34px);
 }
-.switcher a + a {
-  margin-left: -4.93%;
+.gallery:has(.apps) {
+  flex: 1;
+  min-height: 0;
+  display: block;
 }
-.switcher a:nth-last-child(2) {
-  --depth: 1;
+.apps {
+  display: grid;
+  grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr));
+  gap: 18px clamp(14px, 1.5vw, 26px);
+  height: 100%;
 }
-.switcher a:nth-last-child(3) {
-  --depth: 2;
+.apps a {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
-.switcher a:nth-last-child(4) {
-  --depth: 3;
-}
-.switcher-name {
+.app-name {
+  --project-size: clamp(16px, 1.45vw, 26px);
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  padding-left: 14px;
+  gap: clamp(9px, 0.8vw, 13px);
+  margin-bottom: clamp(9px, 1.5vh, 16px);
 }
-.switcher-name img {
+.app-name img {
   flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: clamp(30px, 2.5vw, 44px);
+  border-radius: 24%;
 }
-.switcher-name h2 {
-  font-size: var(--project-size, clamp(18px, 1.45vw, 25px));
+.app-name h2 {
+  font-size: var(--project-size);
   white-space: nowrap;
   transition: color 0.2s;
 }
-.switcher-app {
+.apps a:is(:hover, :focus-visible) h2 {
+  color: var(--mint);
+}
+.app-cover {
   position: relative;
+  flex: 1;
+  min-height: 0;
+  container-type: size;
   isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 0.68;
-  border-radius: clamp(26px, 2.6vw, 44px);
-  box-shadow:
-    0 0 0 1px #ffffff1f,
-    -22px 10px 50px #000a;
+  border-radius: clamp(24px, 2.6vw, 44px);
+  box-shadow: 0 0 0 1px #ffffff1f;
 }
-/* The middle of the cover, centered in the part that the next app leaves in view. */
-.switcher-app .cover {
+/* The cover fills the card, whatever its shape. */
+.gallery .apps .app-cover .cover {
   position: absolute;
   left: 50%;
   top: 50%;
-  height: 100%;
+  width: max(100cqw, 112cqh);
   aspect-ratio: 1.12;
   border-radius: 0;
-  translate: -55% -50%;
-}
-.switcher-app .ember {
-  aspect-ratio: 1;
-}
-.switcher a:is(:last-child, :hover, :focus-visible) .cover {
   translate: -50% -50%;
 }
-.gallery .switcher > a > p {
-  max-width: 78%;
-  margin-top: 16px;
-  padding-left: 14px;
-  font-size: clamp(14.5px, 1.08vw, 18px);
+.gallery .apps .app-cover .ember {
+  width: max(100cqw, 100cqh);
+  aspect-ratio: 1;
+}
+.gallery .apps > a > p {
+  margin-top: clamp(9px, 1.5vh, 16px);
+  font-size: clamp(14.5px, 1.08vw, 19px);
   line-height: 1.45;
   text-wrap: balance;
 }
-.switcher a:is(:hover, :focus-visible) h2 {
-  color: var(--mint);
-}
-/* The app under the cursor rises, and those over it slide away. */
-@media (hover: hover) and (min-width: 761px) {
-  .switcher .cover {
-    transition:
-      translate 0.5s var(--ease),
-      filter 0.35s var(--ease);
-  }
-  .switcher a:is(:hover, :focus-visible) {
-    translate: 0 -10px;
-    scale: 1;
-  }
-  .switcher a:is(:hover, :focus-visible) ~ a {
-    translate: clamp(40px, 4.6vw, 88px) 0;
+@media (max-width: 1320px) {
+  .gallery .apps > a > p {
+    min-height: 2.9em;
   }
 }
-@media (max-width: 1120px) {
-  .switcher-name {
-    --project-size: clamp(14px, 1.85vw, 18px);
-    gap: 9px;
-    padding-left: 8px;
+/* Two by two. */
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .apps {
+    grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
   }
-  .switcher-name img {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-  }
-  .gallery .switcher > a > p {
-    padding-left: 8px;
+  .gallery .apps > a > p {
+    display: none;
   }
 }
-/* On a phone they are swiped, one at a time. */
-@media (max-width: 760px) {
-  .switcher {
-    gap: 16px;
-    margin-inline: calc(var(--side) * -1);
-    padding-inline: 14vw;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .switcher a {
-    width: 72vw;
-    scale: 1;
-    scroll-snap-align: center;
-  }
-  .switcher a + a {
-    margin-left: 0;
-  }
-  .switcher-name {
-    --project-size: 19px;
-    gap: 12px;
-    padding-left: 14px;
-  }
-  .switcher-name img {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-  }
-  .switcher-app {
-    aspect-ratio: 0.76;
-    border-radius: 30px;
-    box-shadow: 0 0 0 1px #ffffff1f;
-  }
-  .switcher-app .cover {
-    translate: -50% -50%;
-  }
-  .gallery .switcher > a > p {
-    max-width: none;
-    padding-left: 14px;
+/* Too short for one screen, as a phone on its side is: let it scroll. */
+@media (max-height: 540px) {
+  #projects:has(.apps) {
+    height: 620px;
   }
 }
 @media (max-width: 1320px) {
