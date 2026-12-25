@@ -230,7 +230,6 @@ body:has(:focus-visible) nav a span::before,
 body:has(:focus-visible) nav a span::after {
   transition: none;
 }
-.talk,
 .circle,
 .switch {
   border-radius: 99px;
@@ -239,11 +238,62 @@ body:has(:focus-visible) nav a span::after {
   backdrop-filter: blur(14px);
   justify-content: center;
 }
+/* Cut like the bars of the logo. Mint sweeps across along the same slant. */
 .talk {
-  gap: 14px;
-  padding: 10px 18px;
+  --cut: 13px;
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 24px 0 26px;
+  color: #eefaf6;
+  transition: color 0.09s;
 }
-.talk:hover,
+.talk::before,
+.talk::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.talk::before {
+  clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+  background: linear-gradient(107deg, #97f9cb 49.8%, #0c1a1ac4 50.2%) 100% 0 / 240% 100%;
+  transition: background-position 0.42s var(--ease);
+}
+/* The outline: the same shape with a smaller one cut out of it. */
+.talk::after {
+  clip-path: polygon(
+    evenodd,
+    var(--cut) 0,
+    100% 0,
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    var(--cut) 0,
+    calc(var(--cut) + 0.8px) 1.2px,
+    1.7px calc(100% - 1.2px),
+    calc(100% - var(--cut) - 0.8px) calc(100% - 1.2px),
+    calc(100% - 1.7px) 1.2px,
+    calc(var(--cut) + 0.8px) 1.2px
+  );
+  background: linear-gradient(100deg, var(--mint), #90f6c552 60%, #90f6c5a8);
+}
+.talk svg {
+  transition: transform 0.3s var(--ease);
+}
+.talk[aria-current] {
+  color: var(--mint);
+}
+.talk:hover {
+  color: #092720;
+}
+.talk:hover::before {
+  background-position: 0 0;
+}
+.talk:hover svg {
+  transform: translateX(3px);
+}
 .circle:hover,
 .switch:hover {
   background: #142625de;
@@ -1167,7 +1217,7 @@ footer .icon {
   }
   .talk {
     gap: 8px;
-    padding: 9px 15px;
+    padding: 0 19px 0 21px;
   }
   .monogram {
     width: 47px;
@@ -1204,8 +1254,7 @@ footer .icon {
   }
   .talk {
     margin-left: auto;
-    gap: 8px;
-    padding: 9px 14px;
+    height: 38px;
     font-size: 13px;
   }
   .talk svg {
@@ -1494,10 +1543,6 @@ footer .icon {
 }
 
 /* Each destination has its own full-height composition. */
-.talk[aria-current] {
-  color: var(--mint);
-  border-color: var(--mint);
-}
 main:has(.chapter) {
   background: radial-gradient(ellipse at 0 20%, #12302d6b, transparent 54%);
 }
