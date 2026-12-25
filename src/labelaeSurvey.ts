@@ -252,6 +252,7 @@ export const orchard: Point[] = [
 ]
 
 // labelae-palms.svg, 330 by 260. Three palms are marked at first, then three more in this order.
+// The last one is larger.
 export const marked: Point[] = [
   [148.6, 76.1],
   [202.5, 76.9],

@@ -71,11 +71,15 @@ const Land = ({ name, children }: { name: string; children: ReactNode }) => (
 
 const last = marked[marked.length - 1]
 const [first, second, third] = marking.map((point) => by(point, last))
+const large = marking[marking.length - 1]
+// Where the tip of the cursor meets the edge of the last circle, before and after it is pulled.
+const grab = by([large[0] + 7.1, large[1] + 9.9], last)
+const pull = by([large[0] + 10.8, large[1] + 13.6], last)
 const Palms = () => (
   <>
     <Land name="palms">
       <svg viewBox="0 0 330 260">
-        {[...marked, ...marking].map(([cx, cy], i) => (
+        {[...marked, ...marking.slice(0, -1)].map(([cx, cy], i) => (
           <circle
             key={i}
             className="labelae-ring"
@@ -86,10 +90,19 @@ const Palms = () => (
           />
         ))}
       </svg>
+      <div className="labelae-grow" style={at(large)} />
       <Cursor
         className="labelae-cursor labelae-walk"
         start={last}
-        style={{ '--first': first, '--second': second, '--third': third } as CSSProperties}
+        style={
+          {
+            '--first': first,
+            '--second': second,
+            '--third': third,
+            '--grab': grab,
+            '--pull': pull,
+          } as CSSProperties
+        }
       />
     </Land>
     <Tools names={['aim', 'auto', 'crop', 'erase']} from={2} to={0} />

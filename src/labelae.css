@@ -141,27 +141,57 @@
   stroke-width: 1.5;
 }
 
-/* Palm: the cursor marks three more, one after another. */
+/* Palm: the cursor marks three more, one after another. The last palm is larger, so its circle is
+   pulled out by the edge, and the edge and the cursor move together. */
 [data-playing='true'] .labelae-walk {
-  translate: var(--third);
-  animation: labelae-walk 2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s backwards;
+  translate: var(--pull);
+  animation: labelae-walk 3.1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s backwards;
 }
 @keyframes labelae-walk {
   0% {
     translate: 0 0;
   }
-  18%,
-  26% {
+  11.6%,
+  16.8% {
     translate: var(--first);
   }
-  46%,
-  54% {
+  29.7%,
+  34.8% {
     translate: var(--second);
   }
-  76%,
-  100% {
+  49%,
+  61.3% {
     translate: var(--third);
   }
+  72.6%,
+  77.4% {
+    translate: var(--grab);
+  }
+  100% {
+    translate: var(--pull);
+  }
+}
+.labelae-grow {
+  position: absolute;
+  width: 3.24em;
+  height: 3.24em;
+  translate: -50% -50%;
+  border: 0.24em solid var(--pick);
+  border-radius: 50%;
+  background: #ffb3e61f;
+  scale: 0;
+  opacity: 0;
+}
+[data-playing='true'] .labelae-grow {
+  width: 4.29em;
+  height: 4.29em;
+  scale: 1;
+  opacity: 1;
+  transition:
+    scale 0.4s var(--ease) 1.82s,
+    opacity 0.2s 1.82s,
+    width 0.7s cubic-bezier(0.4, 0, 0.2, 1) 2.7s,
+    height 0.7s cubic-bezier(0.4, 0, 0.2, 1) 2.7s;
 }
 
 /* Vehicle: a box is drawn around the truck. */
