@@ -122,7 +122,11 @@ function Home() {
       {near && <div className="space" />}
       <div className="frame hero">
         <div className="intro">
-          <p className="eyebrow">Senior AI Engineer</p>
+          <p className="eyebrow">
+            <span>
+              Senior AI Engineer &amp; <i>iOS</i> Developer
+            </span>
+          </p>
           <Wordmark />
           <p className="summary">
             I build AI that helps people see what they might miss. I also create iPhone apps inspired by

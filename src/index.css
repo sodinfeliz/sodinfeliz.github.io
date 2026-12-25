@@ -335,6 +335,11 @@ body:has(:focus-visible) nav a span::after {
   width: 37px;
   background: var(--accent-line);
 }
+/* Capitals would spell it IOS. */
+.eyebrow i {
+  font-style: normal;
+  text-transform: none;
+}
 .intro h1 {
   width: 94%;
   margin: clamp(20px, 2.8vh, 34px) 0 clamp(22px, 3.4vh, 36px);
@@ -1307,8 +1312,13 @@ footer .icon {
     margin: 15px 0 19px;
   }
   .intro .eyebrow {
-    font-size: 10.5px;
-    gap: 11px;
+    font-size: min(10.5px, 2.8vw);
+    gap: 10px;
+    letter-spacing: 0.11em;
+    white-space: nowrap;
+  }
+  .intro .eyebrow:before {
+    width: 20px;
   }
   .eyebrow:before {
     width: 27px;
