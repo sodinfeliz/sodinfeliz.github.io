@@ -16,11 +16,10 @@ export const pages = [
       'Explore Elliot Su’s iPhone apps and AI projects in document review, factory inspection and aerial imagery.',
   },
   {
-    id: 'about',
-    label: 'About',
-    path: 'about/',
-    description:
-      'Meet Elliot Su, a Taipei-based AI engineer whose work began with mapping oil palms from drone images.',
+    id: 'experience',
+    label: 'Experience',
+    path: 'experience/',
+    description: 'Elliot Su’s engineering roles at Pacston, Innodisk and GEOSAT, independent iPhone apps and the projects from each.',
   },
   {
     id: 'skills',
@@ -30,10 +29,11 @@ export const pages = [
       'Explore Elliot Su’s work in iOS and desktop apps, LLM applications, document AI, model evaluation, computer vision and backend engineering.',
   },
   {
-    id: 'experience',
-    label: 'Experience',
-    path: 'experience/',
-    description: 'Elliot Su’s engineering roles at Pacston, Innodisk and GEOSAT, independent iPhone apps and the projects from each.',
+    id: 'about',
+    label: 'About',
+    path: 'about/',
+    description:
+      'Meet Elliot Su, a Taipei-based AI engineer whose work began with mapping oil palms from drone images.',
   },
   {
     id: 'contact',
