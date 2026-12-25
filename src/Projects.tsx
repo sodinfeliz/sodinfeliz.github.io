@@ -8,6 +8,7 @@ import { InspectionCover, InspectionStories } from './InspectionVisual'
 import { LabelaeCover, LabelaeStories } from './LabelaeVisual'
 import { StrataCover, StrataStories } from './StrataVisual'
 import { PalmsCover, PalmsStories } from './PalmsVisual'
+import { PatternCover, PatternStories } from './PatternVisual'
 import { PrecheckCover, PrecheckStories } from './PrecheckVisual'
 import { QualityCover, QualityStories } from './QualityVisual'
 import { TaoCover, TaoStories } from './TaoVisual'
@@ -205,6 +206,19 @@ export const all: Project[] = [
     ],
   },
   {
+    id: 'pattern',
+    title: 'Pattern extraction',
+    client: 'Innodisk',
+    headline: 'Finding every look one part can have.',
+    story:
+      'The same part can look different from board to board, with another vendor, marking or light. A model that has mostly seen the common looks may flag a good but rare one. I built a command-line tool that describes each photo with a pretrained network, groups the similar ones into patterns, and saves the most typical photos of each. It was used to study the datasets behind iVIT AOI.',
+    tools: ['PyTorch', 'ResNet', 't-SNE', 'DBSCAN', 'Plotly'],
+    facts: [
+      ['Role', 'Sole developer'],
+      ['Period', 'Jan – Feb 2024'],
+    ],
+  },
+  {
     id: 'tracking',
     title: 'Vehicle tracking',
     client: 'GEOSAT',
@@ -225,6 +239,7 @@ export const readProject = () => all.find((p) => location.hash === '#projects/' 
 
 export function ProjectCover({ id, full = false }: { id: string; full?: boolean }) {
   if (id === 'tao') return full ? <TaoStories /> : <TaoCover />
+  if (id === 'pattern') return full ? <PatternStories /> : <PatternCover />
   if (id === 'evidence') return full ? <EvidenceStories /> : <EvidenceCover />
   if (id === 'drafting') return full ? <DraftingStories /> : <DraftingCover />
   if (id === 'precheck') return full ? <PrecheckStories /> : <PrecheckCover />

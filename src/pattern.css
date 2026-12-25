@@ -1,0 +1,232 @@
+.pattern {
+  --rare: #ffc46b;
+  background: radial-gradient(ellipse at 80% 4%, #2f8a6c, #14463a 58%, #0a231e);
+}
+.pattern.evidence-stories {
+  background: radial-gradient(ellipse at 80% 4%, #2b7a61, #123e33 58%, #0a231e);
+}
+.pattern svg {
+  display: block;
+}
+.pattern-photo,
+.pattern-card {
+  overflow: hidden;
+  border-radius: 0.28em;
+  box-shadow:
+    0 0 0 0.06em #ffffff2e,
+    0 0.35em 0.8em #02120e66;
+}
+.pattern-photo svg,
+.pattern-card svg {
+  width: 100%;
+  height: 100%;
+}
+.pattern-blobs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pattern-blobs circle {
+  fill: #a9e8cf;
+}
+.pattern-blobs .in {
+  fill: #11352b;
+}
+.pattern-blobs [data-rare='true'] circle {
+  fill: var(--rare);
+}
+.pattern-blobs [data-rare='true'] .in {
+  fill: #3a3218;
+}
+
+/* The entry, in em of its own, around the middle of the card. */
+.pattern-gather {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 4.7cqw;
+  rotate: -7deg;
+}
+.pattern-gather .pattern-blobs {
+  inset: -10em auto auto -12em;
+  width: 24em;
+  height: 20em;
+}
+.pattern-gather [data-rare='true'] {
+  --size: 1.32;
+}
+.pattern-photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.62em;
+  height: 1.3em;
+  margin: -0.65em 0 0 -0.81em;
+  transform: translate(calc(var(--x) * 1em), calc(var(--y) * 1em)) rotate(var(--r)) scale(var(--size, 1));
+}
+.pattern-photo[data-odd='true'] {
+  opacity: 0.6;
+}
+.pattern-gather .pattern-blobs g:not([data-rare='true']) > g {
+  opacity: 0.75;
+}
+.pattern-tag {
+  position: absolute;
+  left: 0;
+  top: 3.2em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  translate: -50%;
+  color: #ffe3b4;
+  white-space: nowrap;
+}
+.pattern-tag strong {
+  color: #fff;
+  font: 600 2.1em/1 'Space Grotesk';
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gallery a:is(:hover, :focus-visible) .pattern-gather .pattern-photo {
+    animation: pattern-gather 1.7s calc(var(--k) * 9ms) var(--ease) both;
+  }
+  .gallery a:is(:hover, :focus-visible) :is(.pattern-gather .pattern-blobs, .pattern-tag) {
+    animation: pattern-show 0.6s 1.45s both;
+  }
+}
+@keyframes pattern-gather {
+  0%,
+  22% {
+    transform: translate(calc(var(--fx) * 1em), calc(var(--fy) * 1em));
+  }
+}
+@keyframes pattern-show {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Case, first page */
+.pattern-map .pattern-photo {
+  filter: brightness(var(--l));
+  transition:
+    transform 0.9s var(--ease),
+    opacity 0.5s;
+}
+.pattern-map[data-view='0'] .pattern-photo {
+  transform: translate(calc(var(--fx) * 1em), calc(var(--fy) * 1em)) scale(1.6);
+}
+.pattern-map[data-view='0'] .pattern-photo,
+.pattern-map[data-view='1'] .pattern-photo {
+  opacity: 1;
+}
+.pattern-map .pattern-blobs,
+.pattern-name {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.pattern-map[data-view='2'] :is(.pattern-blobs, .pattern-name) {
+  opacity: 1;
+  transition-delay: 0.25s;
+}
+.pattern-name {
+  position: absolute;
+  translate: -50% -50%;
+  font: 600 1.5em 'Space Grotesk';
+  margin: 0;
+}
+.pattern-map .pattern-name {
+  font-size: 1em;
+}
+.pattern-name[data-rare='true'] {
+  color: var(--rare);
+}
+
+/* Case, second page */
+.pattern-reach .pattern-blobs circle {
+  transition:
+    r 0.6s var(--ease),
+    fill 0.4s;
+}
+.pattern-reach .pattern-blobs [data-rare='true'] {
+  fill: var(--rare);
+}
+.pattern-reach .pattern-blobs .in[data-rare='true'] {
+  fill: #3a3218;
+}
+.pattern-reach .pattern-photo {
+  width: 2.1em;
+  height: 1.68em;
+  margin: -0.84em 0 0 -1.05em;
+  transition:
+    opacity 0.4s,
+    box-shadow 0.4s;
+}
+.pattern-reach .pattern-photo[data-out='true'] {
+  opacity: 0.55;
+  box-shadow: 0 0 0 0.1em #ffab84;
+}
+.pattern-counts {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 1.3em;
+  padding: 0.55em 1em;
+  border-radius: 0.8em;
+  background: #061a15e6;
+  color: #bfe0d4;
+  font-size: 0.86em;
+}
+.pattern-counts strong {
+  margin-left: 0.5em;
+  color: #fff;
+  font: 600 1.3em 'Space Grotesk';
+  font-variant-numeric: tabular-nums;
+}
+
+/* Case, third page */
+.pattern-result {
+  display: grid;
+  gap: 0.45em;
+}
+.pattern-result > div {
+  display: grid;
+  grid-template-columns: 6em repeat(5, 1fr);
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.3em 0.5em 0.3em 0.9em;
+  border-radius: 0.8em;
+  background: #07201a80;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  opacity: 0.38;
+  transition:
+    opacity 0.4s,
+    box-shadow 0.4s;
+}
+.pattern-result > div[data-on='true'] {
+  opacity: 1;
+}
+.pattern-result:not([data-view='0']) > div[data-on='true'] {
+  box-shadow: inset 0 0 0 0.12em var(--rare);
+}
+.pattern-result strong {
+  display: block;
+  font: 600 1.35em/1.1 'Space Grotesk';
+}
+.pattern-result > div > :first-child {
+  font-size: 0.86em;
+  color: #d7ece4;
+}
+.pattern-result .pattern-card {
+  height: 2.65em;
+  filter: brightness(var(--l));
+  rotate: var(--r);
+}
+@media (max-width: 760px) {
+  .pattern .proof-scene {
+    margin-top: 36px;
+  }
+}

@@ -290,6 +290,7 @@ const jobs: Job[] = [
     text: 'Developed computer vision systems for factory inspection. I connected inspection machines to a shared API, tested anomaly detection models for circuit boards and wrote a package for comparing training runs.',
     projects: [
       { id: 'inspection', name: 'iVIT AOI', start: 'Nov 2023', end: 'Jul 2025', color: '#b9b4ff' },
+      { id: 'pattern', name: 'Pattern extraction', start: 'Jan 2024', end: 'Feb 2024', color: '#7fd9b0' },
       { id: 'tao', name: 'TaoAnalyzer', start: 'Mar 2024', end: 'Aug 2024', color: '#c9a8ff' },
     ],
   },
