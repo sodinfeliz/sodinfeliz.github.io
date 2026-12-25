@@ -13,7 +13,7 @@ This repository hosts Elliot’s portfolio and the public sites for his apps. Us
 
 - Keep the cinematic dark palette, restrained mint accents and gradient rules. Reuse the tokens and local fonts in `src/index.css`, and the logo and lettering in `src/Wordmark.tsx`. The Noto Sans TC subset covers 選舉板塊. Verify glyph coverage when adding Chinese copy.
 - The active navigation label has two static diagonal mint marks at opposite corners (E6). Keep scrollbars hidden while preserving scrolling, keyboard access and visible focus.
-- Work leads with one project, then up to two whole rows of three cards of one size, and lists the rest under More work, newest first. The order of `all` in `src/Projects.tsx` decides which are cards. Covers keep their full color, dimmed slightly until hover on desktop only.
+- Work leads with one project, then rows of three cards, and ends with rows of four smaller ones under More work so that no card is left over. The order of `all` in `src/Projects.tsx` decides where each goes. The iPhone apps tab stands its four apps as in the App Switcher, and on a phone they are swiped. Covers keep their full color, dimmed slightly until hover on desktop only.
 - Home opens on rainy Taipei. The alternate view is a close crop of Earth at night with a subtle mint rim and a warm Taipei marker. Keep the intro and work link stationary when switching scenes. Preserve reduced motion, touch and keyboard controls for the globe.
 
 ## App sites

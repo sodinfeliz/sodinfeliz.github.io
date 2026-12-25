@@ -28,7 +28,7 @@ type Project = {
   facts?: [string, string][]
   icon?: string
 }
-// The first ones are shown as cards and the rest are listed, newest first.
+// The last ones are under More work, on smaller cards.
 const all: Project[] = [
   {
     id: 'evidence',
@@ -221,12 +221,6 @@ const all: Project[] = [
 const apps = all.filter((p) => p.icon)
 const work = all.filter((p) => !p.icon)
 const categories = ['All', 'iPhone apps', 'AI engineering'] as const
-// The list shows only the years. The months are in the project.
-function years({ facts = [] }: Project) {
-  const period = facts.find(([name]) => name === 'Period')?.[1] ?? ''
-  const found = [...new Set(period.match(/\d{4}/g))]
-  return period.endsWith('present') ? found[0] + ' – present' : found.join(' – ')
-}
 const readProject = () => all.find((p) => location.hash === '#projects/' + p.id)
 
 function Visual({ p, full = false }: { p: Project; full?: boolean }) {
@@ -346,9 +340,9 @@ export function Projects() {
   }, [])
   const featured = items === all ? all[0] : undefined
   const others = items.filter((p) => p !== featured)
-  // Cards fill whole rows of three, two at most.
-  const shown = Math.min(6, others.length - (others.length % 3))
-  const listed = others.slice(shown)
+  // Rows of three, then as many rows of four as it takes for no card to be left over.
+  const large = others.length - (others.length % 3) * 4
+  const smaller = others.slice(large)
   const upcoming = items[active ? (items.indexOf(active) + 1) % items.length : 0]
   function selectCategory(category: string) {
     history.replaceState({ ...history.state, category }, '')
@@ -375,6 +369,16 @@ export function Projects() {
       set(p)
     },
   })
+  const card = (p: Project) => (
+    <a key={p.id} {...link(p)}>
+      <Visual p={p} />
+      <div className="caption">
+        <h2 lang={p.lang}>{p.title}</h2>
+        <span>{p.client}</span>
+        <p>{p.headline}</p>
+      </div>
+    </a>
+  )
   return (
     <section className="chapter frame" id="projects">
       <div className="work-head">
@@ -391,46 +395,44 @@ export function Projects() {
         </div>
       </div>
       <div className="gallery" key={filter}>
-        {featured && (
-          <a className="featured" {...link(featured)}>
-            <Visual p={featured} />
-            <div className="feature-copy">
-              <small>{featured.client}</small>
-              <h2>{featured.title}</h2>
-              <p>{featured.intro ?? featured.headline}</p>
-              <div className="inline">
-                View project <Icon name="arrow" />
-              </div>
-            </div>
-          </a>
-        )}
-        {others.slice(0, shown).map((p) => (
-          <a key={p.id} {...link(p)}>
-            <Visual p={p} />
-            <div className="caption">
-              <h2 lang={p.lang}>{p.title}</h2>
-              <span>{p.client}</span>
-              <p>{p.headline}</p>
-            </div>
-          </a>
-        ))}
-        {listed.length > 0 && (
-          <div className="work-list">
-            <h2>More work</h2>
-            {listed.map((p) => (
+        {items === apps ? (
+          <div className="switcher">
+            {apps.map((p) => (
               <a key={p.id} {...link(p)}>
-                <div>
+                <div className="switcher-name">
+                  <img src={base + p.icon} alt="" />
+                  <h2 lang={p.lang}>{p.title}</h2>
+                </div>
+                <div className="switcher-app">
                   <Visual p={p} />
-                  <h3 lang={p.lang}>{p.title}</h3>
                 </div>
                 <p>{p.headline}</p>
-                <div>
-                  <span>{p.client}</span>
-                  <span>{years(p)}</span>
-                </div>
               </a>
             ))}
           </div>
+        ) : (
+          <>
+            {featured && (
+              <a className="featured" {...link(featured)}>
+                <Visual p={featured} />
+                <div className="feature-copy">
+                  <small>{featured.client}</small>
+                  <h2>{featured.title}</h2>
+                  <p>{featured.intro ?? featured.headline}</p>
+                  <div className="inline">
+                    View project <Icon name="arrow" />
+                  </div>
+                </div>
+              </a>
+            )}
+            {others.slice(0, large).map(card)}
+            {smaller.length > 0 && (
+              <div className="work-more">
+                <h2>More work</h2>
+                {smaller.map(card)}
+              </div>
+            )}
+          </>
         )}
       </div>
       {active && <CaseStudy upcoming={upcoming} p={active} close={close} next={next} />}

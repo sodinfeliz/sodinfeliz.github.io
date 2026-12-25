@@ -487,14 +487,12 @@ article p {
 }
 small,
 .caption span,
-.work-list a > div > span,
 .client {
   font-size: 14px;
   letter-spacing: 0.008em;
   color: var(--sub);
 }
 .caption span,
-.work-list a > div > span,
 .client {
   font-weight: 440;
   color: #a5b7b6;
@@ -644,12 +642,9 @@ small,
 .caption h2 {
   font-size: var(--project-size);
 }
-.caption span,
-.work-list a > div > span {
+.caption span {
   font-size: clamp(13px, 1vw, 16px);
   white-space: nowrap;
-}
-.caption span {
   align-self: end;
   padding-bottom: 2px;
 }
@@ -659,62 +654,198 @@ small,
   line-height: 1.5;
 }
 
-/* The rest of the work, one to a row. The columns are those of the cards above. */
-.work-list {
+/* The last cards are four to a row, a step smaller. */
+.work-more {
   grid-column: 1 / -1;
-  margin-top: clamp(28px, 3vw, 56px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: inherit;
 }
-.work-list > h2 {
+.work-more > h2 {
+  grid-column: 1 / -1;
   font-size: clamp(26px, 2.3vw, 40px);
   letter-spacing: -0.04em;
-  margin-bottom: clamp(16px, 1.5vw, 26px);
+  margin: clamp(20px, 2vw, 38px) 0 clamp(-32px, -1.6vw, -18px);
 }
-.work-list a {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(18px, 2vw, 34px);
-  align-items: center;
-  padding-block: 12px;
+.work-more .caption {
+  --project-size: clamp(17px, 1.32vw, 23px);
+  margin-top: 14px;
 }
-.work-list a::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: var(--divider);
+.work-more .caption span {
+  padding-bottom: 1px;
 }
-.work-list a > div {
+.gallery .work-more .caption p {
+  font-size: clamp(14px, 1.02vw, 17px);
+}
+.caption h2 {
+  transition: color 0.2s;
+}
+.gallery a:is(:hover, :focus-visible) > .caption h2 {
+  color: var(--mint);
+}
+
+/* The iPhone apps stand as they do in the App Switcher, each over the one before it. */
+.switcher {
+  grid-column: 1 / -1;
+  display: flex;
+  padding-top: 6px;
+}
+.switcher a {
+  --depth: 0;
+  flex: none;
+  width: 28.7%;
+  scale: calc(1 - var(--depth) * 0.03);
+  transform-origin: 0 50%;
+  transition:
+    translate 0.5s var(--ease),
+    scale 0.5s var(--ease);
+}
+.switcher a + a {
+  margin-left: -4.93%;
+}
+.switcher a:nth-last-child(2) {
+  --depth: 1;
+}
+.switcher a:nth-last-child(3) {
+  --depth: 2;
+}
+.switcher a:nth-last-child(4) {
+  --depth: 3;
+}
+.switcher-name {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: clamp(16px, 1.4vw, 24px);
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-left: 14px;
 }
-.work-list .cover {
+.switcher-name img {
   flex: none;
-  width: clamp(84px, 6.7vw, 120px);
-  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
 }
-.work-list a > div > h3 {
-  flex: 1;
-  font: 600 clamp(17px, 1.32vw, 23px) / 1.25 'Space Grotesk';
-  letter-spacing: -0.02em;
+.switcher-name h2 {
+  font-size: var(--project-size, clamp(18px, 1.45vw, 25px));
+  white-space: nowrap;
+  transition: color 0.2s;
 }
-.gallery .work-list a > p {
-  font-size: clamp(15px, 1.1vw, 18px);
+.switcher-app {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 0.68;
+  border-radius: clamp(26px, 2.6vw, 44px);
+  box-shadow:
+    0 0 0 1px #ffffff1f,
+    -22px 10px 50px #000a;
+}
+/* The middle of the cover, centered in the part that the next app leaves in view. */
+.switcher-app .cover {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100%;
+  aspect-ratio: 1.12;
+  border-radius: 0;
+  translate: -55% -50%;
+}
+.switcher-app .ember {
+  aspect-ratio: 1;
+}
+.switcher a:is(:last-child, :hover, :focus-visible) .cover {
+  translate: -50% -50%;
+}
+.gallery .switcher > a > p {
+  max-width: 78%;
+  margin-top: 16px;
+  padding-left: 14px;
+  font-size: clamp(14.5px, 1.08vw, 18px);
   line-height: 1.45;
   text-wrap: balance;
 }
-.work-list span + span {
-  font-variant-numeric: tabular-nums;
-}
-.caption h2,
-.work-list a > div > h3 {
-  transition: color 0.2s;
-}
-.gallery a:is(:hover, :focus-visible) > .caption h2,
-.work-list a:is(:hover, :focus-visible) > div > h3 {
+.switcher a:is(:hover, :focus-visible) h2 {
   color: var(--mint);
+}
+/* The app under the cursor rises, and those over it slide away. */
+@media (hover: hover) and (min-width: 761px) {
+  .switcher .cover {
+    transition:
+      translate 0.5s var(--ease),
+      filter 0.35s var(--ease);
+  }
+  .switcher a:is(:hover, :focus-visible) {
+    translate: 0 -10px;
+    scale: 1;
+  }
+  .switcher a:is(:hover, :focus-visible) ~ a {
+    translate: clamp(40px, 4.6vw, 88px) 0;
+  }
+}
+@media (max-width: 1120px) {
+  .switcher-name {
+    --project-size: clamp(14px, 1.85vw, 18px);
+    gap: 9px;
+    padding-left: 8px;
+  }
+  .switcher-name img {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .gallery .switcher > a > p {
+    padding-left: 8px;
+  }
+}
+/* On a phone they are swiped, one at a time. */
+@media (max-width: 760px) {
+  .switcher {
+    gap: 16px;
+    margin-inline: calc(var(--side) * -1);
+    padding-inline: 14vw;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .switcher a {
+    width: 72vw;
+    scale: 1;
+    scroll-snap-align: center;
+  }
+  .switcher a + a {
+    margin-left: 0;
+  }
+  .switcher-name {
+    --project-size: 19px;
+    gap: 12px;
+    padding-left: 14px;
+  }
+  .switcher-name img {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .switcher-app {
+    aspect-ratio: 0.76;
+    border-radius: 30px;
+    box-shadow: 0 0 0 1px #ffffff1f;
+  }
+  .switcher-app .cover {
+    translate: -50% -50%;
+  }
+  .gallery .switcher > a > p {
+    max-width: none;
+    padding-left: 14px;
+  }
+}
+@media (max-width: 1320px) {
+  .work-more .caption {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-more .caption span {
+    order: 1;
+    padding: 2px 0 0;
+  }
 }
 .strata {
   --paper: url('/strata/images/paper.svg');
@@ -1223,37 +1354,19 @@ footer .icon {
   .hero {
     padding-block: 115px;
   }
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .gallery .caption {
+    grid-template-columns: minmax(0, 1fr);
+    --project-size: clamp(17px, 2.3vw, 21px);
   }
-  /* The line goes under the name. */
-  .work-list a {
-    grid-template-columns: 112px minmax(0, 1fr) auto;
-    gap: 3px 20px;
+  .gallery .caption span {
+    order: 1;
+    padding: 2px 0 0;
   }
-  .work-list a > div {
-    display: contents;
+  .gallery .work-more .caption {
+    --project-size: clamp(15px, 2vw, 19px);
   }
-  .work-list .cover {
-    grid-row: 1 / 3;
-    width: auto;
-  }
-  .work-list a > div > h3 {
-    align-self: end;
-    font-size: 19px;
-  }
-  .gallery .work-list a > p {
-    grid-area: 2 / 2;
-    align-self: start;
-  }
-  .work-list a > div > span {
-    grid-area: 1 / 3;
-    align-self: end;
-    text-align: right;
-  }
-  .work-list a > div > span + span {
-    grid-area: 2 / 3;
-    align-self: start;
+  .gallery .work-more .caption p {
+    display: none;
   }
   .split {
     grid-template-columns: 34% 60%;
@@ -1420,10 +1533,6 @@ footer .icon {
     flex: auto;
     font-size: clamp(12px, 3.6vw, 15px);
     padding-inline: 2%;
-  }
-  .caption {
-    --project-size: 19px;
-    margin-top: 13px;
   }
   .chapter h1 {
     font-size: clamp(38px, 8vw, 52px);
@@ -1623,35 +1732,25 @@ footer .icon {
     grid-template-columns: 1fr;
     gap: 36px;
   }
-  .caption {
+  .gallery > a .caption {
+    grid-template-columns: minmax(0, 1fr) auto;
     --project-size: 22px;
     margin-top: 15px;
   }
-  .work-list a {
-    grid-template-columns: 96px minmax(0, 1fr) auto;
-    column-gap: 14px;
-    align-items: start;
-    padding-block: 16px;
+  .gallery > a .caption span {
+    order: 0;
+    padding: 0 0 2px;
   }
-  .work-list .cover {
-    grid-row: 1 / 4;
+  .work-more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 16px;
   }
-  .work-list a > div > h3 {
-    grid-column: 2 / 4;
-    font-size: 17px;
+  .work-more > h2 {
+    margin-bottom: -6px;
   }
-  .gallery .work-list a > p {
-    grid-area: 2 / 2 / 3 / 4;
-    font-size: 14.5px;
-    text-wrap: pretty;
-  }
-  .work-list a > div > span {
-    grid-area: 3 / 2;
-    margin-top: 3px;
-    text-align: left;
-  }
-  .work-list a > div > span + span {
-    grid-area: 3 / 3;
+  .gallery .work-more .caption {
+    --project-size: 16.5px;
+    margin-top: 11px;
   }
   .cover {
     aspect-ratio: 1.35;
