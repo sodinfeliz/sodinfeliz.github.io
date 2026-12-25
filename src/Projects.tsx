@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, type MouseEvent } from 'react'
 import { Icon } from './Icon'
 import { ClassificationCover, ClassificationStories } from './ClassificationVisual'
 import { DraftingCover, DraftingStories } from './DraftingVisual'
@@ -28,6 +28,7 @@ type Project = {
   facts?: [string, string][]
   icon?: string
 }
+// The first ones are shown as cards and the rest are listed, newest first.
 const all: Project[] = [
   {
     id: 'evidence',
@@ -57,37 +58,10 @@ const all: Project[] = [
     icon: 'strata/images/app-icon.png?v=382032c3',
   },
   {
-    id: 'palms',
-    title: 'Oil palm detection',
-    client: 'GEOSAT',
-    headline: 'Mapping oil palms in about 95% less labeling time.',
-    story:
-      'Counting oil palms meant marking every tree by hand across whole plantation surveys. I trained a segmentation model that finds the crowns, and built the pipeline around it: it cuts the imagery into tiles, merges the overlapping predictions and turns each crown into a point on the map. Reviewers correct those points instead of placing them. It grew out of my master’s thesis, which I wrote with GEOSAT’s drone surveys.',
-    tools: ['PyTorch', 'DeepLabv3+', 'OpenCV', 'GDAL'],
-    facts: [
-      ['Role', 'Contributor'],
-      ['Period', 'Oct 2019 – Apr 2020'],
-    ],
-  },
-  {
-    id: 'unfurl',
-    icon: 'unfurl/images/app-icon.png',
-    title: 'Unfurl',
-    client: 'Independent · iOS',
-    headline: 'Five flags a day, one globe to fill.',
-    story:
-      'Everyone gets the same five flags each day, and each one you recognize lights up its country on your globe. I built Unfurl to connect the colors on a flag with the shape and location of its country. There is no account and no server: the date decides the puzzle, and progress stays on the phone and in iCloud.',
-    tools: ['SwiftUI', 'Canvas', 'StoreKit', 'iCloud'],
-    facts: [
-      ['Role', 'Sole developer'],
-      ['Period', 'Nov 2026 – present'],
-    ],
-  },
-  {
     id: 'drafting',
     title: 'Reply drafting',
     client: 'Pacston',
-    headline: 'One message can contain several questions.',
+    headline: 'Draft replies that answer every question.',
     story:
       'Staff answered client messages by hand, though many asked things the firm already had approved answers for. I was the main developer of a service that splits each message into questions, drafts replies from approved answers and the client’s own form, and leaves the rest to staff. I also built the tools that score it against labeled messages.',
     tools: ['FastAPI', 'Claude', 'Agent Skills', 'MySQL', 'AWS'],
@@ -110,6 +84,46 @@ const all: Project[] = [
     ],
   },
   {
+    id: 'unfurl',
+    icon: 'unfurl/images/app-icon.png',
+    title: 'Unfurl',
+    client: 'Independent · iOS',
+    headline: 'Five flags a day, one globe to fill.',
+    story:
+      'Everyone gets the same five flags each day, and each one you recognize lights up its country on your globe. I built Unfurl to connect the colors on a flag with the shape and location of its country. There is no account and no server: the date decides the puzzle, and progress stays on the phone and in iCloud.',
+    tools: ['SwiftUI', 'Canvas', 'StoreKit', 'iCloud'],
+    facts: [
+      ['Role', 'Sole developer'],
+      ['Period', 'Nov 2026 – present'],
+    ],
+  },
+  {
+    id: 'inspection',
+    title: 'iVIT AOI',
+    client: 'Innodisk',
+    headline: 'A second look at flagged circuit boards.',
+    story:
+      'Inspection machines play it safe, so most of the solder joints they flag turn out to be fine, and someone still has to check each one. iVIT AOI takes a second look first. I built the API and database that turn the machines’ records and photos into training data, then trained models that judge each part against a good one, fixing labels and filling gaps in the data between rounds.',
+    tools: ['FastAPI', 'PostgreSQL', 'NVIDIA TAO', 'Siamese network', 'DINOv2'],
+    facts: [
+      ['Role', 'Contributor'],
+      ['Period', 'Nov 2023 – Jul 2025'],
+    ],
+  },
+  {
+    id: 'palms',
+    title: 'Oil palm detection',
+    client: 'GEOSAT',
+    headline: 'Mapping oil palms in about 95% less labeling time.',
+    story:
+      'Counting oil palms meant marking every tree by hand across whole plantation surveys. I trained a segmentation model that finds the crowns, and built the pipeline around it: it cuts the imagery into tiles, merges the overlapping predictions and turns each crown into a point on the map. Reviewers correct those points instead of placing them. It grew out of my master’s thesis, which I wrote with GEOSAT’s drone surveys.',
+    tools: ['PyTorch', 'DeepLabv3+', 'OpenCV', 'GDAL'],
+    facts: [
+      ['Role', 'Contributor'],
+      ['Period', 'Oct 2019 – Apr 2020'],
+    ],
+  },
+  {
     id: 'tobiwa',
     icon: 'tobiwa/images/app-icon.png',
     title: 'Tobiwa',
@@ -121,6 +135,20 @@ const all: Project[] = [
     facts: [
       ['Role', 'Sole developer'],
       ['Period', 'Dec 2026 – present'],
+    ],
+  },
+  {
+    id: 'ember',
+    icon: 'ember/images/app-icon.png',
+    title: 'Ember',
+    client: 'Independent · iOS',
+    headline: 'Know when each free trial ends.',
+    story:
+      'Subscriptions are easy to start and easy to forget. Ember shows what the next week will cost, counts down every free trial, and keeps the history of each bill. I designed and built all of it. There’s no account and no bank login: what you add stays on the phone, and in your own iCloud if you turn on sync.',
+    tools: ['SwiftUI', 'SwiftData', 'CloudKit', 'WidgetKit', 'Vision'],
+    facts: [
+      ['Role', 'Sole developer'],
+      ['Period', 'Feb 2026 – present'],
     ],
   },
   {
@@ -137,16 +165,16 @@ const all: Project[] = [
     ],
   },
   {
-    id: 'tracking',
-    title: 'Vehicle tracking',
-    client: 'GEOSAT',
-    headline: 'Following vehicles across video frames.',
+    id: 'quality',
+    title: 'Scan quality checks',
+    client: 'Pacston',
+    headline: 'Spotting a bad scan while the original is still at hand.',
     story:
-      'Following traffic in drone footage takes two answers for every frame: where the vehicles are, and which one is which. I built a pipeline that finds them with RetinaNet or EfficientDet and links them into tracks with SORT. It can also save its boxes as draft labels, so reviewers correct them instead of drawing every one, and the corrected set can train the next model.',
-    tools: ['TensorFlow', 'RetinaNet', 'EfficientDet', 'SORT', 'OpenCV'],
+      'Unusable uploads were often noticed only at review, when the applicant might no longer have the original. I built a service that checks each page on upload. It finds the printed text, measures its blur, contrast and letter height, and fails a page only when the evidence is clear. If a page can’t be judged, it says so.',
+    tools: ['OpenCV', 'NumPy', 'FastAPI', 'PostgreSQL', 'AWS'],
     facts: [
-      ['Role', 'Sole developer'],
-      ['Period', 'Aug – Sep 2020'],
+      ['Role', 'Main developer'],
+      ['Period', 'Aug – Oct 2026'],
     ],
   },
   {
@@ -164,46 +192,6 @@ const all: Project[] = [
     ],
   },
   {
-    id: 'inspection',
-    title: 'iVIT AOI',
-    client: 'Innodisk',
-    headline: 'A second look at flagged circuit boards.',
-    story:
-      'Inspection machines play it safe, so most of the solder joints they flag turn out to be fine, and someone still has to check each one. iVIT AOI takes a second look first. I built the API and database that turn the machines’ records and photos into training data, then trained models that judge each part against a good one, fixing labels and filling gaps in the data between rounds.',
-    tools: ['FastAPI', 'PostgreSQL', 'NVIDIA TAO', 'Siamese network', 'DINOv2'],
-    facts: [
-      ['Role', 'Contributor'],
-      ['Period', 'Nov 2023 – Jul 2025'],
-    ],
-  },
-  {
-    id: 'ember',
-    icon: 'ember/images/app-icon.png',
-    title: 'Ember',
-    client: 'Independent · iOS',
-    headline: 'When does that free trial end?',
-    story:
-      'Subscriptions are easy to start and easy to forget. Ember shows what the next week will cost, counts down every free trial, and keeps the history of each bill. I designed and built all of it. There’s no account and no bank login: what you add stays on the phone, and in your own iCloud if you turn on sync.',
-    tools: ['SwiftUI', 'SwiftData', 'CloudKit', 'WidgetKit', 'Vision'],
-    facts: [
-      ['Role', 'Sole developer'],
-      ['Period', 'Feb 2026 – present'],
-    ],
-  },
-  {
-    id: 'quality',
-    title: 'Scan quality checks',
-    client: 'Pacston',
-    headline: 'Spotting a bad scan while the original is still at hand.',
-    story:
-      'Unusable uploads were often noticed only at review, when the applicant might no longer have the original. I built a service that checks each page on upload. It finds the printed text, measures its blur, contrast and letter height, and fails a page only when the evidence is clear. If a page can’t be judged, it says so.',
-    tools: ['OpenCV', 'NumPy', 'FastAPI', 'PostgreSQL', 'AWS'],
-    facts: [
-      ['Role', 'Main developer'],
-      ['Period', 'Aug – Oct 2026'],
-    ],
-  },
-  {
     id: 'tao',
     title: 'TaoAnalyzer',
     client: 'Innodisk',
@@ -216,10 +204,29 @@ const all: Project[] = [
       ['Period', 'Mar – Aug 2024'],
     ],
   },
+  {
+    id: 'tracking',
+    title: 'Vehicle tracking',
+    client: 'GEOSAT',
+    headline: 'Following vehicles across video frames.',
+    story:
+      'Following traffic in drone footage takes two answers for every frame: where the vehicles are, and which one is which. I built a pipeline that finds them with RetinaNet or EfficientDet and links them into tracks with SORT. It can also save its boxes as draft labels, so reviewers correct them instead of drawing every one, and the corrected set can train the next model.',
+    tools: ['TensorFlow', 'RetinaNet', 'EfficientDet', 'SORT', 'OpenCV'],
+    facts: [
+      ['Role', 'Sole developer'],
+      ['Period', 'Aug – Sep 2020'],
+    ],
+  },
 ]
 const apps = all.filter((p) => p.icon)
 const work = all.filter((p) => !p.icon)
 const categories = ['All', 'iPhone apps', 'AI engineering'] as const
+// The list shows only the years. The months are in the project.
+function years({ facts = [] }: Project) {
+  const period = facts.find(([name]) => name === 'Period')?.[1] ?? ''
+  const found = [...new Set(period.match(/\d{4}/g))]
+  return period.endsWith('present') ? found[0] + ' – present' : found.join(' – ')
+}
 const readProject = () => all.find((p) => location.hash === '#projects/' + p.id)
 
 function Visual({ p, full = false }: { p: Project; full?: boolean }) {
@@ -338,6 +345,10 @@ export function Projects() {
     return () => window.removeEventListener('hashchange', change)
   }, [])
   const featured = items === all ? all[0] : undefined
+  const others = items.filter((p) => p !== featured)
+  // Cards fill whole rows of three, two at most.
+  const shown = Math.min(6, others.length - (others.length % 3))
+  const listed = others.slice(shown)
   const upcoming = items[active ? (items.indexOf(active) + 1) % items.length : 0]
   function selectCategory(category: string) {
     history.replaceState({ ...history.state, category }, '')
@@ -354,6 +365,16 @@ export function Projects() {
       set(undefined)
     }
   }
+  const link = (p: Project) => ({
+    href: '#projects/' + p.id,
+    'aria-haspopup': 'dialog' as const,
+    onClick: (e: MouseEvent<HTMLAnchorElement>) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      e.preventDefault()
+      history.pushState({ portfolioCase: true, category: filter }, '', e.currentTarget.hash)
+      set(p)
+    },
+  })
   return (
     <section className="chapter frame" id="projects">
       <div className="work-head">
@@ -370,40 +391,47 @@ export function Projects() {
         </div>
       </div>
       <div className="gallery" key={filter}>
-        {items.map((p) => (
-          <a
-            key={p.id}
-            className={p === featured ? 'featured' : undefined}
-            href={'#projects/' + p.id}
-            aria-haspopup="dialog"
-            onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-              e.preventDefault()
-              history.pushState({ portfolioCase: true, category: filter }, '', e.currentTarget.hash)
-              set(p)
-            }}
-          >
+        {featured && (
+          <a className="featured" {...link(featured)}>
+            <Visual p={featured} />
+            <div className="feature-copy">
+              <small>{featured.client}</small>
+              <h2>{featured.title}</h2>
+              <p>{featured.intro ?? featured.headline}</p>
+              <div className="inline">
+                View project <Icon name="arrow" />
+              </div>
+            </div>
+          </a>
+        )}
+        {others.slice(0, shown).map((p) => (
+          <a key={p.id} {...link(p)}>
             <Visual p={p} />
-            {p === featured ? (
-              <div className="feature-copy">
-                <small>{p.client}</small>
-                <h2>{p.title}</h2>
-                <p>{p.intro ?? p.headline}</p>
-                <div className="inline">
-                  View project <Icon name="arrow" />
-                </div>
-              </div>
-            ) : (
-              <div className="caption">
-                <div>
-                  <h2 lang={p.lang}>{p.title}</h2>
-                  <span>{p.client}</span>
-                </div>
-                <Icon name="plus" />
-              </div>
-            )}
+            <div className="caption">
+              <h2 lang={p.lang}>{p.title}</h2>
+              <span>{p.client}</span>
+              <p>{p.headline}</p>
+            </div>
           </a>
         ))}
+        {listed.length > 0 && (
+          <div className="work-list">
+            <h2>More work</h2>
+            {listed.map((p) => (
+              <a key={p.id} {...link(p)}>
+                <div>
+                  <Visual p={p} />
+                  <h3 lang={p.lang}>{p.title}</h3>
+                </div>
+                <p>{p.headline}</p>
+                <div>
+                  <span>{p.client}</span>
+                  <span>{years(p)}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
       {active && <CaseStudy upcoming={upcoming} p={active} close={close} next={next} />}
     </section>

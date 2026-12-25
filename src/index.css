@@ -124,7 +124,6 @@ nav,
 .inline,
 .eyebrow,
 .filters,
-.caption,
 .client,
 .case-links,
 .reach,
@@ -488,12 +487,14 @@ article p {
 }
 small,
 .caption span,
+.work-list a > div > span,
 .client {
   font-size: 14px;
   letter-spacing: 0.008em;
   color: var(--sub);
 }
 .caption span,
+.work-list a > div > span,
 .client {
   font-weight: 440;
   color: #a5b7b6;
@@ -552,7 +553,7 @@ small,
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(34px, 3vw, 52px) clamp(18px, 2vw, 34px);
+  gap: clamp(36px, 3.3vw, 60px) clamp(18px, 2vw, 34px);
   animation: enter 0.45s var(--ease);
 }
 .featured {
@@ -629,26 +630,91 @@ small,
 .gallery a:is(:hover, :focus-visible) .cover > * {
   scale: 1.05;
 }
-.caption,
 .case-links {
   justify-content: space-between;
 }
+/* The name and where it was made share a line, then what it is. */
 .caption {
-  margin-top: 15px;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  margin-top: 18px;
   --project-size: clamp(20px, 1.58vw, 28px);
 }
 .caption h2 {
   font-size: var(--project-size);
-  margin-bottom: 4px;
 }
-.caption .icon {
-  width: 24px;
-  height: 24px;
-  transition: transform 0.32s;
+.caption span,
+.work-list a > div > span {
+  font-size: clamp(13px, 1vw, 16px);
+  white-space: nowrap;
 }
-.gallery a:is(:hover, :focus-visible) .caption .icon {
-  transform: rotate(90deg);
+.caption span {
+  align-self: end;
+  padding-bottom: 2px;
+}
+.gallery .caption p {
+  grid-column: 1 / -1;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.5;
+}
+
+/* The rest of the work, one to a row. The columns are those of the cards above. */
+.work-list {
+  grid-column: 1 / -1;
+  margin-top: clamp(28px, 3vw, 56px);
+}
+.work-list > h2 {
+  font-size: clamp(26px, 2.3vw, 40px);
+  letter-spacing: -0.04em;
+  margin-bottom: clamp(16px, 1.5vw, 26px);
+}
+.work-list a {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(18px, 2vw, 34px);
+  align-items: center;
+  padding-block: 12px;
+}
+.work-list a::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--divider);
+}
+.work-list a > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 1.4vw, 24px);
+}
+.work-list .cover {
+  flex: none;
+  width: clamp(84px, 6.7vw, 120px);
+  border-radius: 8px;
+}
+.work-list a > div > h3 {
+  flex: 1;
+  font: 600 clamp(17px, 1.32vw, 23px) / 1.25 'Space Grotesk';
+  letter-spacing: -0.02em;
+}
+.gallery .work-list a > p {
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.work-list span + span {
+  font-variant-numeric: tabular-nums;
+}
+.caption h2,
+.work-list a > div > h3 {
+  transition: color 0.2s;
+}
+.gallery a:is(:hover, :focus-visible) > .caption h2,
+.work-list a:is(:hover, :focus-visible) > div > h3 {
+  color: var(--mint);
 }
 .strata {
   --paper: url('/strata/images/paper.svg');
@@ -1160,6 +1226,35 @@ footer .icon {
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* The line goes under the name. */
+  .work-list a {
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    gap: 3px 20px;
+  }
+  .work-list a > div {
+    display: contents;
+  }
+  .work-list .cover {
+    grid-row: 1 / 3;
+    width: auto;
+  }
+  .work-list a > div > h3 {
+    align-self: end;
+    font-size: 19px;
+  }
+  .gallery .work-list a > p {
+    grid-area: 2 / 2;
+    align-self: start;
+  }
+  .work-list a > div > span {
+    grid-area: 1 / 3;
+    align-self: end;
+    text-align: right;
+  }
+  .work-list a > div > span + span {
+    grid-area: 2 / 3;
+    align-self: start;
+  }
   .split {
     grid-template-columns: 34% 60%;
   }
@@ -1329,9 +1424,6 @@ footer .icon {
   .caption {
     --project-size: 19px;
     margin-top: 13px;
-  }
-  .caption .icon {
-    width: 19px;
   }
   .chapter h1 {
     font-size: clamp(38px, 8vw, 52px);
@@ -1529,10 +1621,37 @@ footer .icon {
   }
   .gallery {
     grid-template-columns: 1fr;
-    gap: 33px;
+    gap: 36px;
   }
   .caption {
     --project-size: 22px;
+    margin-top: 15px;
+  }
+  .work-list a {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    column-gap: 14px;
+    align-items: start;
+    padding-block: 16px;
+  }
+  .work-list .cover {
+    grid-row: 1 / 4;
+  }
+  .work-list a > div > h3 {
+    grid-column: 2 / 4;
+    font-size: 17px;
+  }
+  .gallery .work-list a > p {
+    grid-area: 2 / 2 / 3 / 4;
+    font-size: 14.5px;
+    text-wrap: pretty;
+  }
+  .work-list a > div > span {
+    grid-area: 3 / 2;
+    margin-top: 3px;
+    text-align: left;
+  }
+  .work-list a > div > span + span {
+    grid-area: 3 / 3;
   }
   .cover {
     aspect-ratio: 1.35;
