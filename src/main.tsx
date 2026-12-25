@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import ReactDOM from 'react-dom/client'
 import App from './App'
 import { pages, pageTitle, type Page } from './routes'
+import { preloadPages } from './preload'
 import './index.css'
 import './about.css'
 import './contact.css'
@@ -105,4 +106,5 @@ if (current.id === 'home' && legacy && legacy.id !== 'home') {
   location.replace(base + legacy.path + location.search + project)
 } else {
   start(current)
+  preloadPages()
 }
