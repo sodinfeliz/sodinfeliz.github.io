@@ -18,6 +18,7 @@ This repository hosts Elliot’s portfolio and the public sites for his apps. Us
 - Expertise fills one screen with six names, each backed by a line, its tools and three project covers. Only the shown panel changes, never a size. A phone or an upright tablet lists all six and scrolls. The `skills` array in `src/Page.tsx` holds them.
 - Experience fills one screen with the roles on a line at the left and one panel at the right, where the role’s projects are bars on a calendar. Its dates come from `jobs` in `src/Page.tsx` and match each project’s own period on Work. A phone or an upright tablet lists every role.
 - Contact fills one screen with the logo as a window onto Taipei. The picture is placed so that Taipei 101 stands in the E and the moon sits in the S (`src/contact.css`), so keep both there when changing its size.
+- `public/share.png` (1200 by 630) is the picture shown when a link to the portfolio is shared: the logo window from Contact, without text.
 - A project opens over the page it was picked on (`useCaseStudy` in `src/Projects.tsx`), so closing it returns to the same tab, and Next project stays within the group shown there.
 - Home opens on rainy Taipei. The alternate view is a close crop of Earth at night with a subtle mint rim and a warm Taipei marker. Keep the intro and work link stationary when switching scenes. Preserve reduced motion, touch and keyboard controls for the globe.
 
