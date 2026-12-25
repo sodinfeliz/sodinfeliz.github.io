@@ -1,9 +1,10 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Note, Options, Stories } from './EvidenceVisual'
-import { grove, marked, marking, orchard, plants, rock, type Point } from './labelaeSurvey'
+import { grove, marked, marking, orchard, plants, rock, scores, type Point } from './labelaeSurvey'
 
 // Everything here is drawn for the page: the surveys, the app's window and the marks. No imagery from
-// GEOSAT is used, and the numbers only count what is drawn.
+// GEOSAT is used, and the counts are of what is drawn. The steps of training follow the app's code, but
+// the scores, the input size and the list of models are made up.
 const work = import.meta.env.BASE_URL + 'work/'
 
 // Drawings are 330 by 260, shown at 33em by 26em.
@@ -232,35 +233,109 @@ function Modes() {
   )
 }
 
-// The quarter of the grove that a person marks.
+// The corner of the grove that a person marks. The training window around it is 110 by 66.
 const byHand = ([x, y]: Point) => x < 110 && y < 67
-const hands = grove.filter(byHand).length
+const hands = grove.filter(byHand)
+// The window is cut into squares of 44, each half over the last. Most of them teach the model.
+const tiles = [0, 22].flatMap((y) => [0, 22, 44, 66].map((x): Point => [x, y]))
+const checks = [2, 5]
+// The model is saved each time its score beats all the rounds before it.
+const bests = scores.filter(([, y], i) => scores.slice(0, i).every(([, before]) => y < before))
+const best = bests[bests.length - 1]
+// Each run is kept in a folder named for the time it was trained.
+const runs = ['22-10-4-16-20', '22-9-27-11-5', '22-9-14-9-42']
+const delay = (seconds: number) => ({ '--delay': seconds.toFixed(2) + 's' }) as CSSProperties
+
 const steps = [
   {
     name: 'Label',
     status: 'palm',
     tool: 'aim',
-    count: hands,
+    count: hands.length,
     label: 'marked by hand',
-    note: 'A person marks the trees in one part of the survey.',
+    note: 'Mark a few trees by hand, then draw a box around them to train on.',
+  },
+  {
+    name: 'Cut',
+    status: 'cutting tiles',
+    tool: 'auto',
+    count: tiles.length,
+    label: 'overlapping tiles',
+    note: 'The box is cut into overlapping tiles. Six teach the model, two check it.',
   },
   {
     name: 'Train',
     status: 'training',
     tool: 'auto',
-    count: 4,
-    label: 'tiles to train on',
-    note: 'The app cuts that part into tiles and trains a model on them.',
+    count: 1,
+    label: 'model kept of 100',
+    note: 'DeepLabV3+ trains for 100 rounds, and only the best-scoring one is kept.',
   },
   {
-    name: 'Detect',
-    status: 'palm',
+    name: 'Pick',
+    status: 'model loaded',
     tool: 'auto',
-    count: grove.length - hands,
+    count: runs.length,
+    label: 'models to pick from',
+    note: 'The new model loads by itself, or open one from an earlier run.',
+  },
+  {
+    name: 'Find',
+    status: 'detect',
+    tool: 'auto',
+    count: grove.length - hands.length,
     label: 'found by the model',
-    note: 'The model marks the trees everywhere else, ready to correct.',
+    note: 'Draw a box on the rest. The model maps where trees are likely, then marks each.',
   },
 ]
+const Grove = () => <image href={work + 'labelae-grove.svg'} width="220" height="134" />
+const Training = () => (
+  <div className="labelae-panel labelae-training">
+    <div className="labelae-fields">
+      <div>
+        Input <b>512</b>
+      </div>
+      <div>
+        Epoch <b>100</b>
+      </div>
+      <div>
+        Batch <b>2</b>
+      </div>
+      <strong>TRAIN</strong>
+    </div>
+    <svg viewBox="0 0 180 52">
+      <path className="labelae-grid" d="M4 4H176M4 19H176M4 34H176M4 49H176" />
+      <path className="labelae-curve" pathLength="1" d={'M' + scores.join('L')} />
+      {bests.map(([cx, cy]) => (
+        <circle
+          key={cx}
+          className="labelae-best"
+          data-last={cx === best[0]}
+          {...{ cx, cy }}
+          r={cx === best[0] ? 3.4 : 1.5}
+          style={delay(0.35 + ((cx - 4) / 172) * 1.8)}
+        />
+      ))}
+    </svg>
+    <em style={{ left: (best[0] / 180) * 100 + '%' }}>best score</em>
+    <small>DeepLabV3+</small>
+    <small>epoch 100</small>
+  </div>
+)
+const Runs = () => (
+  <div className="labelae-panel labelae-runs">
+    <small>run</small>
+    {runs.map((run, i) => (
+      <div key={run}>
+        <i />
+        <span>
+          <b>{run}</b>model_best
+        </span>
+        {i === 0 && <em>new</em>}
+      </div>
+    ))}
+  </div>
+)
 function Train() {
   const [index, select] = useState(0)
   const { status, tool, count, label, note } = steps[index]
@@ -281,20 +356,54 @@ function Train() {
             ))}
           </div>
           <div className="labelae-view">
-            <svg viewBox="0 0 220 134" preserveAspectRatio="xMidYMid slice">
-              <image href={work + 'labelae-grove.svg'} width="220" height="134" />
+            <svg className="labelae-map" viewBox="0 0 220 134" preserveAspectRatio="xMinYMin slice">
+              <radialGradient id="labelae-heat">
+                <stop stopColor="#fff" />
+                <stop offset=".45" stopColor="#ffd9f2" stopOpacity=".85" />
+                <stop offset="1" stopColor="#ffb3e6" stopOpacity="0" />
+              </radialGradient>
+              <Grove />
               {grove.map(([cx, cy], i) => (
-                <circle
-                  key={i}
-                  className="labelae-ring"
-                  data-on={index === 2 || byHand([cx, cy])}
-                  {...{ cx, cy }}
-                  r="10"
-                  style={{ '--delay': (Math.hypot(cx, cy) / 320).toFixed(2) + 's' } as CSSProperties}
-                />
+                <g key={i}>
+                  {!byHand([cx, cy]) && (
+                    <circle
+                      className="labelae-heat"
+                      {...{ cx, cy }}
+                      r="13"
+                      style={delay(0.5 + Math.hypot(cx, cy) / 400)}
+                    />
+                  )}
+                  <circle
+                    className="labelae-ring"
+                    data-on={index === 4 || byHand([cx, cy])}
+                    {...{ cx, cy }}
+                    r="10"
+                    style={delay(1.5 + Math.hypot(cx, cy) / 320)}
+                  />
+                </g>
               ))}
             </svg>
-            <div className="labelae-part" />
+            <div className="labelae-part">
+              <div className="labelae-tile" />
+            </div>
+            <div className="labelae-tray">
+              {tiles.map(([x, y], i) => (
+                <svg
+                  key={i}
+                  viewBox={`${x} ${y} 44 44`}
+                  data-check={checks.includes(i)}
+                  style={delay(0.55 + i * 0.28)}
+                >
+                  <Grove />
+                  {hands.map(([cx, cy]) => (
+                    <circle key={cx} {...{ cx, cy }} r="4.5" />
+                  ))}
+                </svg>
+              ))}
+            </div>
+            <Training />
+            <Runs />
+            <div className="labelae-region" />
           </div>
         </div>
         <div className="labelae-count">
@@ -307,7 +416,7 @@ function Train() {
         index={index}
         select={select}
       />
-      <Note title="Label a corner first">{note}</Note>
+      <Note title="Trained inside the app">{note}</Note>
     </>
   )
 }

@@ -408,56 +408,379 @@
   position: relative;
   overflow: hidden;
 }
-/* The part marked by hand is cut down the middle first, then across. Going back, both lines withdraw. */
+/* Step by step, the map is labeled, cut and searched, with a panel over it for training and models. */
+.labelae-view .labelae-map {
+  transform-origin: 0 0;
+  transition: scale 0.7s var(--ease);
+}
+[data-step='1'] .labelae-map {
+  scale: 1.35;
+}
+.labelae-map .labelae-ring[data-on='false'] {
+  transition-delay: 0s;
+}
+[data-step='1'] .labelae-map .labelae-ring {
+  fill: #ffb3e699;
+}
+
+/* The training window. While it is cut, the map comes closer and the rest of it dims. */
 .labelae-part {
   position: absolute;
   left: 0;
   top: 0;
-  width: 50%;
-  height: 50%;
+  width: 11em;
+  height: 6.6em;
   border: 0.12em dashed #fff;
   border-radius: 0.3em;
-  transition: opacity 0.4s;
+  box-shadow: 0 0 0 40em #14163a00;
+  transition:
+    width 0.7s var(--ease),
+    height 0.7s var(--ease),
+    box-shadow 0.5s,
+    opacity 0.4s;
 }
-.labelae-part::before,
-.labelae-part::after {
-  content: '';
-  position: absolute;
-  background: #fff;
-  transition: scale 0.3s var(--ease);
+[data-step='1'] .labelae-part {
+  width: 14.85em;
+  height: 8.91em;
+  box-shadow: 0 0 0 40em #14163acc;
 }
-.labelae-part::before {
-  left: calc(50% - 0.05em);
-  top: 0;
-  width: 0.1em;
-  height: 100%;
-  scale: 1 0;
-  transform-origin: 50% 0;
-}
-.labelae-part::after {
-  left: 0;
-  top: calc(50% - 0.05em);
-  width: 100%;
-  height: 0.1em;
-  scale: 0 1;
-  transform-origin: 0 50%;
-}
-[data-step='1'] .labelae-part::before,
-[data-step='1'] .labelae-part::after {
-  scale: 1;
-  transition: scale 0.4s cubic-bezier(0.45, 0, 0.2, 1);
-}
-[data-step='1'] .labelae-part::after {
-  transition-delay: 0.35s;
-}
-/* The cut fades away whole, then resets out of sight. */
-[data-step='2'] .labelae-part {
+:is([data-step='2'], [data-step='3'], [data-step='4']) .labelae-part {
   opacity: 0;
 }
-[data-step='2'] .labelae-part::before,
-[data-step='2'] .labelae-part::after {
-  transition: scale 0s 0.4s;
+.labelae-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40%;
+  aspect-ratio: 1;
+  border: 0.16em solid #fff;
+  border-radius: 0.3em;
+  background: #ffffff1f;
+  opacity: 0;
 }
+[data-step='1'] .labelae-tile {
+  opacity: 1;
+  translate: 150% 50%;
+  transition: opacity 0.3s 0.3s;
+  animation: labelae-cut 2.24s cubic-bezier(0.4, 0, 0.2, 1) 0.5s backwards;
+}
+@keyframes labelae-cut {
+  0%,
+  6% {
+    translate: 0 0;
+  }
+  14%,
+  19% {
+    translate: 50% 0;
+  }
+  27%,
+  32% {
+    translate: 100% 0;
+  }
+  39%,
+  44% {
+    translate: 150% 0;
+  }
+  52%,
+  57% {
+    translate: 0 50%;
+  }
+  64%,
+  69% {
+    translate: 50% 50%;
+  }
+  77%,
+  82% {
+    translate: 100% 50%;
+  }
+  90%,
+  100% {
+    translate: 150% 50%;
+  }
+}
+.labelae-tray {
+  position: absolute;
+  right: 0.75em;
+  top: 0.75em;
+  display: grid;
+  grid-template-columns: repeat(2, 2.65em);
+  gap: 0.4em;
+}
+.labelae-view .labelae-tray svg {
+  position: static;
+  width: 2.65em;
+  height: 2.65em;
+  border-radius: 0.35em;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.12em var(--pick);
+  scale: 0.5;
+  opacity: 0;
+  transition:
+    scale 0.15s,
+    opacity 0.15s;
+}
+.labelae-view .labelae-tray svg[data-check='true'] {
+  box-shadow: 0 0 0 0.12em var(--lavender);
+}
+.labelae-tray circle {
+  fill: var(--pick);
+}
+.labelae-tray [data-check='true'] circle {
+  fill: var(--lavender);
+}
+[data-step='1'] .labelae-tray svg {
+  scale: 1;
+  opacity: 1;
+  transition:
+    scale 0.35s var(--ease) var(--delay),
+    opacity 0.2s var(--delay);
+}
+
+/* Panels over the map */
+.labelae-panel {
+  position: absolute;
+  inset: 0.8em 0.9em 1.7em;
+  padding: 0.8em 0.9em;
+  border-radius: 0.8em;
+  background: #191b47f5;
+  box-shadow:
+    0 0.8em 2em #05061a99,
+    0 0 0 1px #c9ccff33;
+  opacity: 0;
+  translate: 0 0.6em;
+  transition:
+    opacity 0.25s,
+    translate 0.25s;
+  pointer-events: none;
+}
+[data-step='2'] .labelae-training,
+[data-step='3'] .labelae-runs {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.35s 0.15s,
+    translate 0.45s var(--ease) 0.15s;
+}
+.labelae-panel small {
+  font-size: 0.78em;
+  color: #a4a8e6;
+}
+.labelae-fields {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  font-size: 0.78em;
+  color: #a4a8e6;
+}
+.labelae-fields div {
+  padding: 0.25em 0.7em 0.3em;
+  border-radius: 0.5em;
+  background: #14163a;
+  box-shadow: inset 0 0 0 1px #c9ccff33;
+  white-space: nowrap;
+}
+.labelae-fields b {
+  color: #fff;
+  font-weight: 600;
+  margin-left: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+.labelae-fields strong {
+  margin-left: auto;
+  padding: 0.3em 1em 0.35em;
+  border-radius: 0.5em;
+  background: #4a50ad;
+  color: #fff;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+.labelae-view .labelae-training svg {
+  position: absolute;
+  inset: auto;
+  left: 0.9em;
+  right: 0.9em;
+  top: 3.9em;
+  width: 18.5em;
+  height: 5.34em;
+  overflow: visible;
+}
+.labelae-grid {
+  stroke: #c9ccff1f;
+  stroke-width: 0.6;
+  fill: none;
+}
+.labelae-curve {
+  fill: none;
+  stroke: var(--lavender);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+[data-step='2'] .labelae-curve {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.8s linear 0.35s;
+}
+.labelae-best {
+  fill: #191b47;
+  stroke: var(--pick);
+  stroke-width: 1.1;
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 0;
+}
+.labelae-best[data-last='true'] {
+  fill: var(--pick);
+  stroke: #fff;
+}
+[data-step='2'] .labelae-best {
+  scale: 1;
+  transition: scale 0.3s var(--ease) var(--delay);
+}
+.labelae-training em {
+  position: absolute;
+  top: 3.65em;
+  margin-left: 1.1em;
+  translate: -50% 0;
+  padding: 0.05em 0.6em 0.12em;
+  border-radius: 0.4em;
+  background: var(--pick);
+  color: #3a1230;
+  font-style: normal;
+  font-weight: 650;
+  font-size: 0.82em;
+  white-space: nowrap;
+  opacity: 0;
+}
+[data-step='2'] .labelae-training em {
+  opacity: 1;
+  transition: opacity 0.3s 2.2s;
+}
+.labelae-training small {
+  position: absolute;
+  bottom: 0.55em;
+  left: 1.15em;
+}
+.labelae-training small + small {
+  left: auto;
+  right: 1.15em;
+}
+
+/* The models of earlier runs, by the time each was trained */
+.labelae-runs > div {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin-top: 0.4em;
+  padding: 0.35em 0.7em 0.4em;
+  border-radius: 0.6em;
+  background: #23265f;
+}
+.labelae-runs i {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  border-radius: 0.4em;
+  background: #4a50ad;
+  display: grid;
+  place-items: center;
+}
+.labelae-runs i::after {
+  content: '';
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.12em #c9ccff;
+}
+.labelae-runs span {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6em;
+  font-size: 0.8em;
+  color: #a4a8e6;
+}
+.labelae-runs b {
+  color: #fff;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.labelae-runs em {
+  padding: 0.05em 0.6em 0.12em;
+  border-radius: 0.4em;
+  background: var(--pick);
+  color: #3a1230;
+  font-style: normal;
+  font-weight: 650;
+  font-size: 0.78em;
+}
+[data-step='3'] .labelae-runs div:first-of-type {
+  background: #34387c;
+  box-shadow: inset 0 0 0 0.13em var(--pick);
+  transition:
+    box-shadow 0.3s 0.7s,
+    background 0.3s 0.7s;
+}
+[data-step='3'] .labelae-runs div:first-of-type i::after {
+  background: var(--pick);
+  box-shadow: 0 0 0 0.12em #fff;
+  transition:
+    background 0.3s 0.7s,
+    box-shadow 0.3s 0.7s;
+}
+
+/* The detection window is drawn, likely spots light up, and each becomes a circle. */
+.labelae-region {
+  position: absolute;
+  left: 0.3em;
+  top: 0.3em;
+  width: 0;
+  height: 0;
+  border: 0.14em solid var(--lavender);
+  border-radius: 0.4em;
+  background: #b4b8ff1f;
+  opacity: 0;
+}
+[data-step='4'] .labelae-region {
+  animation: labelae-region 2.7s var(--ease) 0.1s;
+}
+@keyframes labelae-region {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  24%,
+  80% {
+    width: 21.5em;
+    height: 12.8em;
+    opacity: 1;
+  }
+  100% {
+    width: 21.5em;
+    height: 12.8em;
+    opacity: 0;
+  }
+}
+.labelae-heat {
+  fill: url(#labelae-heat);
+  opacity: 0;
+}
+[data-step='4'] .labelae-heat {
+  animation: labelae-heat 1.5s var(--delay) both;
+}
+@keyframes labelae-heat {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  65% {
+    opacity: 0.95;
+  }
+}
+
 .labelae-count {
   position: absolute;
   left: 50%;
